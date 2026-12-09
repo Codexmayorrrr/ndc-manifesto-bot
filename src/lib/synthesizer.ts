@@ -316,10 +316,24 @@ function formatSectionCitationLabel(pillar: string): string {
 function cleanExtractiveText(text: string): string {
   return text
     .replace(/\[Page\s+\d+\]/gi, '')
+    .replace(/<br\s*\/?>/gi, '; ')
     .replace(/\|+/g, ' ')
+    .replace(/(^|\s):?-{2,}:?(?=\s|$)/g, ' ')
     .replace(/#+\s*/g, '')
     .replace(/\s+/g, ' ')
     .trim();
+}
+
+function clipSentenceAware(text: string, maxLen = 420): string {
+  if (text.length <= maxLen) return text;
+  const slice = text.slice(0, maxLen);
+  const lastSentenceEnd = Math.max(slice.lastIndexOf('. '), slice.lastIndexOf('; '));
+  if (lastSentenceEnd >= 160) {
+    return `${slice.slice(0, lastSentenceEnd + 1).trimEnd()}`;
+  }
+  const lastSpace = slice.lastIndexOf(' ');
+  const cut = lastSpace >= 160 ? slice.slice(0, lastSpace) : slice.slice(0, maxLen - 3);
+  return `${cut.trimEnd()}...`;
 }
 
 function resolvePageForField(
@@ -353,8 +367,9 @@ function synthesizeExtractiveFallback(params: {
     params.topUnits[0]?.unit.topic ||
     formatSectionCitationLabel(params.topUnits[0]?.unit.pillar || 'Manifesto');
   const bullets: string[] = [];
+  const seenSnippets = new Set<string>();
 
-  for (const hit of params.topUnits.slice(0, 4)) {
+  for (const hit of params.topUnits.slice(0, 5)) {
     const { unit } = hit;
     const sec = formatSectionCitationLabel(unit.pillar);
     const candidates: Array<{ label: string; text: string }> = [
@@ -371,17 +386,22 @@ function synthesizeExtractiveFallback(params: {
       if (bullets.length >= 6 || addedForUnit >= 2) break;
       const clean = cleanExtractiveText(c.text);
       if (!clean) continue;
+      const dedupeKey = clean.toLowerCase().slice(0, 96);
+      if (seenSnippets.has(dedupeKey)) continue;
+      seenSnippets.add(dedupeKey);
       const page = resolvePageForField(unit, clean);
-      const clipped = clean.length > 260 ? `${clean.slice(0, 257).trimEnd()}...` : clean;
+      const clipped = clipSentenceAware(clean, 420);
       bullets.push(`- **${c.label}:** ${clipped} [${sec}, p. ${page}]`);
       addedForUnit++;
     }
 
     if (addedForUnit === 0 && unit.verbatim_text.trim()) {
       const clean = cleanExtractiveText(unit.verbatim_text);
-      if (clean) {
+      const dedupeKey = clean.toLowerCase().slice(0, 96);
+      if (clean && !seenSnippets.has(dedupeKey)) {
+        seenSnippets.add(dedupeKey);
         const page = unit.pages[0] ?? 1;
-        const clipped = clean.length > 260 ? `${clean.slice(0, 257).trimEnd()}...` : clean;
+        const clipped = clipSentenceAware(clean, 420);
         bullets.push(`- **${unit.topic || sec}:** ${clipped} [${sec}, p. ${page}]`);
       }
     }
