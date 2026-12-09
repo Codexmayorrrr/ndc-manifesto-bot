@@ -1,0 +1,1509 @@
+{
+  "source": "NDC_Manifesto_2027-2031.pdf",
+  "total": 100,
+  "generated_at": "2026-12-08T16:46:10Z",
+  "faqs": [
+    {
+      "id": "faq-001",
+      "category": "Pillar 1: Security and national unity",
+      "pillar": 1,
+      "question": "How will an Obi–Kwankwaso government lead and coordinate Nigeria's security agencies?",
+      "answer": "The President will personally chair a weekly operational meeting of the National Security Council and the heads of intelligence alongside regular meetings of the Council of State, and will appoint security chiefs strictly on competence with clear lines of command across every agency [Pillar 1, p. 13]. Rather than merely increasing defence budgets—where about three-quarters of Ministry of Defence spending goes to pay and allowances—the administration will run a single national security blueprint uniting all agencies and holding everyone, including security forces, accountable [Pillar 1, p. 12].",
+      "citations": [
+        "Pillar 1, p. 12",
+        "Pillar 1, p. 13"
+      ],
+      "pages": [
+        12,
+        13
+      ]
+    },
+    {
+      "id": "faq-002",
+      "category": "Pillar 1: Security and national unity",
+      "pillar": 1,
+      "question": "What roles will the military, police, and NSCDC play under the NDC security plan?",
+      "answer": "The NDC will refocus the armed forces on external defence, borders, and eliminating active insurgencies, while designating the Nigeria Police as the lead agency for internal security and retaking and handing over occupied areas zone by zone under a published plan [Pillar 1, p. 13]. A specialised mobile police command with rapid-response units will deploy first to the worst-affected states, the Nigeria Security and Civil Defence Corps (NSCDC) will be equipped and funded to guard critical national infrastructure, and professional border units alongside Customs, the NSCDC, and a newly established Coast Guard will curb small-arms smuggling [Pillar 1, p. 13].",
+      "citations": [
+        "Pillar 1, p. 13"
+      ],
+      "pages": [
+        13
+      ]
+    },
+    {
+      "id": "faq-003",
+      "category": "Pillar 1: Security and national unity",
+      "pillar": 1,
+      "question": "How will the NDC make state policing work without governors abusing it?",
+      "answer": "Because the states ratified the constitutional amendment on state police in October 2026, the NDC will pass the enabling law with three safeguards: national training standards, a stable funding formula so poorer states are not left behind, and strict protections against abuse and political misuse so no governor can turn state police against opponents [Pillar 1, p. 13] [Pillar 1, p. 15].",
+      "citations": [
+        "Pillar 1, p. 13",
+        "Pillar 1, p. 15"
+      ],
+      "pages": [
+        13,
+        15
+      ]
+    },
+    {
+      "id": "faq-004",
+      "category": "Pillar 1: Security and national unity",
+      "pillar": 1,
+      "question": "What are the NDC's plans to expand the police force, vet recruits, and end VIP escort duties?",
+      "answer": "The NDC will steadily grow police numbers from roughly one officer per 640 people today toward the benchmark of one officer per 450 people, have recruits vetted by their own communities through ward committees, and raise pay alongside proper equipment plus life and medical insurance [Pillar 1, p. 13]. While a November 2025 presidential order withdrawing police from VIP escort duty was ignored like earlier orders, the NDC will end VIP escort duty by order on day one and make the ban permanent in law [Pillar 1, p. 12] [Pillar 1, p. 13].",
+      "citations": [
+        "Pillar 1, p. 12",
+        "Pillar 1, p. 13"
+      ],
+      "pages": [
+        12,
+        13
+      ]
+    },
+    {
+      "id": "faq-005",
+      "category": "Pillar 1: Security and national unity",
+      "pillar": 1,
+      "question": "How will the government reclaim forests, farms, and highways from kidnappers and bandits?",
+      "answer": "The NDC will recruit, train, and field the forest guards announced in May 2025 (but not deployed at scale) to clear criminal hideouts, open forests such as Sambisa with access roads, and convert reclaimed land into secured farming belts and plantations [Pillar 1, p. 12] [Pillar 1, p. 13]. Priority farm belts and highways will be cleared, held, and protected with drones, sensors, CCTV, secure communications, an app-based panic-button alert network, and verified incident-dispatch centres in all 36 states and the FCT [Pillar 1, p. 13].",
+      "citations": [
+        "Pillar 1, p. 12",
+        "Pillar 1, p. 13"
+      ],
+      "pages": [
+        12,
+        13
+      ]
+    },
+    {
+      "id": "faq-006",
+      "category": "Pillar 1: Security and national unity",
+      "pillar": 1,
+      "question": "Will the NDC offer amnesty to bandits and kidnappers, and how will it protect schools?",
+      "answer": "The NDC rejects unconditional or blanket amnesties for violent bandits and terrorists, though it will listen to aggrieved groups willing to lay down arms alongside lawful force, justice, and victim compensation [Pillar 1, p. 14]. A dedicated financial-intelligence team working through the NFIU will trace at least ₦7.78 billion in reported ransom payments to convict financiers and logistics networks in specialised kidnapping and terrorism courts, while funding the ₦38 billion Safe Schools plan in full (after only ₦15 billion was approved in 2026 following the November 2025 abduction of over 300 pupils and teachers in Papiri, Niger State) to achieve zero school abductions [Pillar 1, p. 12] [Pillar 1, p. 14] [Pillar 1, p. 15].",
+      "citations": [
+        "Pillar 1, p. 12",
+        "Pillar 1, p. 14",
+        "Pillar 1, p. 15"
+      ],
+      "pages": [
+        12,
+        14,
+        15
+      ]
+    },
+    {
+      "id": "faq-007",
+      "category": "Pillar 1: Security and national unity",
+      "pillar": 1,
+      "question": "What are the NDC's end-of-term security targets and how will it unite Nigeria?",
+      "answer": "From a baseline of 7,825 people abducted and 1,142 killed in the year to June 2026 (ninety-four per cent in the North) and over 3.7 million displaced Nigerians, the NDC targets zero abductions per year (or at least a two-thirds cut), zero school abductions, zero displaced people, and all designated farm and road corridors open [Pillar 1, p. 12] [Pillar 1, p. 15]. To unite Nigeria, it will launch a National Programme Against Marginalisation with an annual state equity report, transform the National Orientation Agency into a Presidency commission, restore unity schools, offer optional extra military training in NYSC, and link regional economies such as Aba garments with Kano leather and Northern grain/livestock with South-West processors [Pillar 1, p. 14] [Pillar 1, p. 15].",
+      "citations": [
+        "Pillar 1, p. 12",
+        "Pillar 1, p. 14",
+        "Pillar 1, p. 15"
+      ],
+      "pages": [
+        12,
+        14,
+        15
+      ]
+    },
+    {
+      "id": "faq-008",
+      "category": "Pillar 2: Food and the cost of living",
+      "pillar": 2,
+      "question": "How will the NDC tackle food inflation and acute hunger within its first months?",
+      "answer": "In its first month, the NDC will declare a national food-production emergency backed by a single delivery unit reporting to the President and the public with published, state-by-state targets—unlike the July 2023 food emergency under which food inflation stayed at 19.57% in August 2026 and 34.7 million people faced projected acute food insecurity [Pillar 2, p. 17]. It will also clear and secure farmland corridor by corridor as set out in Pillar 1 and publish the cost of a basic food basket monthly from day 100 [Pillar 2, p. 17] [Pillar 2, p. 20].",
+      "citations": [
+        "Pillar 2, p. 17",
+        "Pillar 2, p. 20"
+      ],
+      "pages": [
+        17,
+        20
+      ]
+    },
+    {
+      "id": "faq-009",
+      "category": "Pillar 2: Food and the cost of living",
+      "pillar": 2,
+      "question": "What is the NDC's plan for agricultural credit, the Bank of Agriculture, and smallholder farmers?",
+      "answer": "The NDC will actually fund the ₦1.5 trillion Bank of Agriculture recapitalisation that the APC government only announced in 2025, lending to farmers on semi-commercial terms and making farm insurance work [Pillar 2, p. 17] [Pillar 2, p. 18]. Smallholders will receive inputs, mechanisation, and credit through cooperatives using a verified digital register of named farmers on mapped land to eliminate ghost beneficiaries, alongside digital farmland titling so smallholders can borrow against secure tenure and verified tax-payment records [Pillar 2, p. 18].",
+      "citations": [
+        "Pillar 2, p. 17",
+        "Pillar 2, p. 18"
+      ],
+      "pages": [
+        17,
+        18
+      ]
+    },
+    {
+      "id": "faq-010",
+      "category": "Pillar 2: Food and the cost of living",
+      "pillar": 2,
+      "question": "How will the manifesto expand irrigation, dams, and mechanisation across Nigeria?",
+      "answer": "By completing abandoned dams and canals, reviving river basin authorities, and building small earth dams and micro-turbines, the NDC will expand irrigated farmland from well under 10% of irrigable land to at least 1 million hectares for dry-season farming by 2031 [Pillar 2, p. 18] [Pillar 2, p. 20]. It will resume work on the Mambilla Hydroelectric dam (3,050 MW capacity and 20,000 hectares of irrigation benefiting Taraba and Benue States and over 50,000 jobs), upgrade aging dams such as Kainji, Shiroro, Jebba, Tiga, and Goronyo, and provide tractor hiring units in all 774 local governments [Pillar 2, p. 18].",
+      "citations": [
+        "Pillar 2, p. 18",
+        "Pillar 2, p. 20"
+      ],
+      "pages": [
+        18,
+        20
+      ]
+    },
+    {
+      "id": "faq-011",
+      "category": "Pillar 2: Food and the cost of living",
+      "pillar": 2,
+      "question": "How will the NDC lower fertiliser costs and apply science to farming?",
+      "answer": "Because Nigerian farmers paid sharply more when the 2026 Gulf crisis drove world urea prices up 59% in a single month despite Nigeria producing urea from its own gas, the NDC will expand domestic fertiliser production and blending so Nigerian fertiliser reaches Nigerian farms first at fair prices, while cracking down on fake agrochemicals [Pillar 2, p. 18] [Pillar 2, p. 19]. Fertiliser will be distributed by soil-test results and crop type, the stalled Agricultural Extension Service Bill will be enacted and funded, and certified improved seed adoption is targeted to reach 50% of farmers by 2031 [Pillar 2, p. 17] [Pillar 2, p. 20].",
+      "citations": [
+        "Pillar 2, p. 17",
+        "Pillar 2, p. 18",
+        "Pillar 2, p. 19",
+        "Pillar 2, p. 20"
+      ],
+      "pages": [
+        17,
+        18,
+        19,
+        20
+      ]
+    },
+    {
+      "id": "faq-012",
+      "category": "Pillar 2: Food and the cost of living",
+      "pillar": 2,
+      "question": "What will the NDC do to stop post-harvest waste and cut the cost of moving food?",
+      "answer": "Working with states, local governments, and private partners, the NDC will build community storage in every local government area and modular post-harvest processing at cluster level, while operating the national strategic food reserve under published rules to buy at harvest and release stock during the lean season [Pillar 2, p. 19]. It will also abolish illegal highway levies and checkpoints on food trucks, move bulk food by rail and river, convert food trucks to compressed natural gas (CNG), and support traders and aggregators with credit and storage [Pillar 2, p. 19].",
+      "citations": [
+        "Pillar 2, p. 19"
+      ],
+      "pages": [
+        19
+      ]
+    },
+    {
+      "id": "faq-013",
+      "category": "Pillar 2: Food and the cost of living",
+      "pillar": 2,
+      "question": "How will the NDC modernise livestock and protect the poorest households from food shocks?",
+      "answer": "The NDC will promote voluntary ranches developed with willing states and communities, forage production, dairy, and animal vaccination and tagging—judging the Ministry of Livestock Development created in 2024 by output rather than announcements [Pillar 2, p. 19]. To protect the poorest households immediately, it will deliver targeted food support digitally through a public, verifiable register audited to the individual, avoiding the accountability failure flagged by the Auditor-General in July 2026 over ₦33.75 billion in 2023 cash transfers [Pillar 2, p. 19].",
+      "citations": [
+        "Pillar 2, p. 19"
+      ],
+      "pages": [
+        19
+      ]
+    },
+    {
+      "id": "faq-014",
+      "category": "Pillar 2: Food and the cost of living",
+      "pillar": 2,
+      "question": "What roles will states and local governments play in agriculture, and what are the 2031 targets?",
+      "answer": "States and the FCT will provide land, rural roads, extension services, and processing clusters, while local governments register farmers digitally, run community storage hubs and markets, and report monthly output and prices; states and LGAs that beat staple-crop targets will earn performance grants through the National Economic Council [Pillar 2, p. 19]. By 2031, the NDC aims to reduce food inflation from 19.57% to single digits, cut lean-season acute food insecurity (34.7 million projected in 2026) in half by 2029 and to zero by 2031, and lower basic food basket costs relative to the minimum wage [Pillar 2, p. 20].",
+      "citations": [
+        "Pillar 2, p. 19",
+        "Pillar 2, p. 20"
+      ],
+      "pages": [
+        19,
+        20
+      ]
+    },
+    {
+      "id": "faq-015",
+      "category": "Pillar 3: A stable economy and honest public finance",
+      "pillar": 3,
+      "question": "How bad is the federal debt and deficit situation, and how will the NDC fix it?",
+      "answer": "Public debt has reached ₦166.79 trillion (up from ₦87.38 trillion in June 2023), the 2026 budget expanded from ₦58 trillion to ₦68.3 trillion with a ₦31.5 trillion deficit (about 6.4% of GDP—more than double the Fiscal Responsibility Act's 3% limit), and in H1 2026 the World Bank found federal interest payments hit ₦7.7 trillion against ₦6.2 trillion in revenue [Pillar 3, p. 22] [State of the Nation, p. 6]. The NDC will obey the Fiscal Responsibility Act, return the deficit within the 3% limit, fully cover recurrent spending with revenue by 2029, and borrow thereafter only for named projects that earn or save money [Pillar 3, p. 22] [Pillar 3, p. 23] [Pillar 3, p. 25].",
+      "citations": [
+        "State of the Nation, p. 6",
+        "Pillar 3, p. 22",
+        "Pillar 3, p. 23",
+        "Pillar 3, p. 25"
+      ],
+      "pages": [
+        6,
+        22,
+        23,
+        25
+      ]
+    },
+    {
+      "id": "faq-016",
+      "category": "Pillar 3: A stable economy and honest public finance",
+      "pillar": 3,
+      "question": "What specific budget reforms will stop wasteful spending like Service-Wide Votes?",
+      "answer": "At inauguration, the NDC will establish a waste-and-duplication review team, shift progressively to zero-based budgeting, restructure the Budget Office, and enforce a Proof-of-Execution rule requiring independent published verification before releasing any next tranche of funds [Pillar 3, p. 23]. It will abolish the Service-Wide Votes—which totalled about ₦8.7 trillion in the 2026 budget proposal—as a discretionary pool, transferring legitimate items to responsible ministries or the Contingency Fund [Pillar 3, p. 23].",
+      "citations": [
+        "Pillar 3, p. 23"
+      ],
+      "pages": [
+        23
+      ]
+    },
+    {
+      "id": "faq-017",
+      "category": "Pillar 3: A stable economy and honest public finance",
+      "pillar": 3,
+      "question": "How will the NDC handle tax waivers, government borrowing, and overdue audited accounts?",
+      "answer": "The NDC will cap tax waivers and tax expenditures at a fixed share of revenue and publish every beneficiary and cost—ending opacity like 2025 import-duty waivers reported by Customs at about ₦34 trillion without published beneficiaries [Pillar 3, p. 23] [Pillar 3, p. 25]. It will also complete full accrual accounting and publish audited federal accounts on time every year (clearing the overdue 2023, 2024, and 2025 accounts), refinance high-cost domestic debt as rates fall, and bring interest payments from about 54% of federal revenue to below 35% by 2031 [Pillar 3, p. 23] [Pillar 3, p. 25].",
+      "citations": [
+        "Pillar 3, p. 23",
+        "Pillar 3, p. 25"
+      ],
+      "pages": [
+        23,
+        25
+      ]
+    },
+    {
+      "id": "faq-018",
+      "category": "Pillar 3: A stable economy and honest public finance",
+      "pillar": 3,
+      "question": "Will the NDC raise taxes on ordinary Nigerians or tear up the 2025 tax laws?",
+      "answer": "No; the NDC will not tear up the 2025 tax laws or raise tax rates on ordinary households that already pay [Pillar 3, p. 22] [Pillar 3, p. 23]. Instead, it will review and fix rules harming producers and the poor, publish one gazetted code covering federal, state, and local taxes to end double taxation, raise and index the ₦800,000 tax-free threshold to a minimum living standard, exempt the genuinely poor, and give micro-traders an optional single simplified return replacing multiple levies [Pillar 3, p. 22] [Pillar 3, p. 23].",
+      "citations": [
+        "Pillar 3, p. 22",
+        "Pillar 3, p. 23"
+      ],
+      "pages": [
+        22,
+        23
+      ]
+    },
+    {
+      "id": "faq-019",
+      "category": "Pillar 3: A stable economy and honest public finance",
+      "pillar": 3,
+      "question": "How does the NDC plan to raise tax revenue from 10% to 15% of GDP without raising tax rates?",
+      "answer": "The NDC aims to raise tax revenue from about 10% of GDP (PwC estimate) to 15% by 2031 by widening the tax net and improving collection efficiency rather than increasing rates [Pillar 3, p. 24] [Pillar 3, p. 25]. Measures include a single taxpayer identity, free e-invoicing for small firms, bringing all solid-mineral mining into the formal tax net, focusing enforcement on large corporations using loopholes, digitising tax administration end-to-end, consolidating taxes, royalties, and duties under the Nigeria Revenue Service, and later reviewing the 30% company income tax plus 4% development levy toward a more competitive single rate [Pillar 3, p. 22] [Pillar 3, p. 23] [Pillar 3, p. 24].",
+      "citations": [
+        "Pillar 3, p. 22",
+        "Pillar 3, p. 23",
+        "Pillar 3, p. 24",
+        "Pillar 3, p. 25"
+      ],
+      "pages": [
+        22,
+        23,
+        24,
+        25
+      ]
+    },
+    {
+      "id": "faq-020",
+      "category": "Pillar 3: A stable economy and honest public finance",
+      "pillar": 3,
+      "question": "How will the NDC beat inflation, stabilise the naira, and reform financial regulation?",
+      "answer": "The NDC will respect Central Bank independence with an explicit single-digit inflation target (down from 15.39% rebased headline inflation in August 2026) and keep development lending out of the CBN by properly capitalising DBN, BoI, and BoA instead [Pillar 3, p. 24] [Pillar 3, p. 25]. It will maintain a disciplined managed float without returning to multiple exchange rates or hand-picked FX allocations, publish CBN interventions, ease interest rates as inflation drops, strengthen the naira by borrowing less and importing less food, fuel, and manufactures, and adopt a 'twin peaks' model separating prudential and conduct financial regulation [Pillar 3, p. 24].",
+      "citations": [
+        "Pillar 3, p. 24",
+        "Pillar 3, p. 25"
+      ],
+      "pages": [
+        24,
+        25
+      ]
+    },
+    {
+      "id": "faq-021",
+      "category": "Pillar 3: A stable economy and honest public finance",
+      "pillar": 3,
+      "question": "What is the NDC's plan for economic planning, workers' pay, and the minimum wage?",
+      "answer": "The NDC will replace the current national plan with a four-year National Development Plan monitored by a presidential Economic Transformation Council, appoint proven professionals to Finance, CBN, NNPC, NRS, Customs, and NPA, fund the NBS to publish state-level GDP and measure the informal and digital economy, and wind down AMCON on a published timetable [Pillar 3, p. 24]. It will also conduct the 2027 minimum-wage review with labour and employers against the real cost of living and productivity, and make non-payment of salaries and pensions a criminal offence with personal liability for diverting accounting officers [Pillar 3, p. 24].",
+      "citations": [
+        "Pillar 3, p. 24"
+      ],
+      "pages": [
+        24
+      ]
+    },
+    {
+      "id": "faq-022",
+      "category": "Pillar 4: From consumption to production: industry, enterprise and jobs",
+      "pillar": 4,
+      "question": "Why does the NDC promise 15% manufacturing share of GDP instead of 20–25%, and what is the export goal?",
+      "answer": "Manufacturing fell to just 7.72% of real GDP in Q2 2026, with 93% of employed Nigerians in informal jobs (Q2 2024), making the APC's promise of 20–25% of GDP by 2030 a slogan [Pillar 4, p. 27] [Pillar 4, p. 29]. The NDC prefers a measurable, published target of at least 15% of real GDP by 2031 (on a path to 20% and above), alongside doubling non-oil exports from $6.1 billion (2025) to at least $12 billion a year [Pillar 4, p. 27] [Pillar 4, p. 29].",
+      "citations": [
+        "Pillar 4, p. 27",
+        "Pillar 4, p. 29"
+      ],
+      "pages": [
+        27,
+        29
+      ]
+    },
+    {
+      "id": "faq-023",
+      "category": "Pillar 4: From consumption to production: industry, enterprise and jobs",
+      "pillar": 4,
+      "question": "How will the NDC organise industrial clusters across Nigeria's six geopolitical zones?",
+      "answer": "Every geopolitical zone will host industrial clusters equipped with guaranteed power, access roads, water, testing labs, training centres, and one-stop permits: North-West (Kano, Kaduna, Katsina, Sokoto: textiles, leather, groundnut/oilseed, dairy/meat); North-East (Bauchi, Yola, Maiduguri, Yobe: gum arabic, sesame, livestock, gypsum/limestone); North-Central (Jos, Minna, Makurdi, Lokoja: food processing, soybean, shea, tin/iron ore, Ajaokuta steel); South-West (Lagos, Ogun, Oyo, Osun: cocoa, cassava starch/ethanol, electronics, light engineering); South-East (Aba, Nnewi, Enugu, Onitsha: garments/footwear, auto parts, steel, ceramics, oil palm); and South-South (Port Harcourt, Warri, Calabar, Uyo: petrochemicals/fertiliser, rubber, fisheries, ship repair) [Pillar 4, p. 27] [Pillar 4, p. 28].",
+      "citations": [
+        "Pillar 4, p. 27",
+        "Pillar 4, p. 28"
+      ],
+      "pages": [
+        27,
+        28
+      ]
+    },
+    {
+      "id": "faq-024",
+      "category": "Pillar 4: From consumption to production: industry, enterprise and jobs",
+      "pillar": 4,
+      "question": "What support will industrial parks, free trade zones, Ajaokuta Steel, and vehicle assemblers get?",
+      "answer": "The NDC will start an industrial park in every state extending to every senatorial district—offering tenant grants, low-interest credit, and a two-year holiday on rent and local levies—finish special agro-industrial processing zones, and activate the roughly 20 non-operating zones among Nigeria's more than 50 licensed free trade zones [Pillar 4, p. 28]. It will also revive idle medium-sized factories with working capital, invite back vehicle assembly plants, and review every agreement on the Ajaokuta Steel Complex within year one, ending the waste of paying ₦6 billion in 2026 salaries for zero steel output [Pillar 4, p. 27] [Pillar 4, p. 28].",
+      "citations": [
+        "Pillar 4, p. 27",
+        "Pillar 4, p. 28"
+      ],
+      "pages": [
+        27,
+        28
+      ]
+    },
+    {
+      "id": "faq-025",
+      "category": "Pillar 4: From consumption to production: industry, enterprise and jobs",
+      "pillar": 4,
+      "question": "How will MSMEs and young tech/business founders access affordable credit and venture capital?",
+      "answer": "The NDC will properly capitalise the National Credit Guarantee Company (launched in 2025), publish its loan book, and target 1 million MSMEs financed through the guarantee facility by 2031, while enforcing concessionary interest rates on intervention funds through the Bank of Industry and Development Bank of Nigeria and cutting multiple taxes and permits [Pillar 4, p. 28] [Pillar 4, p. 29]. For young founders, it will create a well-run venture fund combining the Startup Act seed fund and the $618 million iDICE programme, whose funds have been slow to reach youths [Pillar 4, p. 28].",
+      "citations": [
+        "Pillar 4, p. 28",
+        "Pillar 4, p. 29"
+      ],
+      "pages": [
+        28,
+        29
+      ]
+    },
+    {
+      "id": "faq-026",
+      "category": "Pillar 4: From consumption to production: industry, enterprise and jobs",
+      "pillar": 4,
+      "question": "How will 'Nigeria First' procurement and AfCFTA support Nigerian manufacturers?",
+      "answer": "On day one, the NDC will declare a manufacturing emergency with a delivery unit under the presidential Economic Transformation Council, align BoI, NEXIM Bank, SMEDAN, and RMRDC around priority products, and complete the NIPC–NEPC merger approved in February 2024 [Pillar 4, p. 27]. It will enforce the Public Procurement Act's margin of preference and the 'Nigeria First' policy—publishing which agencies obey—require major federal projects to deliver jobs, technology transfer, and local content, tie state support for firms to published output and export targets, and position Nigeria as the AfCFTA manufacturing hub for West and Central Africa [Pillar 4, p. 28] [Pillar 4, p. 29].",
+      "citations": [
+        "Pillar 4, p. 27",
+        "Pillar 4, p. 28",
+        "Pillar 4, p. 29"
+      ],
+      "pages": [
+        27,
+        28,
+        29
+      ]
+    },
+    {
+      "id": "faq-027",
+      "category": "Pillar 4: From consumption to production: industry, enterprise and jobs",
+      "pillar": 4,
+      "question": "What is the NDC's plan for solid-mineral mining, vocational skills, private universities, and green jobs?",
+      "answer": "The NDC will bring artisanal miners into a licensed, safe, tax-paying system while shutting illegal operations and processing more minerals locally [Pillar 4, p. 29]. It will scale the national skills qualification framework to certify hundreds of thousands of artisans, build or upgrade one technical/vocational college per state, establish a climate-financed Green Army for youth employment in reforestation and renewable energy, and amend the TETFund Act to let private universities compete through a separate competitive window without reducing public institutions' existing share [Pillar 4, p. 29].",
+      "citations": [
+        "Pillar 4, p. 29"
+      ],
+      "pages": [
+        29
+      ]
+    },
+    {
+      "id": "faq-028",
+      "category": "Pillar 5: Power, fuel, oil and gas",
+      "pillar": 5,
+      "question": "How will the NDC raise grid electricity from 4,102 MW to over 10,000 MW and end grid collapses?",
+      "answer": "Although Nigeria has over 13,600 MW of installed capacity, the grid averaged 4,102 MW in August 2026 (leaving 656 MW unused) and partially collapsed to 1,132 MW on 22 August 2026 [Pillar 5, p. 31]. On day one, the NDC will convene a power technical group, settle power-sector debts to gas suppliers on a published schedule, move to bankable willing-buyer/willing-seller gas contracts, place NISO and TCN on performance-based contracts that penalise collapses, complete transmission upgrades and real-time monitoring to carry over 10,000 MW reliably with zero collapses, publish weekly MW figures, and support the 15+ states regulating power under the Electricity Act 2023 to build regional and state grids [Pillar 5, p. 32] [Pillar 5, p. 36].",
+      "citations": [
+        "Pillar 5, p. 31",
+        "Pillar 5, p. 32",
+        "Pillar 5, p. 36"
+      ],
+      "pages": [
+        31,
+        32,
+        36
+      ]
+    },
+    {
+      "id": "faq-029",
+      "category": "Pillar 5: Power, fuel, oil and gas",
+      "pillar": 5,
+      "question": "What will happen to DisCos, estimated billing, and the 87.2 million Nigerians without electricity?",
+      "answer": "Distribution companies that fail to invest, meter, and serve customers will lose their licences; the NDC will fully deliver the Presidential Metering Initiative to meter the 4.7 million unmetered customers (August 2026) and end estimated billing, while prosecuting power theft and protecting poor households with a lifeline tariff [Pillar 5, p. 31] [Pillar 5, p. 32] [Pillar 5, p. 36]. To halve the 87.2 million citizens without electricity by 2031, it will launch a solar drive (especially in the North), install solar on every primary health centre, school, and public building, scale World Bank-backed mini-grids and home solar paying only for verified connections, complete Mambilla and small hydro dams, manufacture power equipment in Pillar 4 clusters, and audit the past decade's power spending [Pillar 5, p. 32] [Pillar 5, p. 36].",
+      "citations": [
+        "Pillar 5, p. 31",
+        "Pillar 5, p. 32",
+        "Pillar 5, p. 36"
+      ],
+      "pages": [
+        31,
+        32,
+        36
+      ]
+    },
+    {
+      "id": "faq-030",
+      "category": "Pillar 5: Power, fuel, oil and gas",
+      "pillar": 5,
+      "question": "How does the NDC balance oil and gas investment with renewable energy transition?",
+      "answer": "Rather than treating fossil fuels and renewables as mutually exclusive or starving oil and gas of financing prematurely, the NDC pursues a mutually reinforcing convergence of oil, gas, and renewable energy, engaging actively in global Climate Leadership Meetings and Energy Transition Council Dialogues to negotiate feasible timelines reflecting Nigeria's realities [Pillar 5, p. 31] [Pillar 5, p. 32] [Pillar 5, p. 33]. With over 31.4 billion barrels of proven crude reserves and 210 trillion cubic feet of gas (NUPRC 2025 report), Nigeria ranks roughly 10th and 9th globally in reserves but 14th and 18th in output—a gap the NDC will close through upstream/midstream debottlenecking [Pillar 5, p. 31] [Pillar 5, p. 33].",
+      "citations": [
+        "Pillar 5, p. 31",
+        "Pillar 5, p. 32",
+        "Pillar 5, p. 33"
+      ],
+      "pages": [
+        31,
+        32,
+        33
+      ]
+    },
+    {
+      "id": "faq-031",
+      "category": "Pillar 5: Power, fuel, oil and gas",
+      "pillar": 5,
+      "question": "How will the NDC lower petrol and energy prices for Nigerians and roll out Autogas?",
+      "answer": "To make fuel affordable without distorting investment frameworks, the NDC will review domestic refined-product pricing on a domestic production-cost reflective basis rather than international reference pricing, substantially cut taxes and levies layered on domestic production and distribution (which make up about 50% of current pump prices), stop leakages, and roll out targeted safety-net subsidies/coupons for the poor and vulnerable [Pillar 5, p. 33] [Pillar 5, p. 34]. It will also scale Autogas (CNG, LPG, LNG) via a one-time recoverable fund to convert up to 20% of Nigeria's 12–15 million vehicles (far beyond the 143,000 converted by Q3 2026 under the APC's 1-million-by-2027 pledge) and expand compression and retail stations [Pillar 5, p. 31] [Pillar 5, p. 33] [Pillar 5, p. 34] [Pillar 5, p. 35].",
+      "citations": [
+        "Pillar 5, p. 31",
+        "Pillar 5, p. 33",
+        "Pillar 5, p. 34",
+        "Pillar 5, p. 35"
+      ],
+      "pages": [
+        31,
+        33,
+        34,
+        35
+      ]
+    },
+    {
+      "id": "faq-032",
+      "category": "Pillar 5: Power, fuel, oil and gas",
+      "pillar": 5,
+      "question": "What will happen to the four state refineries, Dangote and modular refineries, and fuel imports?",
+      "answer": "Despite about $3 billion committed to repairs, NNPC shut all four state refineries in February 2026 [Pillar 5, p. 31]. The NDC will bring the four state refineries back into production through open, competitive concessions to experienced operators paid only when plants produce, enforce the PIA domestic crude-supply obligation in naira (fixing Q1 2026 under-delivery where less than half of allocated barrels reached local refiners), fast-track licences and crude for modular refineries, publish every import licence and price, hold a strategic fuel reserve, and eliminate the 14.6 million litres/day (29%) petrol import share so domestic refining meets petrol, diesel, and jet fuel demand by 2031 [Pillar 5, p. 31] [Pillar 5, p. 34] [Pillar 5, p. 35] [Pillar 5, p. 36].",
+      "citations": [
+        "Pillar 5, p. 31",
+        "Pillar 5, p. 34",
+        "Pillar 5, p. 35",
+        "Pillar 5, p. 36"
+      ],
+      "pages": [
+        31,
+        34,
+        35,
+        36
+      ]
+    },
+    {
+      "id": "faq-033",
+      "category": "Pillar 5: Power, fuel, oil and gas",
+      "pillar": 5,
+      "question": "How will the NDC raise oil output to 3 million barrels a day and use Kolmani and flared gas?",
+      "answer": "From August 2026 output of 1.68 million barrels a day of oil and condensate (1.5 million crude), the NDC will raise sustainable capacity to 3 million bpd by installing meters at wellheads, flow stations, and export terminals, prosecuting officials who enable oil theft, settling contract/gas disputes, unlocking deep-offshore projects, and resuming work on the abandoned Kolmani oil fields (OPL 809 and 810, estimated at 1 billion barrels of oil and 500 billion cubic metres of gas) with nearby modular refineries and gas reticulation to power and supply the North-East [Pillar 5, p. 35] [Pillar 5, p. 36]. It will also end routine gas flaring (which hit a 10-month high in August 2026), pipe gas to power, fertiliser, and hinterland agro/mineral clusters, and promote refined energy exports across Africa [Pillar 5, p. 34] [Pillar 5, p. 35].",
+      "citations": [
+        "Pillar 5, p. 34",
+        "Pillar 5, p. 35",
+        "Pillar 5, p. 36"
+      ],
+      "pages": [
+        34,
+        35,
+        36
+      ]
+    },
+    {
+      "id": "faq-034",
+      "category": "Pillar 5: Power, fuel, oil and gas",
+      "pillar": 5,
+      "question": "How will NNPC be reformed and how will oil-producing communities benefit?",
+      "answer": "Following NNPC's 2025 audited accounts showing a record profit driven largely by 'sundry income' while revenue fell by a quarter, the NDC will run NNPC as a transparent commercial company publishing segment accounts, every crude-sale contract, and every off-book obligation against published targets [Pillar 5, p. 35]. For producing areas, it will fully enforce the Petroleum Industry Act so every host-community trust receives its statutory 3% of operating costs with audited declarations, clean up polluted land and water, reform the NDDC and amnesty programme, and encourage citizen equity participation and STEM/workforce development [Pillar 5, p. 34] [Pillar 5, p. 35].",
+      "citations": [
+        "Pillar 5, p. 34",
+        "Pillar 5, p. 35"
+      ],
+      "pages": [
+        34,
+        35
+      ]
+    },
+    {
+      "id": "faq-035",
+      "category": "Pillar 6: Education: every child in school and learning",
+      "pillar": 6,
+      "question": "How will the NDC reduce Nigeria's 18.3 million out-of-school children?",
+      "answer": "The NDC will appoint a Minister of State for Northern Education with a dedicated budget overseeing the Almajiri and Out-of-School Children Commission, ensuring funds are ring-fenced for children rather than raided for road insertions (like the ~₦8.4 billion inserted in 2026) [Pillar 6, p. 38]. By integrating Almajiri schools into the formal curriculum, enforcing nine years of truly free compulsory basic education with attendance incentives for parents and girls, halving out-of-school numbers within two years (by 2029), and getting almost all children in school by 2031, it aims to end the 'weaponisation of illiteracy' [Pillar 6, p. 38] [Pillar 6, p. 40].",
+      "citations": [
+        "Pillar 6, p. 38",
+        "Pillar 6, p. 40"
+      ],
+      "pages": [
+        38,
+        40
+      ]
+    },
+    {
+      "id": "faq-036",
+      "category": "Pillar 6: Education: every child in school and learning",
+      "pillar": 6,
+      "question": "What is the NDC's plan for school feeding and building half a million classrooms?",
+      "answer": "Building on Rabiu Kwankwaso's Kano record of daily school feeding, the NDC will turn the Home-Grown School Feeding Programme into a universal, audited programme providing at least one nutritious meal daily to every public primary pupil, sourced from local farmers and monitored by community committees with federal funding and state delivery [Pillar 6, p. 38] [Pillar 6, p. 40]. It will also launch a 'Half a Million well equipped classrooms' programme with states and LGAs via UBEC, building 40 four-classroom blocks per LGA every year—about 124,000 blocks (roughly half a million classrooms) over the term [Pillar 6, p. 38] [Pillar 6, p. 39] [Pillar 6, p. 40].",
+      "citations": [
+        "Pillar 6, p. 38",
+        "Pillar 6, p. 39",
+        "Pillar 6, p. 40"
+      ],
+      "pages": [
+        38,
+        39,
+        40
+      ]
+    },
+    {
+      "id": "faq-037",
+      "category": "Pillar 6: Education: every child in school and learning",
+      "pillar": 6,
+      "question": "How will the NDC support teachers, especially in rural and STEM subjects?",
+      "answer": "The administration will recruit teachers at scale transparently, continuously train and retrain them, and pay competitive salaries [Pillar 6, p. 39]. It will provide scholarships and allowances for STEM teachers and rural educators, and eliminate rural staffing shortages by giving teachers in hard-to-staff areas a housing allowance plus zero income tax on earnings up to a defined minimum living income [Pillar 6, p. 39].",
+      "citations": [
+        "Pillar 6, p. 39"
+      ],
+      "pages": [
+        39
+      ]
+    },
+    {
+      "id": "faq-038",
+      "category": "Pillar 6: Education: every child in school and learning",
+      "pillar": 6,
+      "question": "What curriculum, exam, and school-infrastructure reforms are proposed in Pillar 6?",
+      "answer": "The NDC will reform the curriculum around literacy, numeracy, digital skills, trades, ethics, values, and leadership; make WAEC, NECO, and JAMB registration free for every public-school candidate; extend UTME score validity; and track learning outcomes via a 2027 national baseline so UBEC matching grants reward improving states [Pillar 6, p. 39] [Pillar 6, p. 40]. It will also audit school buildings, install off-grid solar, revive unity schools, encourage public office holders to enrol children in public schools, and condition private non-profit schools' tax exemptions on granting full scholarships to poor and vulnerable children [Pillar 6, p. 39].",
+      "citations": [
+        "Pillar 6, p. 39",
+        "Pillar 6, p. 40"
+      ],
+      "pages": [
+        39,
+        40
+      ]
+    },
+    {
+      "id": "faq-039",
+      "category": "Pillar 6: Education: every child in school and learning",
+      "pillar": 6,
+      "question": "How will technical, vocational, and university education be transformed, and how will strikes end?",
+      "answer": "Technical, vocational, and apprenticeship certifications will receive equal standing in law and hiring alongside university and polytechnic degrees, backed by specialised vocational schools tailored to each zone's economy [Pillar 6, p. 39]. For higher education, the NDC will upgrade existing institutions first, designate at least one research-intensive university per zone, implement the January 2026 FG–ASUU union agreement in full through a stable formula alongside university autonomy and strict financial accountability to end strikes permanently, and pay student loan upkeep on schedule while opening loans to polytechnic and vocational students with income-contingent repayment above the tax-free threshold [Pillar 6, p. 39] [Pillar 6, p. 40].",
+      "citations": [
+        "Pillar 6, p. 39",
+        "Pillar 6, p. 40"
+      ],
+      "pages": [
+        39,
+        40
+      ]
+    },
+    {
+      "id": "faq-040",
+      "category": "Pillar 6: Education: every child in school and learning",
+      "pillar": 6,
+      "question": "How much will the NDC allocate to education in the federal budget?",
+      "answer": "From 6.05% of federal spending in the 2026 budget bill, the NDC will raise education to at least 12% of the federal budget by 2031 (rising toward 15% in the financing table) and hold states to matching commitments toward the international 15–20% total public spending benchmark, empowering School-Based Management Committees to monitor projects [Pillar 6, p. 38] [Pillar 6, p. 40] [Financing, p. 68].",
+      "citations": [
+        "Pillar 6, p. 38",
+        "Pillar 6, p. 40",
+        "Financing, p. 68"
+      ],
+      "pages": [
+        38,
+        40,
+        68
+      ]
+    },
+    {
+      "id": "faq-041",
+      "category": "Pillar 7: Infrastructure, water, housing and the digital economy",
+      "pillar": 7,
+      "question": "What is the NDC's policy on major infrastructure tenders and the Lagos–Calabar Coastal Highway?",
+      "answer": "Because the Lagos–Calabar Coastal Highway—estimated at about ₦15 trillion—was awarded to a single contractor without open competitive tender, the NDC will commission and publish independent value-for-money audits of every major ongoing transport project, including Lagos–Calabar, and enforce open competitive bidding as the rule for every new contract [Pillar 7, p. 42] [Pillar 7, p. 44].",
+      "citations": [
+        "Pillar 7, p. 42",
+        "Pillar 7, p. 44"
+      ],
+      "pages": [
+        42,
+        44
+      ]
+    },
+    {
+      "id": "faq-042",
+      "category": "Pillar 7: Infrastructure, water, housing and the digital economy",
+      "pillar": 7,
+      "question": "How will the NDC fix Nigeria's federal highways and expand the national rail network?",
+      "answer": "It will prioritise rehabilitating existing federal roads for maximum value per naira (publishing quarterly progress from a first-100-days baseline) and use transparent BOT concessions backed by a joint federal–state–private Highway Trust Fund with roadside rest areas providing fuel, food, clinics, and emergency services [Pillar 7, p. 42] [Pillar 7, p. 44]. On rail, the federal government will lay track with private train operators, link ports to free zones and industrial parks, support state railways, complete the Kano–Katsina–Maradi standard gauge and Kaduna–Kano extensions, and execute both the Port Harcourt–Maiduguri Eastern Corridor (with the Gombe–Yola–Jalingo tee-off) and the Lagos–Maiduguri high-speed rail corridor [Pillar 7, p. 42] [Pillar 7, p. 43].",
+      "citations": [
+        "Pillar 7, p. 42",
+        "Pillar 7, p. 43",
+        "Pillar 7, p. 44"
+      ],
+      "pages": [
+        42,
+        43,
+        44
+      ]
+    },
+    {
+      "id": "faq-043",
+      "category": "Pillar 7: Infrastructure, water, housing and the digital economy",
+      "pillar": 7,
+      "question": "How will the NDC cut port clearance times from 18–21 days to 72 hours and revive river ports?",
+      "answer": "To match or beat regional competitors like Cotonou (4 days), the NDC will cut container dwell time from 18–21 days to within 72 hours of berthing by deploying the National Single Window, trimming port agencies, running rail to inland dry ports, utilising non-Lagos ports, and publishing monthly dwell times [Pillar 7, p. 42] [Pillar 7, p. 43] [Pillar 7, p. 44]. It will dredge and maintain the River Niger to Baro, operationalise idle river ports at Baro, Onitsha, and Lokoja, complete Idah port, and build Benue River ports at Makurdi, Ibi, and Yola [Pillar 7, p. 42] [Pillar 7, p. 43] [Pillar 7, p. 44].",
+      "citations": [
+        "Pillar 7, p. 42",
+        "Pillar 7, p. 43",
+        "Pillar 7, p. 44"
+      ],
+      "pages": [
+        42,
+        43,
+        44
+      ]
+    },
+    {
+      "id": "faq-044",
+      "category": "Pillar 7: Infrastructure, water, housing and the digital economy",
+      "pillar": 7,
+      "question": "What plans exist for maritime security, shipping finance, transport regulation, and aviation?",
+      "answer": "The NDC will enact the Coast Guard Bill (stepped down in the Senate in July 2026) to work alongside the Navy against piracy and sea oil theft, sign and staff the National Transport Commission as an independent sector regulator, and transparently disburse the Cabotage Vessel Financing Fund—which sat unspent for over 20 years—publishing every loan and training Nigerian seafarers [Pillar 7, p. 42] [Pillar 7, p. 43] [Pillar 7, p. 44]. In aviation, it will review Bilateral Air Services Agreements for fair reciprocity, support domestic airlines, and build international cargo-linked air gateways for farm and manufactured exports [Pillar 7, p. 43].",
+      "citations": [
+        "Pillar 7, p. 42",
+        "Pillar 7, p. 43",
+        "Pillar 7, p. 44"
+      ],
+      "pages": [
+        42,
+        43,
+        44
+      ]
+    },
+    {
+      "id": "faq-045",
+      "category": "Pillar 7: Infrastructure, water, housing and the digital economy",
+      "pillar": 7,
+      "question": "What are the NDC's commitments on broadband, safe water, sanitation, and climate resilience?",
+      "answer": "Through Project BRIDGE (detailed in Pillar 11), the NDC will extend fibre broadband to every state capital, tertiary institution, and major town [Pillar 7, p. 43] [Pillar 7, p. 44]. For water and environment, it will partner with states—starting from a 2027 national audit of abandoned water schemes—to finish every abandoned federal-supported scheme and bring safe water and sanitation first to areas hit hardest by cholera and diarrhoea, enforce EIAs, use dams for water/irrigation/fisheries/hydropower, build flood controls, act on Lake Chad Basin Commission recommendations, and plant trees against desertification and gully erosion [Pillar 7, p. 43] [Pillar 7, p. 44].",
+      "citations": [
+        "Pillar 7, p. 43",
+        "Pillar 7, p. 44"
+      ],
+      "pages": [
+        43,
+        44
+      ]
+    },
+    {
+      "id": "faq-046",
+      "category": "Pillar 7: Infrastructure, water, housing and the digital economy",
+      "pillar": 7,
+      "question": "How will the NDC improve access to housing mortgages and land titling?",
+      "answer": "The NDC will reform the Federal Mortgage Bank and open the National Housing Fund so working contributors can actually obtain mortgages, with state-by-state mortgage issuance published yearly [Pillar 7, p. 44]. It will partner with private developers and mortgage banks to deliver affordable mass housing and model new towns across every state and the FCT, turning announced estates into real homes, and work with states to complete digital land titling so millions can convert land into bankable collateral [Pillar 7, p. 44].",
+      "citations": [
+        "Pillar 7, p. 44"
+      ],
+      "pages": [
+        44
+      ]
+    },
+    {
+      "id": "faq-047",
+      "category": "Pillar 8: Good governance and accountability, federalism and a vote that counts",
+      "pillar": 8,
+      "question": "How will the Obi–Kwankwaso administration cut the cost of governance from day one?",
+      "answer": "Despite federal, state, and local governments sharing ₦2.036 trillion from March 2026 revenue (nearly triple the ₦714.6 billion in March 2023), public services have lagged because money is captured at the top [Pillar 8, p. 46]. On day one, the NDC will cut the pay, allowances, convoys, and foreign travel of the President, Vice-President, and all political appointees and publish the figures, harmonise public pay so politicians do not earn multiples over teachers, health workers, and civil servants, and rebuild a merit-based civil service [Pillar 8, p. 46].",
+      "citations": [
+        "Pillar 8, p. 46"
+      ],
+      "pages": [
+        46
+      ]
+    },
+    {
+      "id": "faq-048",
+      "category": "Pillar 8: Good governance and accountability, federalism and a vote that counts",
+      "pillar": 8,
+      "question": "What open-government and procurement rules will curb corruption in public spending?",
+      "answer": "The NDC will publish Federal Executive Council decisions weekly, release every budget, contract, and payment as open, machine-readable data, make open competitive bidding the unbreakable default with any exceptions published and reviewed, and move procurement, licensing, and revenue collection online end-to-end [Pillar 8, p. 46] [Pillar 8, p. 48]. It will also legislate public access to redacted asset declarations via the Code of Conduct Bureau's online system [Pillar 8, p. 47].",
+      "citations": [
+        "Pillar 8, p. 46",
+        "Pillar 8, p. 47",
+        "Pillar 8, p. 48"
+      ],
+      "pages": [
+        46,
+        47,
+        48
+      ]
+    },
+    {
+      "id": "faq-049",
+      "category": "Pillar 8: Good governance and accountability, federalism and a vote that counts",
+      "pillar": 8,
+      "question": "How will the NDC make anti-corruption prosecution, auditing, and asset recovery independent?",
+      "answer": "The NDC will seek constitutional amendments to separate the Attorney-General of the Federation from the Minister of Justice and to establish an Office of Special Counsel shielded from political interference to prosecute grand corruption [Pillar 8, p. 46] [Pillar 8, p. 47]. It will also enact the Federal Audit Service Bill (passed in December 2025 but left unsigned), pass a Whistleblower Protection Act, enforce the Proceeds of Crime Act 2022 with a public register allocating recovered assets to schools, clinics, and the young founders' fund, and pursue stolen assets abroad via mutual legal assistance [Pillar 8, p. 46] [Pillar 8, p. 47].",
+      "citations": [
+        "Pillar 8, p. 46",
+        "Pillar 8, p. 47"
+      ],
+      "pages": [
+        46,
+        47
+      ]
+    },
+    {
+      "id": "faq-050",
+      "category": "Pillar 8: Good governance and accountability, federalism and a vote that counts",
+      "pillar": 8,
+      "question": "What is the NDC's plan for federalism, restructuring, and local government autonomy?",
+      "answer": "The NDC will review the Exclusive Legislative List with the states to move agreed items to the Concurrent List, advance fiscal federalism, and pursue wider constitutional restructuring through national consensus rather than decree [Pillar 8, p. 47]. Crucially, it will enforce the 11 July 2024 Supreme Court judgment so all 774 local government councils receive their Federation Account allocations directly (up from zero councils paid directly in September 2026 per NULGE), and set up non-partisan ward development committees in all 8,809 wards to monitor federal projects [Pillar 8, p. 46] [Pillar 8, p. 47] [Pillar 8, p. 48].",
+      "citations": [
+        "Pillar 8, p. 46",
+        "Pillar 8, p. 47",
+        "Pillar 8, p. 48"
+      ],
+      "pages": [
+        46,
+        47,
+        48
+      ]
+    },
+    {
+      "id": "faq-051",
+      "category": "Pillar 8: Good governance and accountability, federalism and a vote that counts",
+      "pillar": 8,
+      "question": "How will the NDC close election rigging loopholes and make INEC and the judiciary independent?",
+      "answer": "The NDC will amend the Electoral Act 2026 to make electronic transmission of polling-unit results genuinely mandatory by closing the undefined 'communication failure' loophole that currently allows paper overrides, require real-time public viewing, and enforce logged failure certification [Pillar 8, p. 47] [Pillar 8, p. 48]. It will also seek a constitutional amendment ending presidential appointment of INEC's chairman and commissioners (per the Uwais Committee), create an Electoral Offences Commission to prosecute and jail riggers, grant the judiciary financial autonomy with digitised courts, and mandate all election petitions be concluded before swearing-in [Pillar 8, p. 47] [Pillar 8, p. 48].",
+      "citations": [
+        "Pillar 8, p. 47",
+        "Pillar 8, p. 48"
+      ],
+      "pages": [
+        47,
+        48
+      ]
+    },
+    {
+      "id": "faq-052",
+      "category": "Pillar 8: Good governance and accountability, federalism and a vote that counts",
+      "pillar": 8,
+      "question": "What does Pillar 8 promise on diaspora voting, free press, and obeying court orders?",
+      "answer": "The NDC commits to enacting the constitutional and Electoral Act amendments needed for Nigerians abroad to vote in time for the 2031 general election [Pillar 8, p. 47] [Pillar 9, p. 51]. It also guarantees press freedom and free expression—pledging never to impose social-media bans like the 2021 seven-month Twitter ban—and commits to obeying all court orders in full [Pillar 8, p. 47].",
+      "citations": [
+        "Pillar 8, p. 47",
+        "Pillar 9, p. 51"
+      ],
+      "pages": [
+        47,
+        51
+      ]
+    },
+    {
+      "id": "faq-053",
+      "category": "Pillar 9: Nigeria in the world, the diaspora and the blue economy",
+      "pillar": 9,
+      "question": "How will the NDC restore Nigeria's regional leadership in ECOWAS and West Africa?",
+      "answer": "After Niger, Mali, and Burkina Faso withdrew from ECOWAS in January 2025, the NDC will rebuild relations with all three neighbours in a spirit of good neighbourliness, shared history, and mutual respect, and lead ECOWAS by example through security, growth, and governance at home [Pillar 9, p. 50].",
+      "citations": [
+        "Pillar 9, p. 50"
+      ],
+      "pages": [
+        50
+      ]
+    },
+    {
+      "id": "faq-054",
+      "category": "Pillar 9: Nigeria in the world, the diaspora and the blue economy",
+      "pillar": 9,
+      "question": "What is the NDC's broader foreign, trade, and multilateral policy?",
+      "answer": "Every Nigerian embassy will operate as a trade, investment, and citizen-protection office with measurable targets for exports won and investments attracted [Pillar 9, p. 50]. Nigeria will leverage AfCFTA for continental exports, maintain balanced trade-and-technology partnerships with the United States, Europe, Canada, China, the Gulf, India, and BRICS (which Nigeria joined as a partner country in 2025), press for a permanent African/Nigerian seat on the UN Security Council, and review existing international loans and MoUs while tightening due diligence on new deals [Pillar 9, p. 50].",
+      "citations": [
+        "Pillar 9, p. 50"
+      ],
+      "pages": [
+        50
+      ]
+    },
+    {
+      "id": "faq-055",
+      "category": "Pillar 9: Nigeria in the world, the diaspora and the blue economy",
+      "pillar": 9,
+      "question": "How will the NDC engage the Nigerian diaspora beyond the $22 billion in annual remittances?",
+      "answer": "Nigerians abroad remitted about $22 billion in 2025 yet remain unable to vote and lack structured investment channels [Pillar 9, p. 50]. The NDC will launch 'Operation Beyond Remittance' via NIDCOM and investment agencies—offering a retail diaspora bond open to small savers alongside productive domestic investment funds—track and publish diaspora productive investments yearly, enact diaspora voting for 2031, and protect citizens' rights abroad [Pillar 9, p. 50] [Pillar 9, p. 51].",
+      "citations": [
+        "Pillar 9, p. 50",
+        "Pillar 9, p. 51"
+      ],
+      "pages": [
+        50,
+        51
+      ]
+    },
+    {
+      "id": "faq-056",
+      "category": "Pillar 9: Nigeria in the world, the diaspora and the blue economy",
+      "pillar": 9,
+      "question": "What incentives will help diaspora professionals serve in Nigeria or return home?",
+      "answer": "The NDC will create fast-track routes for diaspora doctors, engineers, scientists, academics, financiers, and other professionals to serve in Nigerian public institutions full-time, part-time, on sabbatical, or remotely with competitive pay and protected tenure [Pillar 9, p. 50] [Pillar 9, p. 51]. Returning home will be eased through faster recognition of foreign qualifications, duty relief on professional tools and household effects, and bilateral pension and social-security agreements so years worked abroad still count [Pillar 9, p. 51].",
+      "citations": [
+        "Pillar 9, p. 50",
+        "Pillar 9, p. 51"
+      ],
+      "pages": [
+        50,
+        51
+      ]
+    },
+    {
+      "id": "faq-057",
+      "category": "Pillar 9: Nigeria in the world, the diaspora and the blue economy",
+      "pillar": 9,
+      "question": "How will the NDC close Nigeria's fish production deficit using its blue economy?",
+      "answer": "Despite having roughly 853 km of coastline and a 200-nautical-mile exclusive economic zone, Nigeria produces only about 1.4 million tonnes of fish against 3.6 million tonnes of demand, spending $1 billion or more annually on fish imports [Pillar 9, p. 51]. The NDC will test the Ministry of Marine and Blue Economy by closing most of this gap through aquaculture feed, fingerlings, cold storage, and credit, equipping artisanal and industrial fishers, and deploying the Navy and new Coast Guard to halt illegal, unreported, and unregulated fishing [Pillar 9, p. 51].",
+      "citations": [
+        "Pillar 9, p. 51"
+      ],
+      "pages": [
+        51
+      ]
+    },
+    {
+      "id": "faq-058",
+      "category": "Pillar 9: Nigeria in the world, the diaspora and the blue economy",
+      "pillar": 9,
+      "question": "What are the NDC's plans for Nigerian shipbuilding, Eastern ports, and marine renewables?",
+      "answer": "The NDC will deploy the Cabotage Vessel Financing Fund—disbursed transparently with every loan published—to build a competitive Nigerian shipbuilding industry and turn Nigerian ports into West and Central Africa's logistics hub [Pillar 9, p. 50] [Pillar 9, p. 51]. It will complete planned deep-sea ports, modernise the Eastern ports at Port Harcourt, Ibom, Onne, Warri, and Calabar with rail and inland dry-port links, and explore offshore wind, marine renewables, and mangrove-protecting coastal tourism [Pillar 9, p. 51].",
+      "citations": [
+        "Pillar 9, p. 50",
+        "Pillar 9, p. 51"
+      ],
+      "pages": [
+        50,
+        51
+      ]
+    },
+    {
+      "id": "faq-059",
+      "category": "Pillar 10: Health: quality care for every Nigerian",
+      "pillar": 10,
+      "question": "How will the NDC fix primary healthcare centres across Nigeria's 17,600 wards?",
+      "answer": "Although the APC promised a functioning primary health centre (PHC) in every ward (~17,600), only around 900 were revitalised by April 2025, and typical PHCs meet just 41% of the national minimum standard [Pillar 10, p. 53] [Pillar 10, p. 56]. Partnering with states and LGAs, the NDC will ensure one fully compliant PHC in every ward (staff, medicines, diagnostics, solar power, clean water, sanitation, records, and referrals), publish compliance annually, integrate community health workers into a supervised workforce, and tie performance-tracked Basic Health Care Provision Fund releases (>=1% of CRF) to results [Pillar 10, p. 53] [Pillar 10, p. 54] [Pillar 10, p. 56].",
+      "citations": [
+        "Pillar 10, p. 53",
+        "Pillar 10, p. 54",
+        "Pillar 10, p. 56"
+      ],
+      "pages": [
+        53,
+        54,
+        56
+      ]
+    },
+    {
+      "id": "faq-060",
+      "category": "Pillar 10: Health: quality care for every Nigerian",
+      "pillar": 10,
+      "question": "How will the NDC cut out-of-pocket health spending and expand health insurance?",
+      "answer": "Households currently pay about 72% of healthcare costs out of pocket (WHO measure; 59% on national accounts), while only about one in ten Nigerians has effective health insurance [Pillar 10, p. 53] [Pillar 10, p. 56]. The NDC will raise health from 4.26% of the 2026 federal budget to at least 10% in its first budget and 15% (the Abuja target) by 2031, strengthen the NHIA to drive universal coverage, fully fund and publish the Vulnerable Group Fund for poor households, pregnant women, children, older people, persons with disabilities, and people living with HIV, link PHCs to insurance, require HMOs to publish claims/quality data, and launch a dedicated Health Bank [Pillar 10, p. 54] [Pillar 10, p. 56].",
+      "citations": [
+        "Pillar 10, p. 53",
+        "Pillar 10, p. 54",
+        "Pillar 10, p. 56"
+      ],
+      "pages": [
+        53,
+        54,
+        56
+      ]
+    },
+    {
+      "id": "faq-061",
+      "category": "Pillar 10: Health: quality care for every Nigerian",
+      "pillar": 10,
+      "question": "What emergency, security-forces, and deadly-disease coverage will Nigerians receive?",
+      "answer": "The NDC will provide insurance coverage for treating Nigeria's five deadliest diseases, partner with motor insurers and existing compensation funds to deliver free accident and trauma emergency care at nominated hospitals in every LGA, and give active-duty military, police, and security personnel free medical insurance covering 100% of their medical costs [Pillar 10, p. 54].",
+      "citations": [
+        "Pillar 10, p. 54"
+      ],
+      "pages": [
+        54
+      ]
+    },
+    {
+      "id": "faq-062",
+      "category": "Pillar 10: Health: quality care for every Nigerian",
+      "pillar": 10,
+      "question": "What are the NDC's targets and policies for mothers, babies, nutrition, and child immunisation?",
+      "answer": "Nigeria accounts for 29% of global maternal deaths at 993 per 100,000 live births (2023), 110 under-five deaths and 41 newborn deaths per 1,000 births, 40% under-five stunting, and a drop in vaccination leaving zero-dose children up from 19% to 31% [Pillar 10, p. 53]. Working with states, the NDC will make antenatal care and delivery free in every public facility (expanding free caesarean coverage to every birth) and target by 2031: maternal deaths below 500 per 100,000, under-five deaths below 75 per 1,000, skilled birth attendance up from 46% to 75%, full child immunisation up from 39% to 80%, and stunting below 30% [Pillar 10, p. 54] [Pillar 10, p. 56].",
+      "citations": [
+        "Pillar 10, p. 53",
+        "Pillar 10, p. 54",
+        "Pillar 10, p. 56"
+      ],
+      "pages": [
+        53,
+        54,
+        56
+      ]
+    },
+    {
+      "id": "faq-063",
+      "category": "Pillar 10: Health: quality care for every Nigerian",
+      "pillar": 10,
+      "question": "How will the NDC sustain the HIV response and protect Nigeria from foreign-aid cuts?",
+      "answer": "The NDC will guarantee quality-assured antiretroviral therapy for the roughly 2 million Nigerians living with HIV regardless of location or ability to pay, make viral suppression the central published yearly indicator (building on 2025 NACA rates of 87% diagnosed, 98% on treatment, 95% suppressed), integrate HIV care with TB, NCDs, and mental health, strengthen PMTCT, fight discrimination, and raise domestic federal and state HIV financing every year so Nigerian lives do not depend on foreign aid cuts [Pillar 10, p. 54] [Pillar 10, p. 55] [Pillar 10, p. 56].",
+      "citations": [
+        "Pillar 10, p. 54",
+        "Pillar 10, p. 55",
+        "Pillar 10, p. 56"
+      ],
+      "pages": [
+        54,
+        55,
+        56
+      ]
+    },
+    {
+      "id": "faq-064",
+      "category": "Pillar 10: Health: quality care for every Nigerian",
+      "pillar": 10,
+      "question": "How will the NDC retain health workers, upgrade hospitals, and curb fake medicines?",
+      "answer": "After more than 42,000 nurses left Nigeria in three years, the NDC will review health-worker pay, allowances, and working conditions within 12 months to end strikes, expand specialist training, offer rural allowances and safer workplaces ('Train and Retain'), fund the 2024 National Health Workforce Migration Policy via ethical bilateral deals, and launch a Nigerian Health Professionals Diaspora Programme [Pillar 10, p. 53] [Pillar 10, p. 55]. It will also modernise federal tertiary hospitals to curb medical tourism, expand cancer/trauma centres, strengthen NAFDAC against fake drugs via pooled procurement, back local medicine/vaccine manufacturing and validated herbal research, digitise interoperable health records, and fund NCDC One Health research [Pillar 10, p. 55].",
+      "citations": [
+        "Pillar 10, p. 53",
+        "Pillar 10, p. 55"
+      ],
+      "pages": [
+        53,
+        55
+      ]
+    },
+    {
+      "id": "faq-065",
+      "category": "Pillar 11: Technology, the digital economy and a state citizens can see",
+      "pillar": 11,
+      "question": "How will the NDC bind its own leaders using technology and open data?",
+      "answer": "Because Nigeria ranked 142nd on the 2025 Corruption Perceptions Index (scoring 26/100 versus 58 in Botswana and Rwanda), the NDC will bind leaders first: the President, Vice-President, and every minister will publish asset declarations upon taking and leaving office, contract publication and procurement rules will be locked into law and independently verified annually, digital infrastructure agency heads will be recruited on published criteria for fixed terms, and investors will face zero retrospective tax or regulatory changes [Pillar 11, p. 58] [Pillar 11, p. 59].",
+      "citations": [
+        "Pillar 11, p. 58",
+        "Pillar 11, p. 59"
+      ],
+      "pages": [
+        58,
+        59
+      ]
+    },
+    {
+      "id": "faq-066",
+      "category": "Pillar 11: Technology, the digital economy and a state citizens can see",
+      "pillar": 11,
+      "question": "What is the NDC's plan for broadband, Project BRIDGE, data affordability, and the 5% telecom excise?",
+      "answer": "While NCC reported 57.4% subscription broadband penetration in July 2026, only about 45% of Nigerians actually use the internet [Pillar 11, p. 58] [Pillar 11, p. 61]. The NDC will fast-track Project BRIDGE—backed by about US$800 million from the World Bank (US$500 million approved October 2025), AfDB, and EBRD—to bring fibre broadband to every state capital, tertiary institution, public school, health facility, and local government office, raising actual internet usage to at least two in three Nigerians by 2031 [Pillar 11, p. 59] [Pillar 11, p. 60] [Pillar 11, p. 61]. It will make a basic data basket cost at most 5% of income for the poorest 40% by cutting operator power and right-of-way costs, protect telecom assets as critical infrastructure, and permanently keep off the 5% telecom excise with no new taxes on calls, texts, or data [Pillar 11, p. 59] [Pillar 11, p. 61].",
+      "citations": [
+        "Pillar 11, p. 58",
+        "Pillar 11, p. 59",
+        "Pillar 11, p. 60",
+        "Pillar 11, p. 61"
+      ],
+      "pages": [
+        58,
+        59,
+        60,
+        61
+      ]
+    },
+    {
+      "id": "faq-067",
+      "category": "Pillar 11: Technology, the digital economy and a state citizens can see",
+      "pillar": 11,
+      "question": "How will Pillar 11 support tech startups, AI capability, creators, and digital skills?",
+      "answer": "The NDC will implement the Nigeria Startup Act in full, turning its portal into a one-stop shop where founders register and claim incentives within days without shifting levies, scale and fund the Nigerian-language AI model launched in 2025 with shared public compute and open datasets, keep a public risk register of government AI systems, and chair a quarterly presidential science and technology council targeting R&D toward 0.5% of GDP [Pillar 11, p. 59] [Pillar 11, p. 60] [Pillar 11, p. 61]. It will also enforce anti-piracy copyright for Nollywood, music, and fashion exports, and fund digital skills training where at least 60% of trainees are in paid work or self-employment 12 months later [Pillar 11, p. 59] [Pillar 11, p. 61].",
+      "citations": [
+        "Pillar 11, p. 59",
+        "Pillar 11, p. 60",
+        "Pillar 11, p. 61"
+      ],
+      "pages": [
+        59,
+        60,
+        61
+      ]
+    },
+    {
+      "id": "faq-068",
+      "category": "Pillar 11: Technology, the digital economy and a state citizens can see",
+      "pillar": 11,
+      "question": "What are the 'eight digital commitments' for government services, NOCOPO, and data centres?",
+      "answer": "Under its eight digital commitments (Connect, Afford, Employ, Serve, Build, Account, Trust, Count), the NDC will put the 50 most-used federal services online or via accredited agents using Nigeria Data Protection Act-compliant logged exchange, pay farmer and social transfers straight into NIN-verified accounts (building on ~136 million NIN enrolments and >₦1 quadrillion in 2024 e-payments), mandate 100% NOCOPO e-procurement publication by law by May 2029, run a 100-day tech spending review moving agencies to local Nigerian cloud data centres, attract data-centre investment well beyond today's <100 MW capacity, and set audited cybersecurity standards [Pillar 11, p. 58] [Pillar 11, p. 59] [Pillar 11, p. 60] [Pillar 11, p. 61].",
+      "citations": [
+        "Pillar 11, p. 58",
+        "Pillar 11, p. 59",
+        "Pillar 11, p. 60",
+        "Pillar 11, p. 61"
+      ],
+      "pages": [
+        58,
+        59,
+        60,
+        61
+      ]
+    },
+    {
+      "id": "faq-069",
+      "category": "Pillar 11: Technology, the digital economy and a state citizens can see",
+      "pillar": 11,
+      "question": "What specific technical safeguards will verify election results under Pillar 11?",
+      "answer": "In addition to amending the Electoral Act 2026 to define 'communication failure', log and certify every device failure, and enforce an upload deadline before ward collation, the NDC will connect every polling unit with satellite backup, commission independent public security audits of BVAS and IReV before every general election, publish every polling-unit result sheet and accreditation count as open machine-readable data, and prove the reforms in off-cycle governorship elections prior to 2031 [Pillar 11, p. 60] [Pillar 11, p. 61].",
+      "citations": [
+        "Pillar 11, p. 60",
+        "Pillar 11, p. 61"
+      ],
+      "pages": [
+        60,
+        61
+      ]
+    },
+    {
+      "id": "faq-070",
+      "category": "Pillar 11: Technology, the digital economy and a state citizens can see",
+      "pillar": 11,
+      "question": "How will Pillar 11's digital agenda be funded, and what trade-offs does the manifesto acknowledge?",
+      "answer": "Commitments will be paid for from already earmarked sources—Project BRIDGE (including $500 million World Bank financing), the technology share of the Development Levy (kept ring-fenced under corporate tax reform), the Universal Service Provision Fund, and competitively procured private capital—requiring no new consumer tax, with pre-election costing under minimum, base, and expanded scenarios and annual 29 May reporting [Pillar 11, p. 60]. The manifesto candidly warns that open procurement will face resistance, joined-up data requires strict privacy oversight, internet prices will fall gradually, states control right-of-way and land, and reliable power remains the hardest digital constraint [Pillar 11, p. 61].",
+      "citations": [
+        "Pillar 11, p. 60",
+        "Pillar 11, p. 61"
+      ],
+      "pages": [
+        60,
+        61
+      ]
+    },
+    {
+      "id": "faq-071",
+      "category": "Pillar 12: Fairness, inequality and social justice",
+      "pillar": 12,
+      "question": "How has poverty changed in recent years and how many Nigerians does the NDC target lifting out of poverty?",
+      "answer": "Under the APC government, poverty rose every year from 56% (2023) to 61% (2024) and 63% (2025)—about 140 million Nigerians (World Bank) [Pillar 12, p. 63] [Pillar 12, p. 64]. The NDC targets reversing this trend so poverty falls every year—measured and published by the NBS—with the goal of moving about 100 million Nigerians out of poverty by 2031 [Pillar 12, p. 63] [Pillar 12, p. 64].",
+      "citations": [
+        "Pillar 12, p. 63",
+        "Pillar 12, p. 64"
+      ],
+      "pages": [
+        63,
+        64
+      ]
+    },
+    {
+      "id": "faq-072",
+      "category": "Pillar 12: Fairness, inequality and social justice",
+      "pillar": 12,
+      "question": "What concrete commitments does the NDC make to Nigerian women?",
+      "answer": "Contrastingly to the APC giving women just 7 of 48 cabinet posts after the October 2024 reshuffle despite promising 35%, the NDC will reserve at least 35% of federal appointments for women, support a constitutional amendment for reserved legislative seats for women, allow foreign-born husbands of Nigerian women to acquire citizenship just as foreign wives of Nigerian men can, and fight gender-based violence and trafficking with a strengthened NAPTIP [Pillar 12, p. 63] [Pillar 12, p. 64].",
+      "citations": [
+        "Pillar 12, p. 63",
+        "Pillar 12, p. 64"
+      ],
+      "pages": [
+        63,
+        64
+      ]
+    },
+    {
+      "id": "faq-073",
+      "category": "Pillar 12: Fairness, inequality and social justice",
+      "pillar": 12,
+      "question": "What does Pillar 12 offer young Nigerians, including in sports and policy voice?",
+      "answer": "The NDC promises a standalone youth agenda featuring venture finance for young founders, backing for the digital and creative industries, a standing youth council with real policy influence, and a special presidential initiative supporting national sports development through academies, training, and facilities in partnership with states and local governments [Pillar 12, p. 63].",
+      "citations": [
+        "Pillar 12, p. 63"
+      ],
+      "pages": [
+        63
+      ]
+    },
+    {
+      "id": "faq-074",
+      "category": "Pillar 12: Fairness, inequality and social justice",
+      "pillar": 12,
+      "question": "What are the NDC's commitments to persons with disabilities?",
+      "answer": "The NDC will enforce the Discrimination Against Persons with Disabilities (Prohibition) Act 2018 in full—including accessible public buildings and transport and strict enforcement of the 5% employment quota for persons with disabilities in the public service [Pillar 12, p. 63].",
+      "citations": [
+        "Pillar 12, p. 63"
+      ],
+      "pages": [
+        63
+      ]
+    },
+    {
+      "id": "faq-075",
+      "category": "Pillar 12: Fairness, inequality and social justice",
+      "pillar": 12,
+      "question": "How will social safety-net cash transfers and retiree pensions be fixed?",
+      "answer": "Whereas the APC promised transfers to 15 million households and paid 8.5 million by September 2025 with an opaque register, the NDC will open, clean, and publish the National Social Register using a verifiable formula, pay every eligible household digitally so every naira is traceable to a real person, and link support to skills, credit, and work [Pillar 12, p. 63] [Pillar 12, p. 64]. For retirees, it will clear pension arrears, pay pensions on time and in full, and enforce constitutional pension indexing whenever public salaries rise (and at least every five years) [Pillar 12, p. 64].",
+      "citations": [
+        "Pillar 12, p. 63",
+        "Pillar 12, p. 64"
+      ],
+      "pages": [
+        63,
+        64
+      ]
+    },
+    {
+      "id": "faq-076",
+      "category": "Pillar 12: Fairness, inequality and social justice",
+      "pillar": 12,
+      "question": "How will the NDC track inequality across states and improve access to justice for poor citizens?",
+      "answer": "The NDC will publish an annual national report on poverty, income inequality, and gender and regional gaps for every single state [Pillar 12, p. 64]. It will also expand legal aid so poor Nigerians can defend their rights and expedite trials for people held in pre-trial detention [Pillar 12, p. 64].",
+      "citations": [
+        "Pillar 12, p. 64"
+      ],
+      "pages": [
+        64
+      ]
+    },
+    {
+      "id": "faq-077",
+      "category": "Financing: How we will pay for it",
+      "pillar": null,
+      "question": "Why does the NDC highlight a fiscal squeeze despite higher FAAC revenues and ₦21.6 trillion in tax?",
+      "answer": "Although federal, state, and local governments shared ₦2.036 trillion from March 2026 revenue (nearly triple March 2023's ₦714.6 billion) and official H1 2026 tax collections across all three tiers totalled ₦21.6 trillion, the revenue the federal government actually retains to pay federal debt interest was only ₦6.2 trillion in H1 2026 against ₦7.7 trillion in interest payments (World Bank), with interest projected to consume over half of federal revenue in 2026 (IMF) [Financing, p. 65]. The NDC plans 10 non-household-tax-hiking financing sources, putting households last rather than first [Financing, p. 65] [Financing, p. 67].",
+      "citations": [
+        "Financing, p. 65",
+        "Financing, p. 67"
+      ],
+      "pages": [
+        65,
+        67
+      ]
+    },
+    {
+      "id": "faq-078",
+      "category": "Financing: How we will pay for it",
+      "pillar": null,
+      "question": "What is 'Source 1'—the largest and fastest way the NDC will fund its manifesto?",
+      "answer": "Source 1 ('Stop the waste and the theft: Zero Tolerance to Corruption') relies on Proof-of-Execution before every payment, zero-based budgets, abolishing Service-Wide Votes as a discretionary pool (~₦8.7 trillion in the 2026 budget proposal), capping and publishing tax waivers, a leaner productive civil service, lower political pay and perks, open bidding, and metering every barrel of crude to stem theft (which cost Nigeria $46 billion from 2009 to 2020 per NEITI) [Financing, p. 65].",
+      "citations": [
+        "Financing, p. 65"
+      ],
+      "pages": [
+        65
+      ]
+    },
+    {
+      "id": "faq-079",
+      "category": "Financing: How we will pay for it",
+      "pillar": null,
+      "question": "How will PPPs, private investment, diaspora remittances, pensions, MOFI, and NSIA fund development (Sources 2–6)?",
+      "answer": "Sources 2–6 mobilise non-budget capital: Source 2 integrates transparent PPPs from design through delivery for infrastructure beyond budget capacity; Source 3 attracts private capital into refineries, roads, power, and factories via guaranteed crude, secured corridors, and performance concessions (using concessional loans only for revenue-earning/saving projects); Source 4 taps ~$25 billion in annual diaspora remittances and ~₦32 trillion (printed as N32 trillion) in pension funds; Source 5 supports MOFI to grow assets from ~₦42 trillion (N42 trillion) to ~₦100 trillion (N100 trillion) for equity release; and Source 6 partners NSIA with DFIs for cheap long-term climate and sustainable development finance [Financing, p. 66].",
+      "citations": [
+        "Financing, p. 66"
+      ],
+      "pages": [
+        66
+      ]
+    },
+    {
+      "id": "faq-080",
+      "category": "Financing: How we will pay for it",
+      "pillar": null,
+      "question": "How much revenue will Sources 7–10 (tax base, capital market, exports, economic trees) generate?",
+      "answer": "Source 7 widens the tax base from about 10% to 15% of GDP (+5 percentage points by 2031) via a single taxpayer ID, free e-invoicing, a simplified micro-trader return, and high-earner/large-firm enforcement—worth roughly ₦4.5–5 trillion per GDP point before federal/state/LGA sharing (around half reaches the federal budget) [Financing, p. 67] [Financing, p. 70]. Source 8 expands the capital market to $1 trillion (>=60% of GDP) by listing viable SOEs such as NNPC, NLNG, BoI, and BoA; Source 9 grows SME and business export tax revenue; and Source 10 partners with states and LGAs to plant 10 million economic trees per state and FCT, potentially generating over ₦30 trillion (N30 trillion) in medium-to-long-term revenue [Financing, p. 67].",
+      "citations": [
+        "Financing, p. 67",
+        "Financing, p. 70"
+      ],
+      "pages": [
+        67,
+        70
+      ]
+    },
+    {
+      "id": "faq-081",
+      "category": "Financing: How we will pay for it",
+      "pillar": null,
+      "question": "Specifically, what pays for health, education, police, energy coupons, Autogas, and power?",
+      "answer": "The manifesto pairs each major commitment to a non-household-rate-hike source: health (10% rising to 15%) and health insurance for the poorest are funded from discretionary Service-Wide Votes, capped waivers, and cut perks; education (toward 15%), classrooms, and school meals from tax-base growth, state matching grants, and borrowing-rule capex; police expansion and 112 centres from the protected security budget, VIP-duty redeployments, and open defence contracting savings; energy coupons (3–4 years) from the subsidy-savings account; lower pump taxes/levies from a wider tax base and crude metering; Autogas conversions from redirected revolving intervention funds; the National Victims' Support Fund from recovered ransom and criminal assets; and power from private capital, concessions, and earning concessional loans [Financing, p. 68] [Financing, p. 69].",
+      "citations": [
+        "Financing, p. 68",
+        "Financing, p. 69"
+      ],
+      "pages": [
+        68,
+        69
+      ]
+    },
+    {
+      "id": "faq-082",
+      "category": "Financing: How we will pay for it",
+      "pillar": null,
+      "question": "Does the NDC rely on higher oil production (3 million bpd) to pay for its manifesto promises?",
+      "answer": "No; while the NDC plans to raise oil production capacity from 1.68 million bpd (August 2026) to 3 million bpd—noting roughly that every extra 100,000 bpd at $60/barrel yields about $2.2 billion a year before costs—it explicitly excludes this upside from its baseline spending plan [Financing, p. 68]. Any surplus oil revenue that arrives goes first to paying down expensive debt and into a transparent stabilisation fund, never into new recurrent running costs [Financing, p. 68] [Financing, p. 69].",
+      "citations": [
+        "Financing, p. 68",
+        "Financing, p. 69"
+      ],
+      "pages": [
+        68,
+        69
+      ]
+    },
+    {
+      "id": "faq-083",
+      "category": "Financing: How we will pay for it",
+      "pillar": null,
+      "question": "What are the 11 fiscal rules governing the NDC's budgets, debt, subsidy savings, and state grants?",
+      "answer": "The 11 fiscal rules mandate: (1) no borrowing for consumption, closing the recurrent gap by 2029 and naming every loan; (2) ring-fencing education, health, and security; (3) a year-by-year costed first budget; (4) cutting protection for the poorest last; (5) bringing interest below [30%] by 2031 (table goal: below 35%) and auditing/refinancing post-2015 loans; (6) cautious oil assumptions with an audited stabilisation fund; (7) auditing post-2023 subsidy/FX savings and depositing 2027+ savings into a dedicated subsidy-savings account starting with energy coupons; (8) putting idle/recovered federal assets on a public register for sale/lease/use within [two] years; (9) paying state matching grants only on measured results; (10) cutting governance costs in year one; and (11) making NASS's Budget and Research Office legally independent alongside a plain one-page citizens' budget [Financing, p. 68] [Financing, p. 69] [Financing, p. 70].",
+      "citations": [
+        "Financing, p. 68",
+        "Financing, p. 69",
+        "Financing, p. 70"
+      ],
+      "pages": [
+        68,
+        69,
+        70
+      ]
+    },
+    {
+      "id": "faq-084",
+      "category": "Financing: How we will pay for it",
+      "pillar": null,
+      "question": "What happens if oil drops to $50/barrel, tax revenue falls 10% short, or an emergency strikes?",
+      "answer": "The manifesto's contingency plan sets exact responses: if oil falls to $50/barrel or output misses target, draw on the stabilisation fund, slow capital projects in a pre-published order, and protect social spending; if tax revenue is 10% below plan, phase programmes slower without cutting education, health, security, or poverty protection or borrowing for running costs; if interest rates rise or the naira falls sharply, halt non-FX-earning foreign loans and refinance expensive debt first; and for major security, health, or natural emergencies, draw on a dedicated [1%] annual contingency reserve reported quarterly [Financing, p. 70]. By 2031, fiscal targets move deficit from ~6.4% to <=3%, interest from ~54% to <35%, tax from ~10% to 15% of GDP, health from 4.26% to 15%, and education from 6.05% to >=12%, backed by a pre-election year-by-year costing annex [Financing, p. 70] [Financing, p. 71].",
+      "citations": [
+        "Financing, p. 70",
+        "Financing, p. 71"
+      ],
+      "pages": [
+        70,
+        71
+      ]
+    },
+    {
+      "id": "faq-085",
+      "category": "The First 100 Days",
+      "pillar": null,
+      "question": "When does the First 100 Days plan begin and how will the government report on it?",
+      "answer": "The Obi–Kwankwaso administration will begin on inauguration day, 29 May 2027, act on all 16 named commitments by early September 2027, and report publicly to Nigerians on day 100 on every single one [First 100 Days, p. 72].",
+      "citations": [
+        "First 100 Days, p. 72"
+      ],
+      "pages": [
+        72
+      ]
+    },
+    {
+      "id": "faq-086",
+      "category": "The First 100 Days",
+      "pillar": null,
+      "question": "What executive cuts and institutional teams will the President launch on Day One (29 May 2027)?",
+      "answer": "On Day One (items 1–4), the administration will: (1) cut pay, allowances, convoys, and foreign travel for the President, Vice-President, and political appointees and publish the figures; (2) declare national emergencies in food production and manufacturing, each with a delivery unit reporting to the President; (3) hold the first weekly operational security meeting chaired by the President with the National Security Council and intelligence chiefs; and (4) constitute both the power-sector technical group and the waste-and-duplication review team [First 100 Days, p. 72].",
+      "citations": [
+        "First 100 Days, p. 72"
+      ],
+      "pages": [
+        72
+      ]
+    },
+    {
+      "id": "faq-087",
+      "category": "The First 100 Days",
+      "pillar": null,
+      "question": "What food and security actions are scheduled within the First Month?",
+      "answer": "During the First Month (items 5–6), the government will open the national food-production drive with public, state-by-state targets and deliver dry-season farm inputs through a verified farmer register, and designate the first priority farm and highway corridors to be cleared and held [First 100 Days, p. 72].",
+      "citations": [
+        "First 100 Days, p. 72"
+      ],
+      "pages": [
+        72
+      ]
+    },
+    {
+      "id": "faq-088",
+      "category": "The First 100 Days",
+      "pillar": null,
+      "question": "What governance, transparency, and citizen engagement actions happen in the First Month?",
+      "answer": "During the First Month (items 7–8), the administration will begin presidential town halls across all six geopolitical zones, issue a directive mandating open competitive bidding for all new federal contracts, and begin publishing Federal Executive Council (FEC) decisions every week [First 100 Days, p. 72].",
+      "citations": [
+        "First 100 Days, p. 72"
+      ],
+      "pages": [
+        72
+      ]
+    },
+    {
+      "id": "faq-089",
+      "category": "The First 100 Days",
+      "pillar": null,
+      "question": "What will be done on electricity and major infrastructure audits by Day 100?",
+      "answer": "By Day 100 (items 9–10), the administration will resolve gas-supply and payment bottlenecks holding back thermal power plants and begin weekly publication of megawatts generated, transmitted, and delivered, and commission independent value-for-money audits of all major ongoing projects, explicitly including the Lagos–Calabar Coastal Highway [First 100 Days, p. 72].",
+      "citations": [
+        "First 100 Days, p. 72"
+      ],
+      "pages": [
+        72
+      ]
+    },
+    {
+      "id": "faq-090",
+      "category": "The First 100 Days",
+      "pillar": null,
+      "question": "What actions on state refineries and fuel-import transparency are scheduled by Day 100?",
+      "answer": "By Day 100 (item 11), the NDC will launch open competitive bidding to concession the four state refineries and publish the full list of fuel-import licences and allocations [First 100 Days, p. 73].",
+      "citations": [
+        "First 100 Days, p. 73"
+      ],
+      "pages": [
+        73
+      ]
+    },
+    {
+      "id": "faq-091",
+      "category": "The First 100 Days",
+      "pillar": null,
+      "question": "Which election, anti-corruption, and constitutional bills go to the National Assembly by Day 100?",
+      "answer": "By Day 100 (item 12), the administration will send to the National Assembly: a bill making electronic transmission of election results genuinely mandatory by closing the 'communication failure' loophole; constitutional amendments creating an Office of Special Counsel and separating the Attorney-General from the Minister of Justice; and the Federal Audit Service and Whistleblower Protection bills [First 100 Days, p. 73].",
+      "citations": [
+        "First 100 Days, p. 73"
+      ],
+      "pages": [
+        73
+      ]
+    },
+    {
+      "id": "faq-092",
+      "category": "The First 100 Days",
+      "pillar": null,
+      "question": "What policing, budget, MSME, education, pension, and social-register steps finish by Day 100?",
+      "answer": "By Day 100 (items 13–16), the NDC will: stand up the specialised mobile police command, deploy initial rapid-response units in worst-affected states, launch Safe Schools, and begin clearing priority corridors; present a first budget raising health to >=10% of spending, abolishing discretionary Service-Wide Votes, and capping tax waivers; launch the MSME finance facility, young founders' venture fund, and school-meals and classroom programmes in initial states; and begin opening the social register for public verification, clearing pension arrears oldest first on a published timetable, and publishing a monthly basic food basket price [First 100 Days, p. 73].",
+      "citations": [
+        "First 100 Days, p. 73"
+      ],
+      "pages": [
+        73
+      ]
+    },
+    {
+      "id": "faq-093",
+      "category": "The 2031 Scorecard & Track Record",
+      "pillar": null,
+      "question": "What is the Obi–Kwankwaso one-term agreement, and when is the 2027 election?",
+      "answer": "Peter Obi (Presidential Candidate) and Rabiu Musa Kwankwaso (Vice-Presidential Candidate) have agreed to share one NDC ticket for a single four-year term, pledging in their Covenant to serve one term and hand over in peace [Foreword, p. 3] [Our Covenant, p. 77]. Voters choose on 16 January 2027 [Our Covenant, p. 77].",
+      "citations": [
+        "Foreword, p. 3",
+        "Our Covenant, p. 77"
+      ],
+      "pages": [
+        3,
+        77
+      ]
+    },
+    {
+      "id": "faq-094",
+      "category": "The 2031 Scorecard & Track Record",
+      "pillar": null,
+      "question": "What are the 10 questions and overarching GDP target by which the NDC asks voters to judge it?",
+      "answer": "The NDC asks voters to judge it at term's end by 10 questions—whether families travel and farm without fear, children are safe and learning in school, food is cheaper relative to earnings, corruption is falling, institutions work for citizens, decent jobs are growing, hospitals are affordable and saving mothers/babies, electricity reaches homes and factories, every vote counts as cast, and rich–poor and regional gaps are shrinking [How We Ask to Be Judged, p. 10]. Across 51+ priority economic sectors organised into 12 pillars, the overarching target is to exceed 10% annual GDP growth alongside massive job creation and poverty, insecurity, and inequality reduction [How We Ask to Be Judged, p. 10].",
+      "citations": [
+        "How We Ask to Be Judged, p. 10"
+      ],
+      "pages": [
+        10
+      ]
+    },
+    {
+      "id": "faq-095",
+      "category": "The 2031 Scorecard & Track Record",
+      "pillar": null,
+      "question": "What are the first six 2031 Scorecard benchmarks covering security, food, inflation, manufacturing, and exports?",
+      "answer": "Published quarterly against baselines, Scorecard items 1–6 commit that by 2031: (1) people abducted are cut by at least two-thirds with zero school abductions (Pillar 1); (2) half of displaced Nigerians are safely home (Pillar 1); (3) food inflation is in single digits and lean-season hunger is halved by 2029 and ended by 2031 (Pillar 2); (4) 1 million hectares are under irrigation (Pillar 2); (5) headline inflation is in single digits and interest below 35% of federal revenue (Pillar 3); and (6) manufacturing reaches 15% of real GDP with non-oil exports of at least $12 billion (Pillar 4) [2031 Scorecard, p. 74].",
+      "citations": [
+        "2031 Scorecard, p. 74"
+      ],
+      "pages": [
+        74
+      ]
+    },
+    {
+      "id": "faq-096",
+      "category": "The 2031 Scorecard & Track Record",
+      "pillar": null,
+      "question": "What are the remaining 2031 Scorecard results covering power, fuel, education, health, elections, LGAs, and poverty?",
+      "answer": "Scorecard items 7–13 commit that by 2031: (7) over 10,000 MW is delivered reliably with no grid collapses (Pillar 5); (8) domestic refineries, including concessioned state refineries, meet demand for petrol, diesel, and jet fuel (Pillar 5); (9) out-of-school children are halved by 2029 and almost all are in school by 2031 (Pillar 6); (10) maternal deaths fall below 500 per 100,000 births (Pillar 10); (11) health hits 15% and education hits 12% or more of the federal budget (Pillars 6 & 10); (12) electronic transmission of results is mandatory in law and every local council is funded directly (Pillar 8); and (13) poverty falls significantly across all 36 states and the FCT every year (All pillars) [2031 Scorecard, p. 74].",
+      "citations": [
+        "2031 Scorecard, p. 74"
+      ],
+      "pages": [
+        74
+      ]
+    },
+    {
+      "id": "faq-097",
+      "category": "The 2031 Scorecard & Track Record",
+      "pillar": null,
+      "question": "What is Peter Obi's track record on public money, debt, and transparency as Governor of Anambra (2006–2014)?",
+      "answer": "According to his March 2014 handover statement, Peter Obi left Anambra State with ₦91.7 billion in balances and investments (about $550 million at the time, including ~$156 million in foreign-currency investments), issued no bonds, ended 2013 with about $30 million in external debt (among the lowest of any Nigerian state per DMO), and handed over a written statement of state balances to his successor [The Record, p. 75].",
+      "citations": [
+        "The Record, p. 75"
+      ],
+      "pages": [
+        75
+      ]
+    },
+    {
+      "id": "faq-098",
+      "category": "The 2031 Scorecard & Track Record",
+      "pillar": null,
+      "question": "What did Peter Obi achieve in education, health, enterprise, and national service in Anambra?",
+      "answer": "In Anambra (2006–2014), Obi returned schools to their mission owners while the state continued paying teachers and funding repairs—lifting Anambra to 1st place in the 2013 WASSCE—distributed over 22,500 laptops and 1,400 printers to secondary schools, and established Microsoft academies in over 500 schools [The Record, p. 76]. He also established Anambra's first teaching hospital at Amaku, Awka, attracted SABMiller's first greenfield brewery in Nigeria alongside other manufacturers, chaired the South-East Governors' Forum (2007–2014), and served on NEC power-sector reform committees [The Record, p. 76].",
+      "citations": [
+        "The Record, p. 76"
+      ],
+      "pages": [
+        76
+      ]
+    },
+    {
+      "id": "faq-099",
+      "category": "The 2031 Scorecard & Track Record",
+      "pillar": null,
+      "question": "What is Rabiu Musa Kwankwaso's track record on public finance, debt, and transparency in Kano?",
+      "answer": "During his second term (2011–2015), Kwankwaso took no new foreign loans—reducing Kano's external debt per DMO while using domestic borrowing for capital projects like housing estates—and flipped the state budget from 30% capital / 70% recurrent in 2011 to 65% capital / 35% recurrent in the 2014 budget [The Record, p. 75]. For transparency, he introduced a Treasury Single Account and e-payments in 2011 and published weekly Executive Council decisions and contract approvals in national newspapers [The Record, p. 75].",
+      "citations": [
+        "The Record, p. 75"
+      ],
+      "pages": [
+        75
+      ]
+    },
+    {
+      "id": "faq-100",
+      "category": "The 2031 Scorecard & Track Record",
+      "pillar": null,
+      "question": "What did Rabiu Musa Kwankwaso deliver in Kano on education, skills, enterprise, and national service?",
+      "answer": "In Kano (1999–2003, 2011–2015), Kwankwaso introduced free school meals and uniforms—more than doubling public primary enrolment from about 1 million to about 2.4 million—built 44 new secondary schools and 44 Islamic studies academies (one per LGA) by 2013, founded two state universities, and awarded over 2,600 foreign scholarships in 14 countries [The Record, p. 76]. He also founded 26 skills and entrepreneurship institutes that trained over 360,000 youths and women, set up 37 microfinance banks, and served nationally as Deputy Speaker of the House of Representatives, Minister of Defence, special envoy to Darfur and Somalia, and Senator [The Record, p. 76].",
+      "citations": [
+        "The Record, p. 76"
+      ],
+      "pages": [
+        76
+      ]
+    }
+  ]
+}

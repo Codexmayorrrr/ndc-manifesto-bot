@@ -1,0 +1,21 @@
+# Declarative reference for the Google Cloud Scheduler job that keeps the
+# Vertex/Gemini Context Cache warm by calling POST /api/internal/refresh-cache.
+# Replace PROJECT_ID, REGION, and SERVICE_URL (and inject CRON_SECRET from
+# Secret Manager) via deploy/README.md before provisioning.
+name: projects/PROJECT_ID/locations/us-central1/jobs/ndc-manifesto-cache-refresh
+description: Refresh Gemini/Vertex Context Cache for NDC 2027-2031 Manifesto before TTL expiry
+schedule: "*/30 * * * *"
+timeZone: Etc/UTC
+attemptDeadline: 180s
+retryConfig:
+  retryCount: 3
+  minBackoffDuration: 5s
+  maxBackoffDuration: 60s
+  maxDoublings: 3
+httpTarget:
+  uri: https://SERVICE_URL/api/internal/refresh-cache
+  httpMethod: POST
+  headers:
+    Content-Type: application/json
+    X-Cron-Secret: ${CRON_SECRET}
+  body: "{}"

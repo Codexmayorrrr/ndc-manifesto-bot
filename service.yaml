@@ -1,0 +1,103 @@
+apiVersion: serving.knative.dev/v1
+kind: Service
+metadata:
+  name: ndc-manifesto-bot
+  annotations:
+    run.googleapis.com/ingress: all
+    run.googleapis.com/launch-stage: GA
+spec:
+  template:
+    metadata:
+      annotations:
+        autoscaling.knative.dev/minScale: "2"
+        autoscaling.knative.dev/maxScale: "50"
+        run.googleapis.com/execution-environment: gen2
+        run.googleapis.com/startup-cpu-boost: "true"
+        run.googleapis.com/cpu-throttling: "false"
+    spec:
+      containerConcurrency: 100
+      timeoutSeconds: 300
+      serviceAccountName: ndc-manifesto-bot-sa@PROJECT_ID.iam.gserviceaccount.com
+      containers:
+        - name: ndc-manifesto-bot
+          image: us-central1-docker.pkg.dev/PROJECT_ID/ndc-manifesto-bot/ndc-manifesto-bot:latest
+          ports:
+            - name: http1
+              containerPort: 8080
+          resources:
+            limits:
+              cpu: "2"
+              memory: 1Gi
+          env:
+            - name: NODE_ENV
+              value: production
+            - name: HOSTNAME
+              value: "0.0.0.0"
+            - name: GOOGLE_GENAI_USE_VERTEXAI
+              value: "true"
+            - name: GOOGLE_CLOUD_PROJECT
+              value: PROJECT_ID
+            - name: GOOGLE_CLOUD_LOCATION
+              value: us-central1
+            - name: VERTEX_REGIONS
+              value: us-central1,europe-west1,us-east4
+            - name: GEMINI_MODEL
+              value: gemini-3-flash-preview
+            - name: GEMINI_EMBED_MODEL
+              value: gemini-embedding-001
+            - name: RATE_LIMIT_MAX
+              value: "20"
+            - name: RATE_LIMIT_WINDOW_MS
+              value: "60000"
+            - name: SEMANTIC_CACHE_THRESHOLD
+              value: "0.95"
+            - name: CONTEXT_CACHE_TTL_SECONDS
+              value: "86400"
+            - name: CONTEXT_CACHE_MIN_REMAINING_SECONDS
+              value: "1800"
+            - name: GEMINI_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: gemini-api-key
+                  key: latest
+            - name: UPSTASH_REDIS_REST_URL
+              valueFrom:
+                secretKeyRef:
+                  name: upstash-redis-rest-url
+                  key: latest
+            - name: UPSTASH_REDIS_REST_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: upstash-redis-rest-token
+                  key: latest
+            - name: UPSTASH_VECTOR_REST_URL
+              valueFrom:
+                secretKeyRef:
+                  name: upstash-vector-rest-url
+                  key: latest
+            - name: UPSTASH_VECTOR_REST_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: upstash-vector-rest-token
+                  key: latest
+            - name: CRON_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: cron-secret
+                  key: latest
+          startupProbe:
+            httpGet:
+              path: /api/health
+              port: 8080
+            initialDelaySeconds: 5
+            periodSeconds: 5
+            timeoutSeconds: 3
+            failureThreshold: 10
+          livenessProbe:
+            httpGet:
+              path: /api/health
+              port: 8080
+            initialDelaySeconds: 15
+            periodSeconds: 30
+            timeoutSeconds: 3
+            failureThreshold: 3

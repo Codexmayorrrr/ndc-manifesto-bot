@@ -1,0 +1,13 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "functions": {
+    "src/app/api/chat/route.ts": {
+      "maxDuration": 30,
+      "memory": 1024
+    },
+    "src/app/api/**/*.ts": {
+      "maxDuration": 15,
+      "memory": 1024
+    }
+  }
+}

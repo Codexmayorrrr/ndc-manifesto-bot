@@ -1,0 +1,19 @@
+# Dependencies & Build Outputs
+node_modules/
+.next/
+.vercel/
+dist-server/
+*.tsbuildinfo
+*.log
+
+# Environment Secrets
+.env
+.env.*
+!.env.example
+
+# Local Caches & SQLite Journal Sidecars (ndc_manifesto.db is tracked for zero-latency deployment)
+data/.vision_cache/
+data/.tmp_pages/
+data/.hf_cache/
+data/*.db-wal
+data/*.db-shm
