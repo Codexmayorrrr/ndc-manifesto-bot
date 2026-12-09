@@ -301,9 +301,132 @@ function repairUncitedLinesFromUnits(
     .join('\n');
 }
 
+function formatSectionCitationLabel(pillar: string): string {
+  const pillarMatch = pillar.match(/^Pillar\s+\d+/i);
+  if (pillarMatch) return pillarMatch[0].replace(/^pillar/i, 'Pillar');
+  if (/financing/i.test(pillar)) return 'Financing';
+  if (/first\s+100\s+days/i.test(pillar)) return 'First 100 Days';
+  if (/scorecard/i.test(pillar)) return '2031 Scorecard';
+  if (/past\s+record/i.test(pillar)) return 'Past Record';
+  if (/state\s+of\s+the\s+nation/i.test(pillar)) return 'State of the Nation';
+  if (/foreword|introduction|executive\s+summary/i.test(pillar)) return 'Introduction';
+  return pillar.split(':')[0].trim() || 'Manifesto';
+}
+
+function cleanExtractiveText(text: string): string {
+  return text
+    .replace(/\[Page\s+\d+\]/gi, '')
+    .replace(/\|+/g, ' ')
+    .replace(/#+\s*/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function resolvePageForField(
+  unit: HybridPolicyUnitHit['unit'],
+  snippet: string
+): number {
+  if (unit.pages.length <= 1) return unit.pages[0] ?? 1;
+  const probe = snippet.slice(0, 40).toLowerCase();
+  const verbatimLower = unit.verbatim_text.toLowerCase();
+  const pos = verbatimLower.indexOf(probe);
+  if (pos !== -1) {
+    const prefix = unit.verbatim_text.slice(0, pos);
+    const pageTags = Array.from(prefix.matchAll(/\[Page\s+(\d+)\]/gi));
+    const last = pageTags[pageTags.length - 1];
+    if (last) {
+      const n = Number(last[1]);
+      if (Number.isFinite(n) && unit.pages.includes(n)) return n;
+    }
+  }
+  return unit.pages[0] ?? 1;
+}
+
+function synthesizeExtractiveFallback(params: {
+  query: string;
+  topUnits: HybridPolicyUnitHit[];
+  manifestoMd: string;
+  promptTokensEstimated: number;
+  t0: number;
+}): Tier3SynthesisResult {
+  const heading =
+    params.topUnits[0]?.unit.topic ||
+    formatSectionCitationLabel(params.topUnits[0]?.unit.pillar || 'Manifesto');
+  const bullets: string[] = [];
+
+  for (const hit of params.topUnits.slice(0, 4)) {
+    const { unit } = hit;
+    const sec = formatSectionCitationLabel(unit.pillar);
+    const candidates: Array<{ label: string; text: string }> = [
+      { label: 'Proposal', text: unit.proposal },
+      { label: 'Financing', text: unit.financing },
+      { label: 'First 100 Days', text: unit.first_100_days },
+      { label: '2031 Target', text: unit.target_2031 },
+      { label: 'Cross-Section Note', text: unit.discrepancies },
+      { label: '2026 Baseline', text: unit.baseline_2026 },
+    ].filter((c) => c.text && c.text.trim().length > 8);
+
+    let addedForUnit = 0;
+    for (const c of candidates) {
+      if (bullets.length >= 6 || addedForUnit >= 2) break;
+      const clean = cleanExtractiveText(c.text);
+      if (!clean) continue;
+      const page = resolvePageForField(unit, clean);
+      const clipped = clean.length > 260 ? `${clean.slice(0, 257).trimEnd()}...` : clean;
+      bullets.push(`- **${c.label}:** ${clipped} [${sec}, p. ${page}]`);
+      addedForUnit++;
+    }
+
+    if (addedForUnit === 0 && unit.verbatim_text.trim()) {
+      const clean = cleanExtractiveText(unit.verbatim_text);
+      if (clean) {
+        const page = unit.pages[0] ?? 1;
+        const clipped = clean.length > 260 ? `${clean.slice(0, 257).trimEnd()}...` : clean;
+        bullets.push(`- **${unit.topic || sec}:** ${clipped} [${sec}, p. ${page}]`);
+      }
+    }
+  }
+
+  let answer =
+    bullets.length > 0
+      ? `### ${heading}\n\n${bullets.join('\n')}`
+      : 'The NDC 2027–2031 Manifesto does not contain any policy or commitment on that topic.';
+
+  const outOfScope = detectsOutOfScopeRefusal(answer);
+  let audit = verifyGroundedResponse({
+    answer,
+    manifestoMarkdown: params.manifestoMd,
+    outOfScope,
+  });
+
+  if (!audit.grounded && !outOfScope) {
+    answer = repairUncitedLinesFromUnits(answer, params.topUnits);
+    audit = verifyGroundedResponse({
+      answer,
+      manifestoMarkdown: params.manifestoMd,
+      outOfScope: false,
+    });
+  }
+
+  return {
+    answer,
+    citations: extractCitations(answer),
+    model: 'sqlite-extractive-fallback',
+    provider: 'local-extractive',
+    outOfScope,
+    groundingAudit: audit,
+    promptTokensEstimated: params.promptTokensEstimated,
+    unitsPassed: params.topUnits.length,
+    citedPages: audit.citedPages,
+    latencyMs: Math.round((performance.now() - params.t0) * 100) / 100,
+    retriedForGrounding: false,
+  };
+}
+
 /**
  * Tier 3 Synthesis: Passes ONLY the top 5 retrieved policy_units (~1,500 tokens total)
  * to a lightweight OpenAI-compatible model at temperature 0.0 and verifies via grounding-guardrail.ts.
+ * Falls back cleanly to deterministic cited extraction if LLM credentials are absent or unavailable.
  */
 export async function synthesizeFromPolicyUnits(params: {
   query: string;
@@ -312,7 +435,6 @@ export async function synthesizeFromPolicyUnits(params: {
   signal?: AbortSignal;
 }): Promise<Tier3SynthesisResult> {
   const t0 = performance.now();
-  const config = resolveSynthesizerConfig();
   const manifestoMd = await getManifestoMarkdown();
   const { contextText, estimatedTokens } = formatPolicyUnitsContext(params.topUnits);
 
@@ -344,11 +466,45 @@ export async function synthesizeFromPolicyUnits(params: {
     Math.ceil((TIER3_SYSTEM_PROMPT.length + userPrompt.length) / 4) +
     historySnippet.reduce((s, h) => s + Math.ceil(h.content.length / 4), 0);
 
-  const firstAttempt = await callOpenAICompatible({
-    config,
-    messages,
-    signal: params.signal,
-  });
+  let config: SynthesizerEndpointConfig;
+  try {
+    config = resolveSynthesizerConfig();
+  } catch {
+    return synthesizeExtractiveFallback({
+      query: params.query,
+      topUnits: params.topUnits,
+      manifestoMd,
+      promptTokensEstimated,
+      t0,
+    });
+  }
+
+  let firstAttempt: {
+    text: string;
+    model: string;
+    promptTokens?: number;
+    completionTokens?: number;
+  };
+  try {
+    firstAttempt = await callOpenAICompatible({
+      config,
+      messages,
+      signal: params.signal,
+    });
+  } catch (err) {
+    if (params.signal?.aborted) throw err;
+    console.warn(
+      '[synthesizer] Upstream LLM unavailable, serving grounded extractive fallback:',
+      err instanceof Error ? err.message : String(err)
+    );
+    return synthesizeExtractiveFallback({
+      query: params.query,
+      topUnits: params.topUnits,
+      manifestoMd,
+      promptTokensEstimated,
+      t0,
+    });
+  }
 
   let finalAnswer = firstAttempt.text;
   let finalModel = firstAttempt.model;

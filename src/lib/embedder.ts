@@ -19,6 +19,8 @@ type FeatureExtractor = (
 interface TransformersModuleLike {
   env: {
     cacheDir?: string;
+    localModelPath?: string;
+    useFSCache?: boolean;
     allowLocalModels?: boolean;
     allowRemoteModels?: boolean;
   };
@@ -34,10 +36,24 @@ let warmedUp = false;
 const queryCache = new Map<string, Float32Array>();
 const inFlightSingle = new Map<string, Promise<Float32Array>>();
 
-const dynamicImportEsm = new Function(
-  'specifier',
-  'return import(specifier);'
-) as (specifier: string) => Promise<TransformersModuleLike>;
+let lastEmbedderError: string | null = null;
+let lastEmbedderFailedAt = 0;
+const EMBEDDER_RETRY_COOLDOWN_MS = 120_000;
+
+async function loadTransformersModule(): Promise<TransformersModuleLike> {
+  const mod = (await import('@huggingface/transformers')) as unknown as Partial<TransformersModuleLike> & {
+    default?: Partial<TransformersModuleLike>;
+  };
+  const resolved = typeof mod?.pipeline === 'function' ? mod : mod?.default;
+  if (!resolved || typeof resolved.pipeline !== 'function') {
+    throw new Error('@huggingface/transformers loaded without pipeline export.');
+  }
+  return resolved as TransformersModuleLike;
+}
+
+export function getLastEmbedderError(): string | null {
+  return lastEmbedderError;
+}
 
 function normalizeCacheKey(text: string): string {
   return text.trim().replace(/\s+/g, ' ');
@@ -102,7 +118,17 @@ async function getExtractor(): Promise<FeatureExtractor> {
   if (extractorPromise) return extractorPromise;
 
   extractorPromise = (async () => {
-    const transformers = await dynamicImportEsm('@huggingface/transformers');
+    if (lastEmbedderError && Date.now() - lastEmbedderFailedAt < EMBEDDER_RETRY_COOLDOWN_MS) {
+      throw new Error(lastEmbedderError);
+    }
+
+    let transformers: TransformersModuleLike;
+    try {
+      transformers = await loadTransformersModule();
+    } catch (err) {
+      lastEmbedderError = err instanceof Error ? err.message : String(err);
+      throw err;
+    }
     const { cacheDir, localFilesOnly } = resolveCacheConfig();
     try {
       fs.mkdirSync(cacheDir, { recursive: true });
@@ -111,17 +137,46 @@ async function getExtractor(): Promise<FeatureExtractor> {
     }
 
     transformers.env.cacheDir = cacheDir;
+    transformers.env.localModelPath = cacheDir;
+    transformers.env.useFSCache = true;
     transformers.env.allowLocalModels = true;
     if (localFilesOnly) {
       transformers.env.allowRemoteModels = false;
     }
 
-    const extractor = await transformers.pipeline('feature-extraction', LOCAL_EMBED_MODEL_ID, {
+    const isServerless = Boolean(process.env.VERCEL || process.env.AWS_LAMBDA_FUNCTION_NAME);
+    const pipelinePromise = transformers.pipeline('feature-extraction', LOCAL_EMBED_MODEL_ID, {
       dtype: 'q8',
+      device: 'cpu',
       local_files_only: localFilesOnly,
     });
+
+    let extractor: FeatureExtractor;
+    if (isServerless && !localFilesOnly) {
+      let timer: ReturnType<typeof setTimeout> | null = null;
+      try {
+        extractor = await Promise.race([
+          pipelinePromise,
+          new Promise<never>((_, reject) => {
+            timer = setTimeout(
+              () => reject(new Error('Local BGE model cold load timed out after 10000ms.')),
+              10_000
+            );
+          }),
+        ]);
+      } finally {
+        if (timer) clearTimeout(timer);
+      }
+    } else {
+      extractor = await pipelinePromise;
+    }
+
+    lastEmbedderError = null;
+    lastEmbedderFailedAt = 0;
     return extractor;
   })().catch((err) => {
+    lastEmbedderError = err instanceof Error ? err.message : String(err);
+    lastEmbedderFailedAt = Date.now();
     extractorPromise = null;
     throw err;
   });
@@ -244,16 +299,30 @@ export async function warmLocalEmbedder(): Promise<{
   model: string;
   dims: number;
   warmupMs: number;
+  error?: string;
 }> {
   const t0 = performance.now();
-  const vec = await embedText('Nigeria Democratic Congress 2027-2031 Manifesto');
-  const warmupMs = Math.round((performance.now() - t0) * 100) / 100;
-  warmedUp = vec.length === LOCAL_EMBED_DIMS;
-  return {
-    model: LOCAL_EMBED_MODEL_ID,
-    dims: vec.length,
-    warmupMs,
-  };
+  try {
+    const vec = await embedText('Nigeria Democratic Congress 2027-2031 Manifesto');
+    const warmupMs = Math.round((performance.now() - t0) * 100) / 100;
+    warmedUp = vec.length === LOCAL_EMBED_DIMS;
+    lastEmbedderError = null;
+    return {
+      model: LOCAL_EMBED_MODEL_ID,
+      dims: vec.length,
+      warmupMs,
+    };
+  } catch (err) {
+    warmedUp = false;
+    lastEmbedderError = err instanceof Error ? err.message : String(err);
+    const warmupMs = Math.round((performance.now() - t0) * 100) / 100;
+    return {
+      model: LOCAL_EMBED_MODEL_ID,
+      dims: 0,
+      warmupMs,
+      error: lastEmbedderError,
+    };
+  }
 }
 
 export function isEmbedderWarmed(): boolean {

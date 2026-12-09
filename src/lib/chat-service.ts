@@ -3,7 +3,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { extractCitations } from './citations';
 import { getDbPath, getInMemorySqliteIndex, isPostgresMode } from './db';
-import { isEmbedderWarmed, LOCAL_EMBED_MODEL_ID } from './embedder';
+import { getLastEmbedderError, isEmbedderWarmed, LOCAL_EMBED_MODEL_ID } from './embedder';
 import { loadManifestoText, refreshOrRotateContextCache, type ChatTurnInput } from './gemini';
 import { getManifestoSectionForPage, parseManifestoPages } from './manifesto-index';
 import { checkRateLimit, isRedisConfigured, type RateLimitResult } from './redis';
@@ -266,6 +266,7 @@ export async function handleHealthRequest() {
       verifiedQa: verifiedQaCount,
       embedModel: LOCAL_EMBED_MODEL_ID,
       embedderWarmed: isEmbedderWarmed(),
+      embedderError: getLastEmbedderError(),
       redisConfigured: isRedisConfigured(),
       manifestoAvailable,
       timestamp: new Date().toISOString(),
