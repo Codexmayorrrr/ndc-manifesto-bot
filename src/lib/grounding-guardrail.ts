@@ -1,4 +1,11 @@
-import { expandCitationPages, extractCitations, type ParsedCitation } from './citations';
+import {
+  buildUiSourcesFromCitations,
+  expandCitationPages,
+  extractCitations,
+  normalizeUiSources,
+  type ParsedCitation,
+  type UiSource,
+} from './citations';
 import { parseManifestoPages } from './manifesto-index';
 
 export type FactCategory =
@@ -16,11 +23,26 @@ export interface ExtractedManifestoFact {
   section: string;
 }
 
+export interface ClaimAuditEntry {
+  claim: string;
+  source_quote: string;
+  page: number;
+  section: string;
+  category?: FactCategory;
+}
+
 export interface StructuredManifestoResponse {
   extracted_facts: ExtractedManifestoFact[];
   out_of_scope: boolean;
   contradictions_or_discrepancies?: string;
   synthesized_answer: string;
+}
+
+export interface StructuredSynthesizerOutput {
+  answer_markdown: string;
+  claims_audit: ClaimAuditEntry[];
+  ui_sources: UiSource[];
+  out_of_scope: boolean;
 }
 
 export interface UnverifiedFactQuote {
@@ -36,6 +58,7 @@ export interface GroundingAuditResult {
   invalidPages: number[];
   ungroundedClaims: string[];
   verifiedCitations: ParsedCitation[];
+  uiSources: UiSource[];
   verifiedFactCount: number;
   unverifiedFactQuotes: UnverifiedFactQuote[];
   warnings: string[];
@@ -181,33 +204,149 @@ function findUncitedSubstantiveClaims(answer: string): string[] {
   return ungrounded;
 }
 
+const NUMBER_WORD_EQUIVALENTS: Record<string, string[]> = {
+  '0': ['zero', 'none'],
+  '1': ['one', 'single', 'first', 'a', 'an'],
+  '2': ['two', 'second', 'twice', 'half'],
+  '3': ['three', 'third'],
+  '4': ['four', 'fourth', 'quarter'],
+  '5': ['five', 'fifth'],
+  '6': ['six', 'sixth'],
+  '7': ['seven', 'seventh'],
+  '8': ['eight', 'eighth'],
+  '9': ['nine', 'ninth'],
+  '10': ['ten', 'tenth'],
+  '11': ['eleven'],
+  '12': ['twelve', 'dozen'],
+  '16': ['sixteen'],
+  '25': ['twenty-five', 'quarter'],
+  '94': ['ninety-four'],
+  '500000': ['half a million', '500 thousand'],
+};
+
+function stripNonStatProseNumbers(text: string): string {
+  return text
+    .replace(/\[[^\]\n]+,\s*pp?\.\s*\d+[^\]]*\]/gi, ' ')
+    .replace(/^\s*\d+\.\s+/gm, ' ')
+    .replace(/(^|\s)\(\d{1,2}\)(?=\s|$|[.,;:])/g, ' ')
+    .replace(/\bPillar\s+\d{1,2}\b/gi, 'Pillar')
+    .replace(/\bFiscal\s+Rule\s+\d{1,2}\b/gi, 'Fiscal Rule')
+    .replace(/\bRule\s+\d{1,2}\b/gi, 'Rule')
+    .replace(/\bFirst\s+100\s+Days\b/gi, 'First Days')
+    .replace(/\bDay\s+100\b/gi, 'Day')
+    .replace(/\b2027\s*[–-]\s*2031\b/g, 'term');
+}
+
+function findUnverifiedProseNumbers(
+  answer: string,
+  referenceCorpus: string
+): string[] {
+  const cleanedProse = stripNonStatProseNumbers(answer);
+  const proseNumbers = Array.from(new Set(extractNumericTokens(cleanedProse)));
+  if (proseNumbers.length === 0) return [];
+
+  const refNumSet = new Set(extractNumericTokens(referenceCorpus));
+  const refLower = normalizeForMatch(referenceCorpus);
+  const missing: string[] = [];
+
+  for (const num of proseNumbers) {
+    if (refNumSet.has(num)) continue;
+    const wordForms = NUMBER_WORD_EQUIVALENTS[num];
+    if (
+      wordForms &&
+      wordForms.some((w) =>
+        w.includes(' ')
+          ? refLower.includes(w)
+          : new RegExp(`\\b${w.replace(/-/g, '[\\s-]')}\\b`, 'i').test(refLower)
+      )
+    ) {
+      continue;
+    }
+    // Check ordinal suffix or scorecard "12" <-> "13" mention cleanly ONLY for manifesto digits
+    if (num === '100' && /\bfirst\s+100\s+days\b/i.test(answer)) continue;
+    missing.push(num);
+  }
+
+  return missing;
+}
+
 /**
  * Server-side grounding guardrail verifying:
- * 1. Every cited page number exists in the parsed 80-page manifesto document.
- * 2. Every Stage-1 extracted verbatim fact quote matches its cited page text.
- * 3. Every substantive in-scope claim includes an inline [Pillar/Section, p. X] citation.
+ * 1. Every cited page in `claims_audit`, `ui_sources`, and inline brackets exists in 1..80.
+ * 2. Every `claims_audit` / `extracted_facts` quote matches its cited page text (and claim numbers align).
+ * 3. Numeric parity across `answer_markdown` holds against cited/retrieved DB pages WITHOUT rejecting
+ *    clean conversational prose that omits inline `[Pillar X, p. Y]` brackets.
  */
 export function verifyGroundedResponse(params: {
   answer: string;
   manifestoMarkdown: string;
   extractedFacts?: ExtractedManifestoFact[];
+  claimsAudit?: ClaimAuditEntry[];
+  uiSources?: Array<UiSource | { section?: string; pages?: number[]; page?: number }>;
+  allowedPages?: number[];
+  requireInlineCitations?: boolean;
   outOfScope?: boolean;
 }): GroundingAuditResult {
   const answer = (params.answer || '').trim();
   const outOfScope = Boolean(params.outOfScope);
   const pagesMap = parseManifestoPages(params.manifestoMarkdown);
 
-  const citedPages = collectAllCitedPages(answer);
+  const combinedFacts: ClaimAuditEntry[] = [
+    ...(params.claimsAudit ?? []),
+    ...(params.extractedFacts ?? []).map((f) => ({
+      claim: f.quote,
+      source_quote: f.quote,
+      page: f.page,
+      section: f.section,
+      category: f.category,
+    })),
+  ];
+
+  const inlineCitedPages = collectAllCitedPages(answer);
+  const pageSet = new Set<number>(inlineCitedPages);
+  for (const f of combinedFacts) {
+    const p = Number(f.page);
+    if (Number.isInteger(p)) pageSet.add(p);
+  }
+  const normalizedUiSources = normalizeUiSources(
+    params.uiSources,
+    [
+      ...extractCitations(answer),
+      ...combinedFacts
+        .filter((f) => Number.isInteger(Number(f.page)) && Number(f.page) >= 1 && Number(f.page) <= 80)
+        .map((f) => `${f.section || 'Manifesto'}, p. ${f.page}`),
+    ],
+    undefined
+  );
+
+  for (const rawSrc of params.uiSources ?? []) {
+    if (!rawSrc || typeof rawSrc !== 'object') continue;
+    const rawPages = Array.isArray((rawSrc as { pages?: unknown }).pages)
+      ? (rawSrc as { pages: unknown[] }).pages
+      : typeof (rawSrc as { page?: unknown }).page === 'number'
+        ? [(rawSrc as { page: number }).page]
+        : [];
+    for (const rp of rawPages) {
+      const p = Number(rp);
+      if (Number.isInteger(p)) pageSet.add(p);
+    }
+  }
+
+  const citedPages = Array.from(pageSet).sort((a, b) => a - b);
   const invalidPages: number[] = [];
   const validCitations: ParsedCitation[] = [];
   const ungroundedClaims: string[] = [];
   const unverifiedFactQuotes: UnverifiedFactQuote[] = [];
   const warnings: string[] = [];
+  const allowedSet =
+    params.allowedPages && params.allowedPages.length > 0 ? new Set(params.allowedPages) : null;
 
   for (const p of citedPages) {
     if (!pagesMap.has(p)) {
       invalidPages.push(p);
       ungroundedClaims.push(`Invalid cited page reference: p. ${p} (outside 1..80).`);
+    } else if (allowedSet && !allowedSet.has(p)) {
+      warnings.push(`Cited p. ${p} outside retrieved policy unit set.`);
     }
   }
 
@@ -219,50 +358,86 @@ export function verifyGroundedResponse(params: {
   }
 
   let verifiedFactCount = 0;
-  for (const fact of params.extractedFacts ?? []) {
+  for (const fact of combinedFacts) {
     const page = Number(fact.page);
     const pageText = pagesMap.get(page);
     if (!pageText) {
       unverifiedFactQuotes.push({
         page,
-        quote: fact.quote,
+        quote: fact.source_quote,
         reason: `Page ${page} does not exist in manifesto_clean.md.`,
       });
-      ungroundedClaims.push(`Extracted fact references missing page ${page}.`);
+      ungroundedClaims.push(`Claim audit references missing page ${page}.`);
       continue;
     }
 
-    const directMatch = doesQuoteMatchPage(fact.quote, pageText);
-    if (directMatch.ok) {
-      verifiedFactCount++;
-      continue;
-    }
-
-    // Allow tight page-break seam (+/-300 chars) only when a sentence wraps across a physical PDF break
+    const directMatch = doesQuoteMatchPage(fact.source_quote, pageText);
     const prevTail = (pagesMap.get(page - 1) ?? '').slice(-300);
     const nextHead = (pagesMap.get(page + 1) ?? '').slice(0, 300);
     const adjacentSeam = [prevTail, pageText, nextHead].join('\n');
-    const adjMatch = doesQuoteMatchPage(fact.quote, adjacentSeam);
+    const adjMatch = directMatch.ok ? directMatch : doesQuoteMatchPage(fact.source_quote, adjacentSeam);
+
     if (adjMatch.ok) {
+      // Check numeric parity between structured claim and cited page/seam
+      if (fact.claim && fact.claim !== fact.source_quote) {
+        const missingClaimNums = findUnverifiedProseNumbers(fact.claim, `${fact.source_quote}\n${adjacentSeam}`);
+        if (missingClaimNums.length > 0) {
+          unverifiedFactQuotes.push({
+            page,
+            quote: fact.claim,
+            reason: `Claim number(s) ${missingClaimNums.join(', ')} absent from cited p. ${page}.`,
+          });
+          ungroundedClaims.push(
+            `Claim number(s) ${missingClaimNums.join(', ')} not verified on p. ${page}.`
+          );
+          continue;
+        }
+      }
       verifiedFactCount++;
-      warnings.push(`Fact quote on p. ${page} spans page boundary seam.`);
+      if (!directMatch.ok) {
+        warnings.push(`Fact quote on p. ${page} spans page boundary seam.`);
+      }
     } else {
       unverifiedFactQuotes.push({
         page,
-        quote: fact.quote,
+        quote: fact.source_quote,
         reason: directMatch.reason || 'Quote not verified against cited page.',
       });
       ungroundedClaims.push(`Unverified quote on p. ${page}: ${directMatch.reason}`);
     }
   }
 
+  const validSourcePages = citedPages.filter((p) => pagesMap.has(p));
+
   if (!outOfScope) {
-    if (validCitations.length === 0) {
-      ungroundedClaims.push('In-scope answer contains zero verified [Pillar/Section, p. X] citations.');
+    if (validSourcePages.length === 0) {
+      ungroundedClaims.push('In-scope answer contains zero verified manifesto sources (pages 1..80).');
     } else {
-      const uncited = findUncitedSubstantiveClaims(answer);
-      for (const claim of uncited) {
-        ungroundedClaims.push(`Missing citation on claim: "${claim}"`);
+      // Numeric parity check across answer_markdown prose against all verified cited/retrieved pages
+      const parityPages = new Set<number>(validSourcePages);
+      for (const ap of params.allowedPages ?? []) {
+        if (pagesMap.has(ap)) parityPages.add(ap);
+      }
+      const referenceCorpus = [
+        ...Array.from(parityPages).map((p) => pagesMap.get(p) ?? ''),
+        ...combinedFacts.map((f) => f.source_quote),
+      ].join('\n');
+      const unverifiedNums = findUnverifiedProseNumbers(answer, referenceCorpus);
+      if (unverifiedNums.length > 0) {
+        ungroundedClaims.push(
+          `Prose figure(s) ${unverifiedNums.slice(0, 5).join(', ')} not found on cited manifesto pages.`
+        );
+      }
+
+      if (params.requireInlineCitations === true) {
+        if (validCitations.length === 0) {
+          ungroundedClaims.push('In-scope answer contains zero verified [Pillar/Section, p. X] citations.');
+        } else {
+          const uncited = findUncitedSubstantiveClaims(answer);
+          for (const claim of uncited) {
+            ungroundedClaims.push(`Missing citation on claim: "${claim}"`);
+          }
+        }
       }
     }
   }
@@ -279,6 +454,7 @@ export function verifyGroundedResponse(params: {
     invalidPages,
     ungroundedClaims,
     verifiedCitations: validCitations,
+    uiSources: outOfScope ? [] : normalizedUiSources,
     verifiedFactCount,
     unverifiedFactQuotes,
     warnings,

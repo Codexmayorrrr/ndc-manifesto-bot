@@ -7,1125 +7,1987 @@
       "category": "Pillar 2: Food and the cost of living",
       "pillar": 2,
       "question": "What are the electricity generation capacity (MW), irrigation hectares, and job projections for the Mambilla Hydroelectric Dam?",
-      "answer": "### Mambilla Hydroelectric Dam Commitments\n* **Electricity Generation:** Following resolution of legal hurdles by a recent ICC ruling, the NDC government will resume work in earnest on the Mambilla Hydroelectric Dam, which has the capacity to generate **3,050 megawatts (MW)** of electricity [Pillar 2, p. 18].\n* **Irrigation Potential:** The dam has an irrigation potential extending all-season farming by **20,000 hectares**, supplying water for irrigation, livestock husbandry, commercial fishing, and agro-allied growth primarily in Taraba and Benue States [Pillar 2, p. 18].\n* **Jobs:** Construction is projected to generate **over 50,000 permanent and temporary jobs**, alongside additional opportunities in farming, fishing, industry, and export [Pillar 2, p. 18].",
-      "citations": ["Pillar 2, p. 18"],
-      "pages": [18]
+      "answer": "- Following resolution of legal hurdles by a recent ICC ruling, the NDC government will resume work in earnest on the Mambilla Hydroelectric Dam, which has the capacity to generate **3,050 megawatts (MW)** of electricity.\n- The dam has an irrigation potential extending all-season farming by **20,000 hectares**, supplying water for irrigation, livestock husbandry, commercial fishing, and agro-allied growth primarily in Taraba and Benue States.\n- Construction is projected to generate **over 50,000 permanent and temporary jobs**, alongside additional opportunities in farming, fishing, industry, and export.",
+      "citations": [
+        "Pillar 2, p. 18"
+      ],
+      "pages": [
+        18
+      ]
     },
     {
       "id": "qa-102",
       "category": "Pillar 5: Power, fuel, oil and gas",
       "pillar": 5,
       "question": "What is the NDC plan for the Kolmani oil fields (OPL809 and OPL810) and Northern gas supply?",
-      "answer": "### Kolmani Oil and Gas Fields Plan\n* **Resumption:** The NDC will resume work on the abandoned Kolmani oil fields in the Gongola basin of the Upper Benue Trough (OPL809 and OPL810), whose established reservoirs hold an estimated **1 billion barrels of oil** and **500 billion cubic meters of gas** [Pillar 5, p. 35].\n* **Modular Refineries & Lower Petrol Prices:** Partner with private investors to build modular refineries near the oil fields to cut haulage costs and reduce petrol pump prices, particularly in the North, creating thousands of skilled and unskilled jobs for Northern youths [Pillar 5, p. 35].\n* **Gas Reticulation & Power:** Partner with private investors to distribute Kolmani gas to industries and homes across the North at lower logistics cost and use extracted gas to generate electricity for Northern Nigeria, especially the North-East region [Pillar 5, p. 35].",
-      "citations": ["Pillar 5, p. 35"],
-      "pages": [35]
+      "answer": "- The NDC will resume work on the abandoned Kolmani oil fields in the Gongola basin of the Upper Benue Trough (OPL809 and OPL810), whose established reservoirs hold an estimated **1 billion barrels of oil** and **500 billion cubic meters of gas**.\n- Partner with private investors to build modular refineries near the oil fields to cut haulage costs and reduce petrol pump prices, particularly in the North, creating thousands of skilled and unskilled jobs for Northern youths.\n- Partner with private investors to distribute Kolmani gas to industries and homes across the North at lower logistics cost and use extracted gas to generate electricity for Northern Nigeria, especially the North-East region.",
+      "citations": [
+        "Pillar 5, p. 35"
+      ],
+      "pages": [
+        35
+      ]
     },
     {
       "id": "qa-103",
       "category": "Pillar 3: Stable economy and honest public finance",
       "pillar": 3,
       "question": "What 2031 target does the NDC manifesto set for debt interest payments as a share of federal revenue, and are there discrepancies across sections?",
-      "answer": "### NDC 2031 Interest-to-Revenue Target & Internal Discrepancy\n* **Primary Target (`Below 35%`):** Starting from an IMF 2026 baseline where interest takes about **54%** of federal revenue [State of the Nation, p. 6], Pillar 3 (`How you will know`), Financing trajectory tables, and the 2031 Scorecard state a goal of **Below 35%** of federal revenue by 2031 [Pillar 3, p. 25; Financing, pp. 70–71; 2031 Scorecard, p. 74].\n* **Financing Rule Discrepancy (`below [30%]`):** In contrast, **Fiscal Rule 5** under \"How we will pay for it\" sets a tighter figure of **below [30%]** of federal revenue by 2031, paired with auditing every loan taken since 2015 and refinancing the costliest debt first [Financing, p. 69].",
-      "citations": ["State of the Nation, p. 6", "Pillar 3, p. 25", "Financing, p. 69", "Financing, pp. 70-71", "2031 Scorecard, p. 74"],
-      "pages": [6, 25, 69, 70, 71, 74]
+      "answer": "- Starting from an IMF 2026 baseline where interest takes about **54%** of federal revenue, Pillar 3 (`How you will know`), Financing trajectory tables, and the 2031 Scorecard state a goal of **Below 35%** of federal revenue by 2031.\n- In contrast, **Fiscal Rule 5** under \"How we will pay for it\" sets a tighter figure of **below [30%]** of federal revenue by 2031, paired with auditing every loan taken since 2015 and refinancing the costliest debt first.",
+      "citations": [
+        "State of the Nation, p. 6",
+        "Pillar 3, p. 25",
+        "Financing, p. 69",
+        "Financing, pp. 70-71",
+        "2031 Scorecard, p. 74"
+      ],
+      "pages": [
+        6,
+        25,
+        69,
+        70,
+        71,
+        74
+      ]
     },
     {
       "id": "qa-104",
       "category": "Pillar 5: Power, fuel, oil and gas",
       "pillar": 5,
       "question": "How will the NDC reform fuel pricing, energy coupons, Autogas conversions, and the four state refineries across Pillar 5 and Financing?",
-      "answer": "### Fuel Pricing, Energy Coupons & State Refineries\n* **Cost-Reflective Pricing & Tax Cuts:** Review domestic petroleum product pricing on a domestic production cost-reflective basis instead of international reference pricing, restore fuel subsidy while stopping corruption/leakages, and cut taxes/levies layered on domestic production and distribution that constitute about **50%** of current pump prices (paid for by widening the tax base and metering every barrel of crude) [Pillar 5, p. 33; Financing, p. 68].\n* **Energy Coupons & Subsidy-Savings Account:** Provide targeted **energy coupons** for poor households and small businesses for **three to four years**, funded from a dedicated **subsidy-savings account** capturing audited 2023-onward subsidy and FX unification savings [Pillar 5, pp. 33–34; Financing, pp. 68–69].\n* **Autogas Conversion Fund:** Establish a one-time recoverable fund to inject Autogas (CNG/LPG/LNG) conversion kits for up to **20%** of Nigeria's **12–15 million** vehicles and expand compression/retail stations (improving on ~143,000 conversions against APC's 1 million 2027 pledge) [Pillar 5, pp. 33–35; Financing, p. 68].\n* **State Refinery Concessions:** After APC spent ~$3 billion on repairs before NNPC shut all plants in February 2026 [Pillar 5, p. 31], open competitive bidding in the **first 100 days** to concession the **four state refineries** to experienced operators paid strictly on output, enforce the PIA domestic crude obligation in naira, and publish all import licences [Pillar 5, pp. 34, 36; First 100 Days, p. 73; 2031 Scorecard, p. 74].",
-      "citations": ["Pillar 5, p. 31", "Pillar 5, p. 33", "Pillar 5, p. 34", "Pillar 5, p. 35", "Pillar 5, p. 36", "Financing, p. 68", "Financing, p. 69", "First 100 Days, p. 73", "2031 Scorecard, p. 74"],
-      "pages": [31, 33, 34, 35, 36, 68, 69, 73, 74]
+      "answer": "- Review domestic petroleum product pricing on a domestic production cost-reflective basis instead of international reference pricing, restore fuel subsidy while stopping corruption/leakages, and cut taxes/levies layered on domestic production and distribution that constitute about **50%** of current pump prices (paid for by widening the tax base and metering every barrel of crude).\n- Provide targeted **energy coupons** for poor households and small businesses for **three to four years**, funded from a dedicated **subsidy-savings account** capturing audited 2023-onward subsidy and FX unification savings.\n- Establish a one-time recoverable fund to inject Autogas (CNG/LPG/LNG) conversion kits for up to **20%** of Nigeria's **12–15 million** vehicles and expand compression/retail stations (improving on ~143,000 conversions against APC's 1 million 2027 pledge).\n- After APC spent ~$3 billion on repairs before NNPC shut all plants in February 2026, open competitive bidding in the **first 100 days** to concession the **four state refineries** to experienced operators paid strictly on output, enforce the PIA domestic crude obligation in naira, and publish all import licences.",
+      "citations": [
+        "Pillar 5, p. 31",
+        "Pillar 5, p. 33",
+        "Pillar 5, p. 34",
+        "Pillar 5, p. 35",
+        "Pillar 5, p. 36",
+        "Financing, p. 68",
+        "Financing, p. 69",
+        "First 100 Days, p. 73",
+        "2031 Scorecard, p. 74"
+      ],
+      "pages": [
+        31,
+        33,
+        34,
+        35,
+        36,
+        68,
+        69,
+        73,
+        74
+      ]
     },
     {
       "id": "qa-105",
       "category": "State of the nation",
       "pillar": null,
       "question": "How much did Nigeria's total public debt grow between June 2023 and June 2026 according to the manifesto?",
-      "answer": "* According to Debt Management Office (DMO) figures cited in the manifesto, Nigeria's total public debt nearly doubled from **₦87.38 trillion** in June 2023 to **₦166.79 trillion** (**$120.93 billion**) as of 30 June 2026, with about **$30 billion** in further borrowing also approved [State of the Nation, pp. 4–6].",
-      "citations": ["State of the Nation, p. 4", "State of the Nation, p. 5", "State of the Nation, p. 6"],
-      "pages": [4, 5, 6]
+      "answer": "Debt Management Office (DMO) figures cited in the plan show that Nigeria's total public debt nearly doubled from **₦87.38 trillion** in June 2023 to **₦166.79 trillion** (**$120.93 billion**) as of 30 June 2026, with about **$30 billion** in further borrowing also approved.",
+      "citations": [
+        "State of the Nation, p. 4",
+        "State of the Nation, p. 5",
+        "State of the Nation, p. 6"
+      ],
+      "pages": [
+        4,
+        5,
+        6
+      ]
     },
     {
       "id": "qa-106",
       "category": "State of the nation",
       "pillar": null,
       "question": "What share of the 2026 federal budget bill went to health, education, and defence?",
-      "answer": "* ActionAid Nigeria figures cited in the manifesto show the 2026 budget bill allocated **4.26%** to Health, **6.05%** to Education, and **9.30%** to Defence [State of the Nation, pp. 5–6].",
-      "citations": ["State of the Nation, p. 5", "State of the Nation, p. 6"],
-      "pages": [5, 6]
+      "answer": "ActionAid Nigeria figures show the 2026 budget bill allocated **4.26%** to Health, **6.05%** to Education, and **9.30%** to Defence.",
+      "citations": [
+        "State of the Nation, p. 5",
+        "State of the Nation, p. 6"
+      ],
+      "pages": [
+        5,
+        6
+      ]
     },
     {
       "id": "qa-107",
       "category": "State of the nation",
       "pillar": null,
       "question": "What are the manifesto's baseline 2026 figures for poverty, food inflation, headline inflation, exchange rate, and petrol price?",
-      "answer": "* **Poverty:** **63%** of Nigerians, about **140 million** people, live in poverty (World Bank, 2025) [State of the Nation, pp. 5–6].\n* **Inflation:** Food inflation stood at **19.57%** (August 2026, NBS) and rebased headline inflation was **15.39%** (August 2026, NBS; the old index stood near 34% in mid-2024 before the February 2025 rebasing) [State of the Nation, pp. 5–7].\n* **Exchange Rate & Petrol:** The naira traded at **₦1,326 to the dollar** on 25 September 2026 (down from about ₦460 in May 2023), while Dangote ex-depot petrol was **₦1,350 a litre** on 12 September 2026 [State of the Nation, p. 6].",
-      "citations": ["State of the Nation, p. 5", "State of the Nation, p. 6", "State of the Nation, p. 7"],
-      "pages": [5, 6, 7]
+      "answer": "- **63%** of Nigerians, about **140 million** people, live in poverty (World Bank, 2025).\n- Food inflation stood at **19.57%** (August 2026, NBS) and rebased headline inflation was **15.39%** (August 2026, NBS; the old index stood near 34% in mid-2024 before the February 2025 rebasing).\n- The naira traded at **₦1,326 to the dollar** on 25 September 2026 (down from about ₦460 in May 2023), while Dangote ex-depot petrol was **₦1,350 a litre** on 12 September 2026.",
+      "citations": [
+        "State of the Nation, p. 5",
+        "State of the Nation, p. 6",
+        "State of the Nation, p. 7"
+      ],
+      "pages": [
+        5,
+        6,
+        7
+      ]
     },
     {
       "id": "qa-108",
       "category": "State of the nation",
       "pillar": null,
       "question": "What happened on 22 August 2026 with the national electricity grid and what is average grid supply?",
-      "answer": "* Average power delivered on the national grid was **4,102 MW** in August 2026 for over 200 million Nigerians, while **87.2 million** people lived without electricity (largest globally) [State of the Nation, p. 6; Pillar 5, p. 31].\n* On **22 August 2026**, the national grid partially collapsed and supply fell to **1,132 MW** [State of the Nation, p. 7; Pillar 5, p. 31].",
-      "citations": ["State of the Nation, p. 6", "State of the Nation, p. 7", "Pillar 5, p. 31"],
-      "pages": [6, 7, 31]
+      "answer": "- Average power delivered on the national grid was **4,102 MW** in August 2026 for over 200 million Nigerians, while **87.2 million** people lived without electricity (largest globally).\n- On **22 August 2026**, the national grid partially collapsed and supply fell to **1,132 MW**.",
+      "citations": [
+        "State of the Nation, p. 6",
+        "State of the Nation, p. 7",
+        "Pillar 5, p. 31"
+      ],
+      "pages": [
+        6,
+        7,
+        31
+      ]
     },
     {
       "id": "qa-109",
       "category": "State of the nation",
       "pillar": null,
       "question": "What did the Auditor-General report in July 2026 about the 2023 conditional cash transfers?",
-      "answer": "* In July 2026, the Auditor-General of the Federation reported that the government could not demonstrate that **₦33.75 billion** in cash transfers paid in 2023 to **3.29 million** households had reached their intended beneficiaries [State of the Nation, p. 4; Pillar 2, p. 19].",
-      "citations": ["State of the Nation, p. 4", "Pillar 2, p. 19"],
-      "pages": [4, 19]
+      "answer": "In July 2026, the Auditor-General of the Federation reported that the government could not demonstrate that **₦33.75 billion** in cash transfers paid in 2023 to **3.29 million** households had reached their intended beneficiaries.",
+      "citations": [
+        "State of the Nation, p. 4",
+        "Pillar 2, p. 19"
+      ],
+      "pages": [
+        4,
+        19
+      ]
     },
     {
       "id": "qa-110",
       "category": "State of the nation",
       "pillar": null,
       "question": "What are the 2026 statistics cited for kidnapping, ransom payments, and internal displacement?",
-      "answer": "* According to SBM Intelligence, **7,825** people were abducted and at least **1,142** killed in **1,713** kidnapping incidents between July 2025 and June 2026 (up **66%** year-on-year, with **94%** of victims in the North and ransoms tripling to at least **₦7.78 billion**) [State of the Nation, p. 6; Pillar 1, p. 12].\n* IOM data (March 2026) shows **over 3.7 million** people displaced inside Nigeria [State of the Nation, p. 6; Pillar 1, p. 12].",
-      "citations": ["State of the Nation, p. 6", "Pillar 1, p. 12"],
-      "pages": [6, 12]
+      "answer": "- According to SBM Intelligence, **7,825** people were abducted and at least **1,142** killed in **1,713** kidnapping incidents between July 2025 and June 2026 (up **66%** year-on-year, with **94%** of victims in the North and ransoms tripling to at least **₦7.78 billion**).\n- IOM data (March 2026) shows **over 3.7 million** people displaced inside Nigeria.",
+      "citations": [
+        "State of the Nation, p. 6",
+        "Pillar 1, p. 12"
+      ],
+      "pages": [
+        6,
+        12
+      ]
     },
     {
       "id": "qa-111",
       "category": "State of the nation",
       "pillar": null,
       "question": "What are the NDC's headline reserves, GDP growth, oil output, and informal labour figures for 2026?",
-      "answer": "* Government-reported figures cited include **4.43%** year-on-year real GDP growth (Q2 2026, NBS), **$54.61 billion** external reserves (14 September 2026, CBN), and **1.68 million barrels a day** oil and condensate output (August 2026, NUPRC) [State of the Nation, p. 5].\n* Meanwhile, **93%** of employed Nigerians work in informal jobs (Q2 2024 NBS Labour Force Survey), and no official unemployment figures were published after November 2024 [State of the Nation, pp. 4, 6].",
-      "citations": ["State of the Nation, p. 4", "State of the Nation, p. 5", "State of the Nation, p. 6"],
-      "pages": [4, 5, 6]
+      "answer": "- Government-reported figures cited include **4.43%** year-on-year real GDP growth (Q2 2026, NBS), **$54.61 billion** external reserves (14 September 2026, CBN), and **1.68 million barrels a day** oil and condensate output (August 2026, NUPRC).\n- Meanwhile, **93%** of employed Nigerians work in informal jobs (Q2 2024 NBS Labour Force Survey), and no official unemployment figures were published after November 2024.",
+      "citations": [
+        "State of the Nation, p. 4",
+        "State of the Nation, p. 5",
+        "State of the Nation, p. 6"
+      ],
+      "pages": [
+        4,
+        5,
+        6
+      ]
     },
     {
       "id": "qa-112",
       "category": "Foreword & Principles",
       "pillar": null,
       "question": "What are the ten core convictions shaping the NDC Obi–Kwankwaso manifesto?",
-      "answer": "* The ten governing convictions are: (1) Security and welfare come first under Section 14(2)(b); (2) Markets where they work, a capable state where they do not; (3) We must make what we use; (4) Prosperity must be shared; (5) One Nigeria, many peoples; (6) Public office is a public trust; (7) Strong at home, respected abroad; (8) Nigerian talent (sports and creative industries); (9) The digital economy for young people; and (10) Developing Nigeria's 853 km coastline and inland waters (blue economy) [What We Believe, pp. 8–9].",
-      "citations": ["What We Believe, pp. 8-9"],
-      "pages": [8, 9]
+      "answer": "The ten governing convictions are: (1) Security and welfare come first under Section 14(2)(b); (2) Markets where they work, a capable state where they do not; (3) We must make what we use; (4) Prosperity must be shared; (5) One Nigeria, many peoples; (6) Public office is a public trust; (7) Strong at home, respected abroad; (8) Nigerian talent (sports and creative industries); (9) The digital economy for young people; and (10) Developing Nigeria's 853 km coastline and inland waters (blue economy).",
+      "citations": [
+        "What We Believe, pp. 8-9"
+      ],
+      "pages": [
+        8,
+        9
+      ]
     },
     {
       "id": "qa-113",
       "category": "Foreword & Principles",
       "pillar": null,
       "question": "What annual GDP growth rate and economic scope does the manifesto target in 'How we ask to be judged'?",
-      "answer": "* Alongside ten voter-test questions on security, schooling, food affordability, corruption, jobs, health, power, voting, and inequality, the NDC targets exceeding **10% annual GDP growth** across **51** priority economic sectors anchored on its **12** core pillars [How We Ask to Be Judged, p. 10].",
-      "citations": ["How We Ask to Be Judged, p. 10"],
-      "pages": [10]
+      "answer": "Alongside ten voter-test questions on security, schooling, food affordability, corruption, jobs, health, power, voting, and inequality, the NDC targets exceeding **10% annual GDP growth** across **51** priority economic sectors anchored on its **12** core pillars.",
+      "citations": [
+        "How We Ask to Be Judged, p. 10"
+      ],
+      "pages": [
+        10
+      ]
     },
     {
       "id": "qa-114",
       "category": "Pillar 1: Security and national unity",
       "pillar": 1,
       "question": "How much was budgeted for Safe Schools in 2026 and what happened at Papiri, Niger State?",
-      "answer": "* Although Nigeria's own safe-schools financing plan called for **₦38 billion** in 2026, only **₦15 billion** was approved, months after over **300 pupils and teachers** were abducted from a single school in Papiri, Niger State in November 2025 [Pillar 1, pp. 12, 14–15].\n* The NDC pledges to fund the **National Safe Schools Programme** in full with secured schools, community watch systems, and rapid-response links, aiming for **zero school abductions** [Pillar 1, pp. 12, 14–15].",
-      "citations": ["Pillar 1, p. 12", "Pillar 1, p. 14", "Pillar 1, p. 15"],
-      "pages": [12, 14, 15]
+      "answer": "- Although Nigeria's own safe-schools financing plan called for **₦38 billion** in 2026, only **₦15 billion** was approved, months after over **300 pupils and teachers** were abducted from a single school in Papiri, Niger State in November 2025.\n- The NDC pledges to fund the **National Safe Schools Programme** in full with secured schools, community watch systems, and rapid-response links, aiming for **zero school abductions**.",
+      "citations": [
+        "Pillar 1, p. 12",
+        "Pillar 1, p. 14",
+        "Pillar 1, p. 15"
+      ],
+      "pages": [
+        12,
+        14,
+        15
+      ]
     },
     {
       "id": "qa-115",
       "category": "Pillar 1: Security and national unity",
       "pillar": 1,
       "question": "What courts and financial-intelligence measures will prosecute kidnappers and ransom networks?",
-      "answer": "* A dedicated financial-intelligence team working through the **Nigerian Financial Intelligence Unit (NFIU)** will trace ransom payments to arrest financiers, suppliers, logistics networks, and informants until convictions occur [Pillar 1, pp. 13–14].\n* The NDC will establish **specialised courts** to try kidnapping and terrorism cases without delay (since kidnapping cases previously sat in overloaded state courts) and recover ransom/criminal assets into the **National Victims' Support and Compensation Fund** [Pillar 1, p. 14; Financing, p. 68].",
-      "citations": ["Pillar 1, p. 13", "Pillar 1, p. 14", "Financing, p. 68"],
-      "pages": [13, 14, 68]
+      "answer": "- A dedicated financial-intelligence team working through the **Nigerian Financial Intelligence Unit (NFIU)** will trace ransom payments to arrest financiers, suppliers, logistics networks, and informants until convictions occur.\n- The NDC will establish **specialised courts** to try kidnapping and terrorism cases without delay (since kidnapping cases previously sat in overloaded state courts) and recover ransom/criminal assets into the **National Victims' Support and Compensation Fund**.",
+      "citations": [
+        "Pillar 1, p. 13",
+        "Pillar 1, p. 14",
+        "Financing, p. 68"
+      ],
+      "pages": [
+        13,
+        14,
+        68
+      ]
     },
     {
       "id": "qa-116",
       "category": "Pillar 1: Security and national unity",
       "pillar": 1,
       "question": "What is the NDC's National Programme Against Marginalisation and regional economic integration plan?",
-      "answer": "* Using campaign town-hall feedback, the President and Vice-President will launch a **National Programme Against Marginalisation** covering equitable federal appointments, balanced federal project siting, and an annual state equity report, while converting NOA into a National Orientation and Integration Commission [Pillar 1, p. 14].\n* Regional value chains will link Northern grain/livestock with South-West processors/exporters, Aba garment/footwear makers with Kano leather/textiles, and South-South petrochemicals/fertiliser and North-Central minerals with farms and factories nationwide [Pillar 1, p. 15].",
-      "citations": ["Pillar 1, p. 14", "Pillar 1, p. 15"],
-      "pages": [14, 15]
+      "answer": "- Using campaign town-hall feedback, the President and Vice-President will launch a **National Programme Against Marginalisation** covering equitable federal appointments, balanced federal project siting, and an annual state equity report, while converting NOA into a National Orientation and Integration Commission.\n- Regional value chains will link Northern grain/livestock with South-West processors/exporters, Aba garment/footwear makers with Kano leather/textiles, and South-South petrochemicals/fertiliser and North-Central minerals with farms and factories nationwide.",
+      "citations": [
+        "Pillar 1, p. 14",
+        "Pillar 1, p. 15"
+      ],
+      "pages": [
+        14,
+        15
+      ]
     },
     {
       "id": "qa-117",
       "category": "Pillar 1: Security and national unity",
       "pillar": 1,
       "question": "What NYSC military training option and zonal drug rehabilitation plan appear in Pillar 1?",
-      "answer": "* The NDC will build on NYSC skills-and-enterprise reforms while offering an **optional extra year of military training** to graduates who choose it [Pillar 1, p. 14].\n* To tackle drug abuse fueling violence, the administration will open a **rehabilitation centre in each geopolitical zone**, alongside a Women and Children Rehabilitation Fund for survivors of trafficking, terrorism, and banditry [Pillar 1, p. 14].",
-      "citations": ["Pillar 1, p. 14"],
-      "pages": [14]
+      "answer": "- The NDC will build on NYSC skills-and-enterprise reforms while offering an **optional extra year of military training** to graduates who choose it.\n- To tackle drug abuse fueling violence, the administration will open a **rehabilitation centre in each geopolitical zone**, alongside a Women and Children Rehabilitation Fund for survivors of trafficking, terrorism, and banditry.",
+      "citations": [
+        "Pillar 1, p. 14"
+      ],
+      "pages": [
+        14
+      ]
     },
     {
       "id": "qa-118",
       "category": "Pillar 1: Security and national unity",
       "pillar": 1,
       "question": "What does the NDC propose to end farmer–herder clashes?",
-      "answer": "* The NDC will end farmer–herder conflict through **modern livestock systems**, voluntary ranches developed with willing states and communities, forage production, dairy, animal vaccination and tagging, water points on ranches, and clear land-use rules agreed with states [Pillar 1, p. 14; Pillar 2, p. 19].",
-      "citations": ["Pillar 1, p. 14", "Pillar 2, p. 19"],
-      "pages": [14, 19]
+      "answer": "The NDC will end farmer–herder conflict through **modern livestock systems**, voluntary ranches developed with willing states and communities, forage production, dairy, animal vaccination and tagging, water points on ranches, and clear land-use rules agreed with states.",
+      "citations": [
+        "Pillar 1, p. 14",
+        "Pillar 2, p. 19"
+      ],
+      "pages": [
+        14,
+        19
+      ]
     },
     {
       "id": "qa-119",
       "category": "Pillar 2: Food and the cost of living",
       "pillar": 2,
       "question": "Which existing federal dams does Pillar 2 list for urgent maintenance and upgrading?",
-      "answer": "* Alongside constructing new small and medium earth dams and micro-turbines, Pillar 2 specifically cites maintaining and upgrading aging existing dams including **Kainji (1969), Shiroro (1990), Jebba (1983), Bokori (1981), Challawa (1992), Dadin Kowa (1984), Goronyo (1984), Zobe (1983), Tiga (1974), Kiri (1982), Jibiya (1989), and Gusau (1980)** [Pillar 2, p. 18].",
-      "citations": ["Pillar 2, p. 18"],
-      "pages": [18]
+      "answer": "Alongside constructing new small and medium earth dams and micro-turbines, Pillar 2 specifically cites maintaining and upgrading aging existing dams including **Kainji (1969), Shiroro (1990), Jebba (1983), Bokori (1981), Challawa (1992), Dadin Kowa (1984), Goronyo (1984), Zobe (1983), Tiga (1974), Kiri (1982), Jibiya (1989), and Gusau (1980)**.",
+      "citations": [
+        "Pillar 2, p. 18"
+      ],
+      "pages": [
+        18
+      ]
     },
     {
       "id": "qa-120",
       "category": "Pillar 2: Food and the cost of living",
       "pillar": 2,
       "question": "How many tractor hiring units, irrigated hectares, and economic trees does Pillar 2 commit to?",
-      "answer": "* Provide **tractor hiring units in all 774 local government areas** and mechanisation service centres in every farming cluster [Pillar 2, p. 18].\n* Irrigate at least **1 million hectares** for dry-season farming by 2031 (up from under 10% of irrigable land in use) with water users' associations managing canals [Pillar 2, pp. 18, 20; 2031 Scorecard, p. 74].\n* Plant about **2.5 million economic trees every year in every state** (cashew, cocoa, oil palm, shea, gum arabic, moringa) alongside the 10-million-tree per state/FCT financing partnership [Pillar 2, p. 18; Financing, p. 67].",
-      "citations": ["Pillar 2, p. 18", "Pillar 2, p. 20", "Financing, p. 67", "2031 Scorecard, p. 74"],
-      "pages": [18, 20, 67, 74]
+      "answer": "- Provide **tractor hiring units in all 774 local government areas** and mechanisation service centres in every farming cluster.\n- Irrigate at least **1 million hectares** for dry-season farming by 2031 (up from under 10% of irrigable land in use) with water users' associations managing canals.\n- Plant about **2.5 million economic trees every year in every state** (cashew, cocoa, oil palm, shea, gum arabic, moringa) alongside the 10-million-tree per state/FCT financing partnership.",
+      "citations": [
+        "Pillar 2, p. 18",
+        "Pillar 2, p. 20",
+        "Financing, p. 67",
+        "2031 Scorecard, p. 74"
+      ],
+      "pages": [
+        18,
+        20,
+        67,
+        74
+      ]
     },
     {
       "id": "qa-121",
       "category": "Pillar 2: Food and the cost of living",
       "pillar": 2,
       "question": "How will the NDC recapitalise the Bank of Agriculture and prevent ghost farmers?",
-      "answer": "* The NDC will actually fund the **₦1.5 trillion recapitalisation** of the **Bank of Agriculture** (merely announced in 2025) so it lends on semi-commercial terms and makes farm insurance work [Pillar 2, pp. 17–18].\n* Inputs, subsidised credit, and mechanisation will be delivered via cooperatives through a **verified digital register of named farmers on mapped land**—using digital land titles and verified tax records as collateral—with **no ghost beneficiaries** [Pillar 2, pp. 18–19].",
-      "citations": ["Pillar 2, p. 17", "Pillar 2, p. 18", "Pillar 2, p. 19"],
-      "pages": [17, 18, 19]
+      "answer": "- The NDC will actually fund the **₦1.5 trillion recapitalisation** of the **Bank of Agriculture** (merely announced in 2025) so it lends on semi-commercial terms and makes farm insurance work.\n- Inputs, subsidised credit, and mechanisation will be delivered via cooperatives through a **verified digital register of named farmers on mapped land**—using digital land titles and verified tax records as collateral—with **no ghost beneficiaries**.",
+      "citations": [
+        "Pillar 2, p. 17",
+        "Pillar 2, p. 18",
+        "Pillar 2, p. 19"
+      ],
+      "pages": [
+        17,
+        18,
+        19
+      ]
     },
     {
       "id": "qa-122",
       "category": "Pillar 2: Food and the cost of living",
       "pillar": 2,
       "question": "How did the 2026 Gulf crisis affect urea prices and how will the NDC lower fertiliser costs?",
-      "answer": "* When the 2026 Gulf crisis struck, global urea prices surged **59% in a single month** (IFPRI), leaving Nigerian farmers paying sharply more despite Nigeria producing and exporting gas-based urea [Pillar 2, pp. 18–19].\n* The NDC will expand domestic fertiliser production and blending from Nigerian gas, guarantee domestic farms receive Nigerian fertiliser first at fair prices, distribute by soil-test results, pass the **Agricultural Extension Service Bill** stalled since 2024, and crack down on adulterated fertiliser [Pillar 2, pp. 17–19].",
-      "citations": ["Pillar 2, p. 17", "Pillar 2, p. 18", "Pillar 2, p. 19"],
-      "pages": [17, 18, 19]
+      "answer": "When the 2026 Gulf crisis struck, global urea prices surged 59% in a single month according to IFPRI, leaving Nigerian farmers paying sharply more despite the country producing and exporting gas-based urea. \n- Expand domestic fertiliser production and blending from Nigerian gas and guarantee that domestic farms receive Nigerian fertiliser first at fair prices.\n- Distribute fertiliser based on soil-test results, pass the Agricultural Extension Service Bill stalled since 2024, and crack down on adulterated fertiliser.",
+      "citations": [
+        "Pillar 2, p. 17",
+        "Pillar 2, p. 18",
+        "Pillar 2, p. 19"
+      ],
+      "pages": [
+        17,
+        18,
+        19
+      ]
     },
     {
       "id": "qa-123",
       "category": "Pillar 2: Food and the cost of living",
       "pillar": 2,
       "question": "What KPI targets does Pillar 2 set for food inflation, acute hunger, certified seed, and food basket tracking?",
-      "answer": "* **Food Inflation & Hunger:** Cut food inflation from **19.57%** (August 2026) to **single digits**, and halve **34.7 million** projected lean-season food-insecure citizens by **2029** and end lean-season hunger by **2031** [Pillar 2, p. 20; 2031 Scorecard, p. 74].\n* **Improved Seed & Food Basket:** Raise certified improved seed adoption to **50%** by 2031, irrigate **1 million hectares**, and publish a **monthly basic food basket price** starting from Day 100 that falls relative to the minimum wage [Pillar 2, p. 20; First 100 Days, p. 73].",
-      "citations": ["Pillar 2, p. 20", "First 100 Days, p. 73", "2031 Scorecard, p. 74"],
-      "pages": [20, 73, 74]
+      "answer": "Pillar 2 sets specific KPI targets to address food inflation, hunger, seed adoption, and food basket tracking through clear strategic milestones. \n- Cut food inflation from 19.57% in August 2026 to single digits, halve the 34.7 million projected lean-season food-insecure citizens by 2029, and end lean-season hunger by 2031.\n- Raise certified improved seed adoption to 50% by 2031, irrigate 1 million hectares, and publish a monthly basic food basket price starting from Day 100 that falls relative to the minimum wage.",
+      "citations": [
+        "Pillar 2, p. 20",
+        "First 100 Days, p. 73",
+        "2031 Scorecard, p. 74"
+      ],
+      "pages": [
+        20,
+        73,
+        74
+      ]
     },
     {
       "id": "qa-124",
       "category": "Pillar 3: Stable economy and honest public finance",
       "pillar": 3,
       "question": "What happened to the 2026 federal budget size, deficit, and borrowing before and after National Assembly passage?",
-      "answer": "* The 2026 federal budget was presented at **₦58 trillion** and returned from the National Assembly at **₦68.3 trillion**, carrying a **₦31.5 trillion** deficit—about **6.4% of GDP**, over double the Fiscal Responsibility Act's **3%** legal limit—while planned new borrowing rose from **₦17.9 trillion** to **₦29.2 trillion** [Pillar 3, pp. 22, 25].",
-      "citations": ["Pillar 3, p. 22", "Pillar 3, p. 25"],
-      "pages": [22, 25]
+      "answer": "The 2026 federal budget was presented at ₦58 trillion and returned from the National Assembly at ₦68.3 trillion. It carries a ₦31.5 trillion deficit, which is about 6.4% of GDP and over double the Fiscal Responsibility Act's 3% legal limit, while planned new borrowing rose from ₦17.9 trillion to ₦29.2 trillion.",
+      "citations": [
+        "Pillar 3, p. 22",
+        "Pillar 3, p. 25"
+      ],
+      "pages": [
+        22,
+        25
+      ]
     },
     {
       "id": "qa-125",
       "category": "Pillar 3: Stable economy and honest public finance",
       "pillar": 3,
       "question": "What does Pillar 3 say about the World Bank H1 2026 interest-to-revenue finding and the Finance Ministry's response?",
-      "answer": "* In the first half of 2026, the World Bank found that the federal government paid **₦7.7 trillion** in interest against **₦6.2 trillion** in federal revenue (distinct from the ₦21.6 trillion all-tier gross tax figure) [Pillar 3, p. 22; Financing, p. 65].\n* Pillar 3 notes that the Finance Ministry disputes the World Bank ratio on grounds that it includes debt serviced on behalf of state governments [Pillar 3, p. 22].",
-      "citations": ["Pillar 3, p. 22", "Financing, p. 65"],
-      "pages": [22, 65]
+      "answer": "In the first half of 2026, the World Bank found that the federal government paid ₦7.7 trillion in interest against ₦6.2 trillion in federal revenue, which is distinct from the ₦21.6 trillion all-tier gross tax figure. Pillar 3 notes that the Finance Ministry disputes this ratio on the grounds that it includes debt serviced on behalf of state governments.",
+      "citations": [
+        "Pillar 3, p. 22",
+        "Financing, p. 65"
+      ],
+      "pages": [
+        22,
+        65
+      ]
     },
     {
       "id": "qa-126",
       "category": "Pillar 3: Stable economy and honest public finance",
       "pillar": 3,
       "question": "What five tax principles and ₦800,000 tax-free threshold change does the manifesto propose?",
-      "answer": "* Rather than tearing up the 2025/January 2026 tax laws, the NDC will publish one gazetted three-tier tax code based on five principles: (1) one system ending multiple/double taxation; (2) pro-industrialisation incentives; (3) technology lowering compliance penalties; (4) raising the **₦800,000** tax-free income threshold and indexing it to real living costs so no household is taxed into poverty; and (5) free e-invoicing and bringing solid-mineral mining into the formal tax net [Pillar 3, pp. 22–23].\n* It will also review the combined **30% corporate income tax plus 4% development levy** once the base widens [Pillar 3, p. 24].",
-      "citations": ["Pillar 3, p. 22", "Pillar 3, p. 23", "Pillar 3, p. 24"],
-      "pages": [22, 23, 24]
+      "answer": "- Rather than tearing up the 2025/January 2026 tax laws, the NDC will publish one gazetted three-tier tax code based on five principles: (1) one system ending multiple/double taxation; (2) pro-industrialisation incentives; (3) technology lowering compliance penalties; (4) raising the **₦800,000** tax-free income threshold and indexing it to real living costs so no household is taxed into poverty; and (5) free e-invoicing and bringing solid-mineral mining into the formal tax net.\n- It will also review the combined **30% corporate income tax plus 4% development levy** once the base widens.",
+      "citations": [
+        "Pillar 3, p. 22",
+        "Pillar 3, p. 23",
+        "Pillar 3, p. 24"
+      ],
+      "pages": [
+        22,
+        23,
+        24
+      ]
     },
     {
       "id": "qa-127",
       "category": "Pillar 3: Stable economy and honest public finance",
       "pillar": 3,
       "question": "What were the 2025 import-duty waivers and Service-Wide Votes amounts cited in Pillar 3?",
-      "answer": "* In the 2026 budget proposal, discretionary **Service-Wide Votes** totalled about **₦8.7 trillion** (roughly one naira in seven, BudgIT)—which the NDC will abolish as a discretionary pool and shift into responsible ministries or audited contingency funds [Pillar 3, p. 23; Financing, p. 65].\n* Customs told the Senate in 2026 that **2025 import-duty waivers** came to about **₦34 trillion** (mostly military hardware) without published beneficiaries; the NDC will cap tax waivers and publish every beneficiary and cost [Pillar 3, pp. 23, 25].",
-      "citations": ["Pillar 3, p. 23", "Pillar 3, p. 25", "Financing, p. 65"],
-      "pages": [23, 25, 65]
+      "answer": "Discretionary Service-Wide Votes in the 2026 budget proposal totalled about ₦8.7 trillion, roughly one naira in seven according to BudgIT, which the NDC will abolish as a discretionary pool and shift into responsible ministries or audited contingency funds. Additionally, Customs told the Senate in 2026 that 2025 import-duty waivers came to about ₦34 trillion, mostly for military hardware, without published beneficiaries. The NDC will cap tax waivers and publish every beneficiary and cost.",
+      "citations": [
+        "Pillar 3, p. 23",
+        "Pillar 3, p. 25",
+        "Financing, p. 65"
+      ],
+      "pages": [
+        23,
+        25,
+        65
+      ]
     },
     {
       "id": "qa-128",
       "category": "Pillar 3: Stable economy and honest public finance",
       "pillar": 3,
       "question": "What does Pillar 3 propose on Central Bank independence, managed FX float, twin-peaks regulation, AMCON, and unpaid salaries?",
-      "answer": "* **CBN & FX:** Guarantee CBN independence focused on **single-digit inflation**, halt CBN development lending (shifting it to BOI, BOA, and DBN), run a disciplined **managed float** with published interventions (no multiple FX windows), ease interest rates as inflation falls, and adopt **twin-peaks financial regulation** (prudential + conduct) [Pillar 3, p. 24].\n* **AMCON & Workers:** Wind down **AMCON** on a published timetable, complete the **2027 minimum-wage review** against real living costs and productivity, and make **non-payment of salaries and pensions a criminal offence** with personal liability for diverting accounting officers [Pillar 3, p. 24].",
-      "citations": ["Pillar 3, p. 24"],
-      "pages": [24]
+      "answer": "Pillar 3 outlines comprehensive reforms for central banking, financial regulation, and public sector accountability. \n- Guarantee CBN independence focused on single-digit inflation, halt CBN development lending by shifting it to BOI, BOA, and DBN, and run a disciplined managed float with published interventions without multiple FX windows.\n- Ease interest rates as inflation falls and adopt twin-peaks financial regulation covering both prudential and conduct supervision.\n- Wind down AMCON on a published timetable, complete the 2027 minimum-wage review against real living costs and productivity, and make non-payment of salaries and pensions a criminal offence with personal liability for diverting accounting officers.",
+      "citations": [
+        "Pillar 3, p. 24"
+      ],
+      "pages": [
+        24
+      ]
     },
     {
       "id": "qa-129",
       "category": "Pillar 4: From consumption to production",
       "pillar": 4,
       "question": "What anchor locations and lead industries are mapped for each of the six geopolitical zones in Pillar 4?",
-      "answer": "* **North-West (Kano, Kaduna, Katsina, Sokoto):** Textiles, garments, leather, footwear, groundnut/oilseed processing, dairy and meat [Pillar 4, p. 28].\n* **North-East (Bauchi, Yola, Maiduguri, Yobe):** Gum arabic, sesame, livestock processing, gypsum and limestone [Pillar 4, p. 28].\n* **North-Central (Jos, Minna, Makurdi, Lokoja):** Food processing, soybean, shea, tin, iron ore, and steel at Ajaokuta [Pillar 4, p. 28].\n* **South-West (Lagos, Ogun, Oyo, Osun):** Cocoa, cassava starch and ethanol, electronics assembly, light engineering [Pillar 4, p. 28].\n* **South-East (Aba, Nnewi, Enugu, Onitsha):** Garments and footwear, auto parts, steel products, ceramics, oil palm [Pillar 4, p. 28].\n* **South-South (Port Harcourt, Warri, Calabar, Uyo):** Petrochemicals and fertiliser, rubber, fisheries, ship repair [Pillar 4, p. 28].",
-      "citations": ["Pillar 4, p. 28"],
-      "pages": [28]
+      "answer": "Pillar 4 maps specific anchor locations and lead industries across each of the six geopolitical zones to drive industrial growth. \n- North-West covering Kano, Kaduna, Katsina, and Sokoto focuses on textiles, garments, leather, footwear, groundnut and oilseed processing, dairy, and meat.\n- North-East covering Bauchi, Yola, Maiduguri, and Yobe focuses on gum arabic, sesame, livestock processing, gypsum, and limestone.\n- North-Central covering Jos, Minna, Makurdi, and Lokoja focuses on food processing, soybean, shea, tin, iron ore, and steel at Ajaokuta.\n- South-West covering Lagos, Ogun, Oyo, and Osun focuses on cocoa, cassava starch and ethanol, electronics assembly, and light engineering.\n- South-East covering Aba, Nnewi, Enugu, and Onitsha focuses on garments and footwear, auto parts, steel products, ceramics, and oil palm.\n- South-South covering Port Harcourt, Warri, Calabar, and Uyo focuses on petrochemicals and fertiliser, rubber, fisheries, and ship repair.",
+      "citations": [
+        "Pillar 4, p. 28"
+      ],
+      "pages": [
+        28
+      ]
     },
     {
       "id": "qa-130",
       "category": "Pillar 4: From consumption to production",
       "pillar": 4,
       "question": "What are the NDC's proposals for Ajaokuta Steel Complex, Free Trade Zones, iDICE ($618M), and TETFund?",
-      "answer": "* **Ajaokuta & FTZs:** Review every Ajaokuta agreement within Year 1 (noting ₦6 billion in 2026 salaries for zero steel output) and activate Nigeria's 50+ licensed Free Trade Zones (~20 idle) via industrial parks offering 2-year rent/levy holidays [Pillar 4, pp. 27–28].\n* **MSME & Youth Venture Fund:** Capitalise the **National Credit Guarantee Company** (launched 2025) targeting **1 million MSMEs** [Pillar 4, pp. 28–29], and combine Startup Act seed funds with the **$618 million iDICE** programme into a venture fund for young founders [Pillar 4, p. 28].\n* **Skills & TETFund:** Scale skills certification, build/upgrade one vocational college per state, and amend the **TETFund Act** so private universities can compete through a separate competitive window without reducing public institutions' share [Pillar 4, p. 29].",
-      "citations": ["Pillar 4, p. 27", "Pillar 4, p. 28", "Pillar 4, p. 29"],
-      "pages": [27, 28, 29]
+      "answer": "The manifesto details strategic proposals for industrial complexes, free trade zones, venture funding, and educational support. \n- Review every Ajaokuta agreement within Year 1, noting ₦6 billion in 2026 salaries paid for zero steel output, and activate Nigeria's 50+ licensed Free Trade Zones, with around 20 currently idle, through industrial parks offering 2-year rent and levy holidays.\n- Capitalise the National Credit Guarantee Company, launched in 2025, targeting 1 million MSMEs, and combine Startup Act seed funds with the $618 million iDICE programme into a venture fund for young founders.\n- Scale skills certification, build or upgrade one vocational college per state, and amend the TETFund Act to allow private universities to compete through a separate competitive window without reducing public institutions' share.",
+      "citations": [
+        "Pillar 4, p. 27",
+        "Pillar 4, p. 28",
+        "Pillar 4, p. 29"
+      ],
+      "pages": [
+        27,
+        28,
+        29
+      ]
     },
     {
       "id": "qa-131",
       "category": "Pillar 4: From consumption to production",
       "pillar": 4,
       "question": "What are the manufacturing GDP, non-oil export, and Green Army targets in Pillar 4?",
-      "answer": "* Raise **manufacturing share of real GDP** from **7.72%** (Q2 2026) to **at least 15% by 2031** (on a path toward 20%+) and double **non-oil exports** from **$6.1 billion** (2025) to **at least $12 billion a year** [Pillar 4, pp. 27, 29; 2031 Scorecard, p. 74].\n* Launch a **Green Army** funded via international climate finance to employ young people in reforestation, erosion control, and renewable energy, while merging NIPC and NEPC [Pillar 4, pp. 27, 29].",
-      "citations": ["Pillar 4, p. 27", "Pillar 4, p. 29", "2031 Scorecard, p. 74"],
-      "pages": [27, 29, 74]
+      "answer": "- Raise **manufacturing share of real GDP** from **7.72%** (Q2 2026) to **at least 15% by 2031** (on a path toward 20%+) and double **non-oil exports** from **$6.1 billion** (2025) to **at least $12 billion a year**.\n- Launch a **Green Army** funded via international climate finance to employ young people in reforestation, erosion control, and renewable energy, while merging NIPC and NEPC.",
+      "citations": [
+        "Pillar 4, p. 27",
+        "Pillar 4, p. 29",
+        "2031 Scorecard, p. 74"
+      ],
+      "pages": [
+        27,
+        29,
+        74
+      ]
     },
     {
       "id": "qa-132",
       "category": "Pillar 5: Power, fuel, oil and gas",
       "pillar": 5,
       "question": "What are Nigeria's proven oil and gas reserves and global ranking cited in Pillar 5?",
-      "answer": "* Citing the NUPRC 2025 Annual Report (published November 2026), Pillar 5 notes Nigeria holds proven reserves exceeding **31.4 billion barrels** of crude oil (**10th** globally, but **14th** in output) and **210 trillion cubic feet (tcf)** of natural gas (**9th** globally, yet **18th** in production) [Pillar 5, p. 31].",
-      "citations": ["Pillar 5, p. 31"],
-      "pages": [31]
+      "answer": "Citing the NUPRC 2025 Annual Report (published November 2026), Pillar 5 notes Nigeria holds proven reserves exceeding **31.4 billion barrels** of crude oil (**10th** globally, but **14th** in output) and **210 trillion cubic feet (tcf)** of natural gas (**9th** globally, yet **18th** in production).",
+      "citations": [
+        "Pillar 5, p. 31"
+      ],
+      "pages": [
+        31
+      ]
     },
     {
       "id": "qa-133",
       "category": "Pillar 5: Power, fuel, oil and gas",
       "pillar": 5,
       "question": "How will the NDC fix NISO, TCN, state electricity markets, DisCos, and estimated billing?",
-      "answer": "* **Grid & State Grids:** Put **NISO** and **TCN** on performance-based management contracts where grid collapses carry financial penalties, finish real-time transmission monitoring, settle power-sector gas debts on a published schedule with willing-buyer/willing-seller gas pricing, and help the **15+ states** regulating under the Electricity Act 2023 build state/regional grids [Pillar 5, p. 32].\n* **DisCos & Metering:** Enforce strict metering and service standards (revoking licences of non-performing DisCos), meter all **4.7 million** unmetered customers under the Presidential Metering Initiative, end estimated billing, protect poor households with a lifeline tariff, and prosecute past decade power-spending theft [Pillar 5, pp. 31–32, 36].",
-      "citations": ["Pillar 5, p. 31", "Pillar 5, p. 32", "Pillar 5, p. 36"],
-      "pages": [31, 32, 36]
+      "answer": "- Put **NISO** and **TCN** on performance-based management contracts where grid collapses carry financial penalties, finish real-time transmission monitoring, settle power-sector gas debts on a published schedule with willing-buyer/willing-seller gas pricing, and help the **15+ states** regulating under the Electricity Act 2023 build state/regional grids.\n- Enforce strict metering and service standards (revoking licences of non-performing DisCos), meter all **4.7 million** unmetered customers under the Presidential Metering Initiative, end estimated billing, protect poor households with a lifeline tariff, and prosecute past decade power-spending theft.",
+      "citations": [
+        "Pillar 5, p. 31",
+        "Pillar 5, p. 32",
+        "Pillar 5, p. 36"
+      ],
+      "pages": [
+        31,
+        32,
+        36
+      ]
     },
     {
       "id": "qa-134",
       "category": "Pillar 5: Power, fuel, oil and gas",
       "pillar": 5,
       "question": "What renewable energy, Northern solar, and domestic equipment manufacturing plans are in Pillar 5?",
-      "answer": "* Launch a **solar drive** especially in Northern Nigeria, reviving stalled solar projects with bankable contracts and installing solar on every primary health centre, school, and public building [Pillar 5, p. 32].\n* Scale mini-grids and home solar paying strictly on verified connections, complete **Mambilla** and delayed/small hydro projects, and manufacture meters, transformers, cables, solar panels, and batteries locally via Pillar 4 industrial clusters [Pillar 5, p. 32].",
-      "citations": ["Pillar 5, p. 32"],
-      "pages": [32]
+      "answer": "- Launch a **solar drive** especially in Northern Nigeria, reviving stalled solar projects with bankable contracts and installing solar on every primary health centre, school, and public building.\n- Scale mini-grids and home solar paying strictly on verified connections, complete **Mambilla** and delayed/small hydro projects, and manufacture meters, transformers, cables, solar panels, and batteries locally via Pillar 4 industrial clusters.",
+      "citations": [
+        "Pillar 5, p. 32"
+      ],
+      "pages": [
+        32
+      ]
     },
     {
       "id": "qa-135",
       "category": "Pillar 5: Power, fuel, oil and gas",
       "pillar": 5,
       "question": "What are Nigeria's petrol import volumes in 2026 and the Pillar 5 oil, gas, and PIA targets?",
-      "answer": "* In August 2026, Nigeria imported **14.6 million litres a day** of petrol (**29%** of supply) and produced **1.68 million barrels a day** of oil and condensate (**1.5 million** crude) [Pillar 5, pp. 35–36].\n* The NDC commits to raising capacity to **3 million barrels a day**, metering wellheads/flow stations/export terminals, ending routine gas flaring (which hit a 10-month high in August 2026), reforming **NNPC** as a transparent commercial company publishing segment accounts and crude contracts (noting NNPC's 2025 accounts showed record profit driven by \"sundry income\" while revenue fell 25%), and auditing the **3%** PIA host-community trusts alongside Niger Delta clean-up and NDDC reform [Pillar 5, pp. 35–36].",
-      "citations": ["Pillar 5, p. 35", "Pillar 5, p. 36"],
-      "pages": [35, 36]
+      "answer": "- In August 2026, Nigeria imported **14.6 million litres a day** of petrol (**29%** of supply) and produced **1.68 million barrels a day** of oil and condensate (**1.5 million** crude).\n- The NDC commits to raising capacity to **3 million barrels a day**, metering wellheads/flow stations/export terminals, ending routine gas flaring (which hit a 10-month high in August 2026), reforming **NNPC** as a transparent commercial company publishing segment accounts and crude contracts (noting NNPC's 2025 accounts showed record profit driven by \"sundry income\" while revenue fell 25%), and auditing the **3%** PIA host-community trusts alongside Niger Delta clean-up and NDDC reform.",
+      "citations": [
+        "Pillar 5, p. 35",
+        "Pillar 5, p. 36"
+      ],
+      "pages": [
+        35,
+        36
+      ]
     },
     {
       "id": "qa-136",
       "category": "Pillar 6: Education",
       "pillar": 6,
       "question": "What happened to the Almajiri Commission 2026 budget and how will the NDC reform out-of-school education?",
-      "answer": "* In 2026, lawmakers inserted about **₦8.4 billion** of road projects into the Almajiri and Out-of-School Children Commission budget while **18.3 million** children stayed out of school [Pillar 6, p. 38].\n* The NDC will appoint a dedicated **Minister of State for Northern Education**, ring-fence the commission's funds strictly for children, integrate Almajiri schools into formal curricula, halve out-of-school numbers within **two years** (**2029**), and bring almost all children into school by **2031** [Pillar 6, pp. 38, 40; 2031 Scorecard, p. 74].",
-      "citations": ["Pillar 6, p. 38", "Pillar 6, p. 40", "2031 Scorecard, p. 74"],
-      "pages": [38, 40, 74]
+      "answer": "- In 2026, lawmakers inserted about **₦8.4 billion** of road projects into the Almajiri and Out-of-School Children Commission budget while **18.3 million** children stayed out of school.\n- The NDC will appoint a dedicated **Minister of State for Northern Education**, ring-fence the commission's funds strictly for children, integrate Almajiri schools into formal curricula, halve out-of-school numbers within **two years** (**2029**), and bring almost all children into school by **2031**.",
+      "citations": [
+        "Pillar 6, p. 38",
+        "Pillar 6, p. 40",
+        "2031 Scorecard, p. 74"
+      ],
+      "pages": [
+        38,
+        40,
+        74
+      ]
     },
     {
       "id": "qa-137",
       "category": "Pillar 6: Education",
       "pillar": 6,
       "question": "How many classrooms and school meals does Pillar 6 commit to building and providing?",
-      "answer": "* **Half a Million Classrooms:** Partner with states and LGAs through UBEC to build **40 new four-classroom blocks** in every LGA each year—about **124,000 blocks** (~**500,000 classrooms**) over the term [Pillar 6, pp. 38, 40].\n* **Universal School Feeding:** Provide **at least one nutritious meal every school day** to every public primary pupil using locally sourced food monitored by community committees [Pillar 6, pp. 38, 40].",
-      "citations": ["Pillar 6, p. 38", "Pillar 6, p. 40"],
-      "pages": [38, 40]
+      "answer": "- Partner with states and LGAs through UBEC to build **40 new four-classroom blocks** in every LGA each year—about **124,000 blocks** (~**500,000 classrooms**) over the term.\n- Provide **at least one nutritious meal every school day** to every public primary pupil using locally sourced food monitored by community committees.",
+      "citations": [
+        "Pillar 6, p. 38",
+        "Pillar 6, p. 40"
+      ],
+      "pages": [
+        38,
+        40
+      ]
     },
     {
       "id": "qa-138",
       "category": "Pillar 6: Education",
       "pillar": 6,
       "question": "What incentives are offered to rural/STEM teachers and public-school exam candidates (WAEC/NECO/JAMB)?",
-      "answer": "* Teachers in hard-to-staff rural areas receive a **housing allowance**, zero income tax up to a minimum living income, and STEM scholarships/allowances [Pillar 6, p. 39].\n* **WAEC, NECO, and JAMB** registration will be **free** for all public-school candidates, UTME score validity will be extended, non-profit private school tax exemptions will require scholarships for poor students, and the January **2026 ASUU agreement** will be implemented in full alongside timely, income-contingent student loans extending to polytechnic and vocational students [Pillar 6, pp. 39–40].",
-      "citations": ["Pillar 6, p. 39", "Pillar 6, p. 40"],
-      "pages": [39, 40]
+      "answer": "- Teachers in hard-to-staff rural areas receive a **housing allowance**, zero income tax up to a minimum living income, and STEM scholarships/allowances.\n- **WAEC, NECO, and JAMB** registration will be **free** for all public-school candidates, UTME score validity will be extended, non-profit private school tax exemptions will require scholarships for poor students, and the January **2026 ASUU agreement** will be implemented in full alongside timely, income-contingent student loans extending to polytechnic and vocational students.",
+      "citations": [
+        "Pillar 6, p. 39",
+        "Pillar 6, p. 40"
+      ],
+      "pages": [
+        39,
+        40
+      ]
     },
     {
       "id": "qa-139",
       "category": "Pillar 7: Infrastructure, water, housing and the digital economy",
       "pillar": 7,
       "question": "What is the NDC position on the Lagos–Calabar Coastal Highway and federal road BOT concessions?",
-      "answer": "* Noting the **Lagos–Calabar Coastal Highway** was estimated at **₦15 trillion** and awarded to a single contractor without open competitive tender, the NDC will commission independent **value-for-money audits** of it and all major projects within the **first 100 days** and publish results [Pillar 7, pp. 42, 44; First 100 Days, p. 72].\n* Every new federal contract will use open competitive bidding; existing federal roads will be prioritised for rehabilitation alongside transparent **build-operate-transfer (BOT)** concessions backed by a joint federal–state–private **Highway Trust Fund** with motorway rest areas [Pillar 7, p. 42].",
-      "citations": ["Pillar 7, p. 42", "Pillar 7, p. 44", "First 100 Days, p. 72"],
-      "pages": [42, 44, 72]
+      "answer": "- Noting the **Lagos–Calabar Coastal Highway** was estimated at **₦15 trillion** and awarded to a single contractor without open competitive tender, the NDC will commission independent **value-for-money audits** of it and all major projects within the **first 100 days** and publish results.\n- Every new federal contract will use open competitive bidding; existing federal roads will be prioritised for rehabilitation alongside transparent **build-operate-transfer (BOT)** concessions backed by a joint federal–state–private **Highway Trust Fund** with motorway rest areas.",
+      "citations": [
+        "Pillar 7, p. 42",
+        "Pillar 7, p. 44",
+        "First 100 Days, p. 72"
+      ],
+      "pages": [
+        42,
+        44,
+        72
+      ]
     },
     {
       "id": "qa-140",
       "category": "Pillar 7: Infrastructure, water, housing and the digital economy",
       "pillar": 7,
       "question": "Which rail corridors, river ports, seaports, and maritime reforms are committed in Pillar 7?",
-      "answer": "* **Rail Corridors:** Complete the **Kano–Katsina–Maradi** standard-gauge and **Kaduna–Kano** extensions, execute the **Port Harcourt–Maiduguri** Eastern reconstruction (with Gombe–Yola–Jalingo tee-off) and **Lagos–Maiduguri** corridor, with federal tracks and private train operators [Pillar 7, pp. 42–43].\n* **Ports & River Channels:** Cut container clearance from **18–21 days** down to **72 hours** via National Single Window; activate river ports at **Baro, Onitsha, and Lokoja**, complete **Idah**, build **Makurdi, Ibi, and Yola**, and dredge the River Niger to Baro [Pillar 7, pp. 42–44].\n* **Maritime Regulation:** Enact the **Coast Guard** stepped down by the Senate in July 2026, sign/staff the **National Transport Commission**, and transparently disburse the **Cabotage Vessel Financing Fund** unspent for 20+ years [Pillar 7, pp. 42–44].",
-      "citations": ["Pillar 7, p. 42", "Pillar 7, p. 43", "Pillar 7, p. 44"],
-      "pages": [42, 43, 44]
+      "answer": "- Complete the **Kano–Katsina–Maradi** standard-gauge and **Kaduna–Kano** extensions, execute the **Port Harcourt–Maiduguri** Eastern reconstruction (with Gombe–Yola–Jalingo tee-off) and **Lagos–Maiduguri** corridor, with federal tracks and private train operators.\n- Cut container clearance from **18–21 days** down to **72 hours** via National Single Window; activate river ports at **Baro, Onitsha, and Lokoja**, complete **Idah**, build **Makurdi, Ibi, and Yola**, and dredge the River Niger to Baro.\n- Enact the **Coast Guard** stepped down by the Senate in July 2026, sign/staff the **National Transport Commission**, and transparently disburse the **Cabotage Vessel Financing Fund** unspent for 20+ years.",
+      "citations": [
+        "Pillar 7, p. 42",
+        "Pillar 7, p. 43",
+        "Pillar 7, p. 44"
+      ],
+      "pages": [
+        42,
+        43,
+        44
+      ]
     },
     {
       "id": "qa-141",
       "category": "Pillar 7: Infrastructure, water, housing and the digital economy",
       "pillar": 7,
       "question": "What does Pillar 7 propose for mortgages, mass housing, safe water, and Lake Chad?",
-      "answer": "* **Housing:** Reform the Federal Mortgage Bank and National Housing Fund so contributors actually receive mortgages, build affordable mass housing nationwide with digital land titling enabling land-as-collateral [Pillar 7, p. 44].\n* **Water & Environment:** Audit and complete abandoned water-supply schemes prioritised where cholera/diarrhoea deaths occur (with mandatory EIAs), restore **Lake Chad** per Basin Commission plans, and curb gully erosion and desertification via tree planting [Pillar 7, pp. 43–44].",
-      "citations": ["Pillar 7, p. 43", "Pillar 7, p. 44"],
-      "pages": [43, 44]
+      "answer": "- Reform the Federal Mortgage Bank and National Housing Fund so contributors actually receive mortgages, build affordable mass housing nationwide with digital land titling enabling land-as-collateral.\n- Audit and complete abandoned water-supply schemes prioritised where cholera/diarrhoea deaths occur (with mandatory EIAs), restore **Lake Chad** per Basin Commission plans, and curb gully erosion and desertification via tree planting.",
+      "citations": [
+        "Pillar 7, p. 43",
+        "Pillar 7, p. 44"
+      ],
+      "pages": [
+        43,
+        44
+      ]
     },
     {
       "id": "qa-142",
       "category": "Pillar 8: Good governance and accountability",
       "pillar": 8,
       "question": "How will the NDC enforce local government financial autonomy and grassroots monitoring?",
-      "answer": "* Although FAAC shared **₦2.036 trillion** from March 2026 revenue (nearly 3× March 2023's ₦714.6 billion) and the **Supreme Court** ordered direct LGA payments on **11 July 2024**, NULGE reported in September 2026 that **not one council** received funds directly [Pillar 8, p. 46].\n* The NDC will enforce direct Federation Account payments to all **774 local councils** and set up non-partisan **ward development committees in all 8,809 wards** to track federal project delivery [Pillar 8, pp. 46–48; 2031 Scorecard, p. 74].",
-      "citations": ["Pillar 8, p. 46", "Pillar 8, p. 47", "Pillar 8, p. 48", "2031 Scorecard, p. 74"],
-      "pages": [46, 47, 48, 74]
+      "answer": "- Although FAAC shared **₦2.036 trillion** from March 2026 revenue (nearly 3× March 2023's ₦714.6 billion) and the **Supreme Court** ordered direct LGA payments on **11 July 2024**, NULGE reported in September 2026 that **not one council** received funds directly.\n- The NDC will enforce direct Federation Account payments to all **774 local councils** and set up non-partisan **ward development committees in all 8,809 wards** to track federal project delivery.",
+      "citations": [
+        "Pillar 8, p. 46",
+        "Pillar 8, p. 47",
+        "Pillar 8, p. 48",
+        "2031 Scorecard, p. 74"
+      ],
+      "pages": [
+        46,
+        47,
+        48,
+        74
+      ]
     },
     {
       "id": "qa-143",
       "category": "Pillar 8: Good governance and accountability",
       "pillar": 8,
       "question": "What anti-corruption laws, constitutional amendments, and FEC transparency rules does Pillar 8 propose?",
-      "answer": "* **Executive Cuts & Openness:** Cut executive pay, convoys, allowances, and travel on Day 1; harmonise public pay; publish **Federal Executive Council decisions weekly**; publish budgets/contracts in machine-readable format; and legislate redacted online **asset declarations** [Pillar 8, pp. 46–48; First 100 Days, p. 72].\n* **Laws & Amendments:** Enact the unsigned December 2025 **Federal Audit Service Bill**, pass a **Whistleblower Protection Act**, amend the Constitution to create an **Office of Special Counsel** and **separate Attorney-General from Minister of Justice**, enforce Proceeds of Crime (2022) asset registers, and review the Exclusive Legislative List for consensus federalism [Pillar 8, pp. 46–47; First 100 Days, p. 73].",
-      "citations": ["Pillar 8, p. 46", "Pillar 8, p. 47", "Pillar 8, p. 48", "First 100 Days, p. 72", "First 100 Days, p. 73"],
-      "pages": [46, 47, 48, 72, 73]
+      "answer": "- Cut executive pay, convoys, allowances, and travel on Day 1; harmonise public pay; publish **Federal Executive Council decisions weekly**; publish budgets/contracts in machine-readable format; and legislate redacted online **asset declarations**.\n- Enact the unsigned December 2025 **Federal Audit Service Bill**, pass a **Whistleblower Protection Act**, amend the Constitution to create an **Office of Special Counsel** and **separate Attorney-General from Minister of Justice**, enforce Proceeds of Crime (2022) asset registers, and review the Exclusive Legislative List for consensus federalism.",
+      "citations": [
+        "Pillar 8, p. 46",
+        "Pillar 8, p. 47",
+        "Pillar 8, p. 48",
+        "First 100 Days, p. 72",
+        "First 100 Days, p. 73"
+      ],
+      "pages": [
+        46,
+        47,
+        48,
+        72,
+        73
+      ]
     },
     {
       "id": "qa-144",
       "category": "Pillar 8: Good governance and accountability",
       "pillar": 8,
       "question": "How will Pillar 8 and Pillar 11 reform the Electoral Act 2026, INEC, diaspora voting, and pre-inauguration election petitions?",
-      "answer": "* **Mandatory E-Transmission:** Amend the **Electoral Act 2026** to close the \"communication failure\" paper-override loophole by legally defining failure, requiring device-logged certification, setting upload deadlines before ward collation, providing **satellite backup at every polling unit**, auditing BVAS/IReV openly, and publishing polling-unit results as open data [Pillar 8, pp. 47–48; Pillar 11, p. 60; 2031 Scorecard, p. 74].\n* **INEC & Judiciary:** Implement the **Uwais Committee** rule ending presidential appointment of INEC leaders, create an **Electoral Offences Commission** (voted by Senate in 2021), conclude **all election petitions before swearing-in**, enable **diaspora voting** by 2031, and guarantee zero social-media bans (unlike the 2021 7-month Twitter ban) [Pillar 8, pp. 47–48; Pillar 11, p. 60].",
-      "citations": ["Pillar 8, p. 47", "Pillar 8, p. 48", "Pillar 11, p. 60", "2031 Scorecard, p. 74"],
-      "pages": [47, 48, 60, 74]
+      "answer": "- Amend the **Electoral Act 2026** to close the \"communication failure\" paper-override loophole by legally defining failure, requiring device-logged certification, setting upload deadlines before ward collation, providing **satellite backup at every polling unit**, auditing BVAS/IReV openly, and publishing polling-unit results as open data.\n- Implement the **Uwais Committee** rule ending presidential appointment of INEC leaders, create an **Electoral Offences Commission** (voted by Senate in 2021), conclude **all election petitions before swearing-in**, enable **diaspora voting** by 2031, and guarantee zero social-media bans (unlike the 2021 7-month Twitter ban).",
+      "citations": [
+        "Pillar 8, p. 47",
+        "Pillar 8, p. 48",
+        "Pillar 11, p. 60",
+        "2031 Scorecard, p. 74"
+      ],
+      "pages": [
+        47,
+        48,
+        60,
+        74
+      ]
     },
     {
       "id": "qa-145",
       "category": "Pillar 9: Nigeria in the world, diaspora and blue economy",
       "pillar": 9,
       "question": "How will the NDC respond to Niger, Mali, and Burkina Faso leaving ECOWAS and run foreign policy?",
-      "answer": "* After Niger, Mali, and Burkina Faso left ECOWAS in **January 2025**, the NDC will rebuild neighbourly relations, lead ECOWAS by example, convert embassies into export/investment/citizen-protection offices, leverage AfCFTA, maintain balanced ties across the US, Europe, Canada, China, the Gulf, India, and **BRICS** (joined as a partner country in 2025), and seek a permanent African/Nigerian voice on the UN Security Council [Pillar 9, p. 50].",
-      "citations": ["Pillar 9, p. 50"],
-      "pages": [50]
+      "answer": "After Niger, Mali, and Burkina Faso left ECOWAS in **January 2025**, the NDC will rebuild neighbourly relations, lead ECOWAS by example, convert embassies into export/investment/citizen-protection offices, leverage AfCFTA, maintain balanced ties across the US, Europe, Canada, China, the Gulf, India, and **BRICS** (joined as a partner country in 2025), and seek a permanent African/Nigerian voice on the UN Security Council.",
+      "citations": [
+        "Pillar 9, p. 50"
+      ],
+      "pages": [
+        50
+      ]
     },
     {
       "id": "qa-146",
       "category": "Pillar 9: Nigeria in the world, diaspora and blue economy",
       "pillar": 9,
       "question": "What diaspora investment bonds, returnee incentives, and fish-deficit targets appear in Pillar 9?",
-      "answer": "* **Diaspora:** Building on ~**$22 billion** (2025 remittances; **$25 billion** estimated under Financing p. 66), launch **Operation Beyond Remittance** with a retail diaspora bond open to small savers, fast-track public service routes, duty relief on tools/household effects, faster foreign credential recognition, social-security treaties, and diaspora voting by **2031** [Pillar 9, pp. 50–51].\n* **Blue Economy:** Close Nigeria's **3.6 million tonnes** fish demand vs **1.4 million tonnes** domestic output gap (cutting **$1B+/year** fish imports), develop aquaculture, curb illegal fishing with Navy/Coast Guard, support Nigerian shipbuilding, modernise **Port Harcourt, Ibom, Onne, Warri, and Calabar** Eastern ports, and explore offshore wind [Pillar 9, p. 51].",
-      "citations": ["Pillar 9, p. 50", "Pillar 9, p. 51", "Financing, p. 66"],
-      "pages": [50, 51, 66]
+      "answer": "- Building on ~**$22 billion** (2025 remittances; **$25 billion** estimated under Financing p. 66), launch **Operation Beyond Remittance** with a retail diaspora bond open to small savers, fast-track public service routes, duty relief on tools/household effects, faster foreign credential recognition, social-security treaties, and diaspora voting by **2031**.\n- Close Nigeria's **3.6 million tonnes** fish demand vs **1.4 million tonnes** domestic output gap (cutting **$1B+/year** fish imports), develop aquaculture, curb illegal fishing with Navy/Coast Guard, support Nigerian shipbuilding, modernise **Port Harcourt, Ibom, Onne, Warri, and Calabar** Eastern ports, and explore offshore wind.",
+      "citations": [
+        "Pillar 9, p. 50",
+        "Pillar 9, p. 51",
+        "Financing, p. 66"
+      ],
+      "pages": [
+        50,
+        51,
+        66
+      ]
     },
     {
       "id": "qa-147",
       "category": "Pillar 10: Health",
       "pillar": 10,
       "question": "How many wards lack compliant primary health centres and what are the Pillar 10 budget and mortality targets?",
-      "answer": "* Only around **900** of Nigeria's **17,600** ward PHCs were revitalised by April 2025 (average PHC meets **41%** of minimum standards), while Nigeria saw **993** maternal deaths per 100,000 births (**29%** globally), **110** under-5 deaths per 1,000, **31%** unvaccinated children (up from 19%), and **72%** out-of-pocket household spending (WHO) [Pillar 10, pp. 53, 56].\n* The NDC pledges to raise health from **4.26%** (2026 bill) to **at least 10% in its first budget** and **15% by 2031**, cover every ward with a compliant solar-powered PHC, cut maternal deaths **below 500**, under-five deaths **below 75**, stunting **below 30%**, and achieve **75%** skilled birth attendance and **80%** full child immunisation [Pillar 10, pp. 53–54, 56; 2031 Scorecard, p. 74].",
-      "citations": ["Pillar 10, p. 53", "Pillar 10, p. 54", "Pillar 10, p. 56", "2031 Scorecard, p. 74"],
-      "pages": [53, 54, 56, 74]
+      "answer": "- Only around **900** of Nigeria's **17,600** ward PHCs were revitalised by April 2025 (average PHC meets **41%** of minimum standards), while Nigeria saw **993** maternal deaths per 100,000 births (**29%** globally), **110** under-5 deaths per 1,000, **31%** unvaccinated children (up from 19%), and **72%** out-of-pocket household spending (WHO).\n- The NDC pledges to raise health from **4.26%** (2026 bill) to **at least 10% in its first budget** and **15% by 2031**, cover every ward with a compliant solar-powered PHC, cut maternal deaths **below 500**, under-five deaths **below 75**, stunting **below 30%**, and achieve **75%** skilled birth attendance and **80%** full child immunisation.",
+      "citations": [
+        "Pillar 10, p. 53",
+        "Pillar 10, p. 54",
+        "Pillar 10, p. 56",
+        "2031 Scorecard, p. 74"
+      ],
+      "pages": [
+        53,
+        54,
+        56,
+        74
+      ]
     },
     {
       "id": "qa-148",
       "category": "Pillar 10: Health",
       "pillar": 10,
       "question": "What health insurance, Health Bank, free maternal care, and worker retention policies are in Pillar 10?",
-      "answer": "* **Insurance & Health Bank:** Expand coverage from ~1 in 10 Nigerians via NHIA and the Vulnerable Group Fund, cover Nigeria's **five deadliest diseases**, guarantee **free emergency/trauma care** in nominated LGA hospitals, extend **100% free medical cover** to active-duty military, police, and security forces, make antenatal care and delivery **free in all public facilities**, and establish a dedicated **Health Bank** [Pillar 10, pp. 54, 56].\n* **Workforce, HIV & Pharma:** Review health-worker pay within 12 months (after **42,000+** nurses left in 3 years), fund the **National Health Workforce Migration Policy (2024)**, raise domestic funding for ~**2 million** Nigerians living with HIV (sustaining 87%/98%/95% cascade), curb fake drugs via NAFDAC/pooled procurement, and fund indigenous/local medicine/vaccine manufacturing [Pillar 10, pp. 53–56].",
-      "citations": ["Pillar 10, p. 53", "Pillar 10, p. 54", "Pillar 10, p. 55", "Pillar 10, p. 56"],
-      "pages": [53, 54, 55, 56]
+      "answer": "- Expand coverage from ~1 in 10 Nigerians via NHIA and the Vulnerable Group Fund, cover Nigeria's **five deadliest diseases**, guarantee **free emergency/trauma care** in nominated LGA hospitals, extend **100% free medical cover** to active-duty military, police, and security forces, make antenatal care and delivery **free in all public facilities**, and establish a dedicated **Health Bank**.\n- Review health-worker pay within 12 months (after **42,000+** nurses left in 3 years), fund the **National Health Workforce Migration Policy (2024)**, raise domestic funding for ~**2 million** Nigerians living with HIV (sustaining 87%/98%/95% cascade), curb fake drugs via NAFDAC/pooled procurement, and fund indigenous/local medicine/vaccine manufacturing.",
+      "citations": [
+        "Pillar 10, p. 53",
+        "Pillar 10, p. 54",
+        "Pillar 10, p. 55",
+        "Pillar 10, p. 56"
+      ],
+      "pages": [
+        53,
+        54,
+        55,
+        56
+      ]
     },
     {
       "id": "qa-149",
       "category": "Pillar 11: Technology, the digital economy and open state",
       "pillar": 11,
       "question": "What existing digital assets and corruption/broadband baselines does Pillar 11 report?",
-      "answer": "* Pillar 11 cites ~**136 million** NIN enrolments, over **₦1 quadrillion** moved via electronic payments in 2024, ~$22 billion diaspora remittances, and Africa's leading tech startups [Pillar 11, p. 58].\n* However, Nigeria scored **26/100** (**142nd**) on TI's 2025 Corruption Perceptions Index (vs Botswana and Rwanda at 58), and actual internet users stood near **45%** (NCC 57.4% subscriptions vs 70% 2025 target) [Pillar 11, pp. 58, 61].",
-      "citations": ["Pillar 11, p. 58", "Pillar 11, p. 61"],
-      "pages": [58, 61]
+      "answer": "- Pillar 11 cites ~**136 million** NIN enrolments, over **₦1 quadrillion** moved via electronic payments in 2024, ~$22 billion diaspora remittances, and Africa's leading tech startups.\n- However, Nigeria scored **26/100** (**142nd**) on TI's 2025 Corruption Perceptions Index (vs Botswana and Rwanda at 58), and actual internet users stood near **45%** (NCC 57.4% subscriptions vs 70% 2025 target).",
+      "citations": [
+        "Pillar 11, p. 58",
+        "Pillar 11, p. 61"
+      ],
+      "pages": [
+        58,
+        61
+      ]
     },
     {
       "id": "qa-150",
       "category": "Pillar 11: Technology, the digital economy and open state",
       "pillar": 11,
       "question": "What are the NDC's eight digital commitments, Project BRIDGE ($800M), Startup Act, AI, and telecom tax policies?",
-      "answer": "* **Eight Commitments:** (1) **Connect** every public school, clinic, and LGA via **$800 million Project BRIDGE** ($500M World Bank Oct 2025 + AfDB/EBRD), lifting actual internet use to **at least two in three**; (2) **Afford** basic data at ≤**5%** of income for the poorest 40%, keeping the **5% telecom excise eliminated** with no new call/SMS/data taxes; (3) **Employ** trained youth with ≥**60%** placed within 12 months; (4) **Serve** top **50** federal services online under the Nigeria Data Protection Act; (5) **Build** a true Startup Act one-stop shop; (6) **Account** via legally mandatory **100% NOCOPO** e-procurement by May 2029; (7) **Trust** via audited cybersecurity, public government AI register, and data centres above today's **<100 MW**; and (8) **Count** verifiable elections [Pillar 11, pp. 59–61].\n* Also fund the **Nigerian-language AI model** launched in 2025, protect creators/Nollywood copyright, enforce NIN-verified direct transfers, host government cloud locally, and lift R&D toward **0.5% of GDP** [Pillar 11, pp. 59, 61].",
-      "citations": ["Pillar 11, p. 59", "Pillar 11, p. 60", "Pillar 11, p. 61"],
-      "pages": [59, 60, 61]
+      "answer": "- (1) **Connect** every public school, clinic, and LGA via **$800 million Project BRIDGE** ($500M World Bank Oct 2025 + AfDB/EBRD), lifting actual internet use to **at least two in three**; (2) **Afford** basic data at ≤**5%** of income for the poorest 40%, keeping the **5% telecom excise eliminated** with no new call/SMS/data taxes; (3) **Employ** trained youth with ≥**60%** placed within 12 months; (4) **Serve** top **50** federal services online under the Nigeria Data Protection Act; (5) **Build** a true Startup Act one-stop shop; (6) **Account** via legally mandatory **100% NOCOPO** e-procurement by May 2029; (7) **Trust** via audited cybersecurity, public government AI register, and data centres above today's **<100 MW**; and (8) **Count** verifiable elections.\n- Also fund the **Nigerian-language AI model** launched in 2025, protect creators/Nollywood copyright, enforce NIN-verified direct transfers, host government cloud locally, and lift R&D toward **0.5% of GDP**.",
+      "citations": [
+        "Pillar 11, p. 59",
+        "Pillar 11, p. 60",
+        "Pillar 11, p. 61"
+      ],
+      "pages": [
+        59,
+        60,
+        61
+      ]
     },
     {
       "id": "qa-151",
       "category": "Pillar 12: Fairness, inequality and social justice",
       "pillar": 12,
       "question": "What poverty trend, target for 2031, women's quota, and disability act commitments appear in Pillar 12?",
-      "answer": "* Poverty rose from **56%** (2023) to **61%** (2024) to **63%** (**140 million**, 2025, World Bank); the NDC targets moving about **100 million Nigerians out of poverty by 2031** [Pillar 12, pp. 63–64].\n* **Inclusion:** Reserve **at least 35%** of federal appointments for women (up from **7 of 48** cabinet posts after Oct 2024), support reserved legislative seats, allow foreign husbands of Nigerian women to acquire citizenship, enforce the **5% public-service PWD employment quota** and accessibility law (2018 Act), clean/publish the **National Social Register** (fixing APC's 8.5M vs 15M payout shortfall), clear **pension arrears**, index pensions every 5 years/pay reviews, and publish an annual state inequality report [Pillar 12, pp. 63–64].",
-      "citations": ["Pillar 12, p. 63", "Pillar 12, p. 64"],
-      "pages": [63, 64]
+      "answer": "- Poverty rose from **56%** (2023) to **61%** (2024) to **63%** (**140 million**, 2025, World Bank); the NDC targets moving about **100 million Nigerians out of poverty by 2031**.\n- Reserve **at least 35%** of federal appointments for women (up from **7 of 48** cabinet posts after Oct 2024), support reserved legislative seats, allow foreign husbands of Nigerian women to acquire citizenship, enforce the **5% public-service PWD employment quota** and accessibility law (2018 Act), clean/publish the **National Social Register** (fixing APC's 8.5M vs 15M payout shortfall), clear **pension arrears**, index pensions every 5 years/pay reviews, and publish an annual state inequality report.",
+      "citations": [
+        "Pillar 12, p. 63",
+        "Pillar 12, p. 64"
+      ],
+      "pages": [
+        63,
+        64
+      ]
     },
     {
       "id": "qa-152",
       "category": "Financing: How we will pay for it",
       "pillar": null,
       "question": "What are the 10 major financing sources in 'How we will pay for it' and what scale does each project?",
-      "answer": "* **Sources 1–5:** (1) Zero tolerance to corruption/waste (abolish ~**₦8.7T** discretionary Service-Wide Votes, open bidding, crude metering after **$46B** NEITI oil theft losses); (2) **PPPs** with design-stage private integration; (3) **Production investment** & performance concessions; (4) Tapping ~**$25B/year** diaspora remittances and ~**₦32 trillion** pension funds; (5) Growing **MOFI** assets from ~**₦42 trillion** toward **₦100 trillion** [Financing, pp. 65–66].\n* **Sources 6–10:** (6) **NSIA** climate & sovereign development finance; (7) **Growing the tax base, not rates** (+5 percentage points of GDP by 2031, where 1% GDP ≈ **₦4.5–5 trillion/year** shared across tiers); (8) **Capital market expansion** toward **$1 trillion** (**≥60% GDP**) including listing NNPC, NLNG, BOI, BOA; (9) **SME export productivity**; and (10) **10 million economic trees** per state & FCT with potential **over ₦30 trillion** medium/long-term revenue [Financing, pp. 66–67].",
-      "citations": ["Financing, p. 65", "Financing, p. 66", "Financing, p. 67"],
-      "pages": [65, 66, 67]
+      "answer": "- (1) Zero tolerance to corruption/waste (abolish ~**₦8.7T** discretionary Service-Wide Votes, open bidding, crude metering after **$46B** NEITI oil theft losses); (2) **PPPs** with design-stage private integration; (3) **Production investment** & performance concessions; (4) Tapping ~**$25B/year** diaspora remittances and ~**₦32 trillion** pension funds; (5) Growing **MOFI** assets from ~**₦42 trillion** toward **₦100 trillion**.\n- (6) **NSIA** climate & sovereign development finance; (7) **Growing the tax base, not rates** (+5 percentage points of GDP by 2031, where 1% GDP ≈ **₦4.5–5 trillion/year** shared across tiers); (8) **Capital market expansion** toward **$1 trillion** (**≥60% GDP**) including listing NNPC, NLNG, BOI, BOA; (9) **SME export productivity**; and (10) **10 million economic trees** per state & FCT with potential **over ₦30 trillion** medium/long-term revenue.",
+      "citations": [
+        "Financing, p. 65",
+        "Financing, p. 66",
+        "Financing, p. 67"
+      ],
+      "pages": [
+        65,
+        66,
+        67
+      ]
     },
     {
       "id": "qa-153",
       "category": "Financing: How we will pay for it",
       "pillar": null,
       "question": "How will the manifesto handle revenue shocks like $50 oil, 10% tax shortfall, currency drops, or national emergencies?",
-      "answer": "* **Oil falls to $50/barrel or output misses:** Draw on the **stabilisation fund** and slow non-protected new capital projects in pre-published order, keeping protected spending untouched [Financing, p. 70].\n* **Tax revenue 10% below plan:** Phase in new programmes slower with zero cuts to education, health, security, or protection for the poorest, and no borrowing for running costs [Financing, p. 70].\n* **Interest spikes / Naira drop:** Zero new foreign-currency loans for projects not earning FX; refinance most expensive debt first [Financing, p. 70].\n* **Major emergency:** Draw on a dedicated annual contingency reserve of **[1%] of the budget**, reported quarterly [Financing, p. 70].",
-      "citations": ["Financing, p. 70"],
-      "pages": [70]
+      "answer": "- Draw on the **stabilisation fund** and slow non-protected new capital projects in pre-published order, keeping protected spending untouched.\n- Phase in new programmes slower with zero cuts to education, health, security, or protection for the poorest, and no borrowing for running costs.\n- Zero new foreign-currency loans for projects not earning FX; refinance most expensive debt first.\n- Draw on a dedicated annual contingency reserve of **[1%] of the budget**, reported quarterly.",
+      "citations": [
+        "Financing, p. 70"
+      ],
+      "pages": [
+        70
+      ]
     },
     {
       "id": "qa-154",
       "category": "Financing: How we will pay for it",
       "pillar": null,
       "question": "What are Rules 8 to 11 of the NDC Fiscal Rules on recovered assets, state grants, governance costs, and citizens' budgets?",
-      "answer": "* **Rule 8 (Recovered & Idle Assets):** Put every recovered asset and idle federal property on a public register and sell, lease, or reuse within **[two] years**, traced into the budget [Financing, p. 69].\n* **Rule 9 (Pay States for Results):** Release federal matching grants when states deliver measured outcomes (children fed, clinics staffed), not promises [Financing, p. 69].\n* **Rule 10 (Cheaper Government):** Cut Year-1 federal governance costs (fewer convoys, trips, merged agencies, lower perks) and publish savings line-by-line [Financing, p. 69].\n* **Rule 11 (Independent Check):** Make the National Assembly's Budget and Research Office legally independent and publish a one-page plain citizens' budget every year [Financing, p. 69].",
-      "citations": ["Financing, p. 69"],
-      "pages": [69]
+      "answer": "- Put every recovered asset and idle federal property on a public register and sell, lease, or reuse within **[two] years**, traced into the budget.\n- Release federal matching grants when states deliver measured outcomes (children fed, clinics staffed), not promises.\n- Cut Year-1 federal governance costs (fewer convoys, trips, merged agencies, lower perks) and publish savings line-by-line.\n- Make the National Assembly's Budget and Research Office legally independent and publish a one-page plain citizens' budget every year.",
+      "citations": [
+        "Financing, p. 69"
+      ],
+      "pages": [
+        69
+      ]
     },
     {
       "id": "qa-155",
       "category": "Financing: How we will pay for it",
       "pillar": null,
       "question": "How much extra revenue does 100,000 barrels a day at $60/barrel bring in, and how is oil surplus budgeted?",
-      "answer": "* Under Financing (`Oil and gas: count it, budget it cautiously, save the surplus`), every extra **100,000 barrels a day** sold at **$60/barrel** brings in roughly **$2.2 billion a year** before costs (subject to contract shares) [Financing, p. 68].\n* Crucially, the NDC has **not counted** oil-production gains in its core spending plan: any surplus goes first to **paying down expensive debt and into savings**, never new running costs [Financing, p. 68].",
-      "citations": ["Financing, p. 68"],
-      "pages": [68]
+      "answer": "- Under Financing (`Oil and gas: count it, budget it cautiously, save the surplus`), every extra **100,000 barrels a day** sold at **$60/barrel** brings in roughly **$2.2 billion a year** before costs (subject to contract shares).\n- Crucially, the NDC has **not counted** oil-production gains in its core spending plan: any surplus goes first to **paying down expensive debt and into savings**, never new running costs.",
+      "citations": [
+        "Financing, p. 68"
+      ],
+      "pages": [
+        68
+      ]
     },
     {
       "id": "qa-156",
       "category": "Financing: How we will pay for it",
       "pillar": null,
       "question": "What does the Financing trajectory table (pp. 70–71) project from 2026 start to 2031?",
-      "answer": "* **Federal deficit:** ~**6.4% of GDP** → **≤ 3%** (with recurrent spending covered by revenue by **2029**) [Financing, pp. 70–71].\n* **Interest share of federal revenue:** ~**54%** → **Below 35%** (noting Fiscal Rule 5 p. 69 states **below [30%]**) [Financing, pp. 69–71].\n* **Tax-to-GDP / Health / Education:** Tax revenue **10% → 15% of GDP**; Health **4.26% → ≥10% (first budget) → 15% by 2031**; Education **6.05% → at least 12%** [Financing, pp. 70–71].",
-      "citations": ["Financing, p. 69", "Financing, p. 70", "Financing, p. 71"],
-      "pages": [69, 70, 71]
+      "answer": "- ~**6.4% of GDP** → **≤ 3%** (with recurrent spending covered by revenue by **2029**).\n- ~**54%** → **Below 35%** (noting Fiscal Rule 5 p. 69 states **below [30%]**).\n- Tax revenue **10% → 15% of GDP**; Health **4.26% → ≥10% (first budget) → 15% by 2031**; Education **6.05% → at least 12%**.",
+      "citations": [
+        "Financing, p. 69",
+        "Financing, p. 70",
+        "Financing, p. 71"
+      ],
+      "pages": [
+        69,
+        70,
+        71
+      ]
     },
     {
       "id": "qa-157",
       "category": "The 2031 scorecard",
       "pillar": null,
       "question": "How many scorecard commitments appear in the 2031 scorecard table on page 74 and what are all of them?",
-      "answer": "* Although the intro sentence mentions \"twelve results\", the **2031 Scorecard** table lists **13** numbered end-of-term targets: (1) abductions cut by ≥2/3 & zero school abductions; (2) half of displaced Nigerians home; (3) food inflation single digits, lean-season hunger halved 2029 / ended 2031; (4) **1 million hectares** irrigated; (5) headline inflation single digits & interest **below 35%** of federal revenue; (6) manufacturing **15% GDP** & non-oil exports ≥**$12B**; (7) **>10,000 MW** delivered & zero grid collapses; (8) domestic refineries including state refineries under concession meeting petrol, diesel & jet demand; (9) out-of-school children halved 2029 & almost all in school 2031; (10) maternal deaths **<500/100,000**; (11) health **15%** & education ≥**12%** budget; (12) mandatory e-transmission & direct LGA funding; (13) significant poverty reduction in all 36 states + FCT yearly [2031 Scorecard, p. 74].",
-      "citations": ["2031 Scorecard, p. 74"],
-      "pages": [74]
+      "answer": "Although the intro sentence mentions \"twelve results\", the **2031 Scorecard** table lists **13** numbered end-of-term targets: (1) abductions cut by ≥2/3 & zero school abductions; (2) half of displaced Nigerians home; (3) food inflation single digits, lean-season hunger halved 2029 / ended 2031; (4) **1 million hectares** irrigated; (5) headline inflation single digits & interest **below 35%** of federal revenue; (6) manufacturing **15% GDP** & non-oil exports ≥**$12B**; (7) **>10,000 MW** delivered & zero grid collapses; (8) domestic refineries including state refineries under concession meeting petrol, diesel & jet demand; (9) out-of-school children halved 2029 & almost all in school 2031; (10) maternal deaths **<500/100,000**; (11) health **15%** & education ≥**12%** budget; (12) mandatory e-transmission & direct LGA funding; (13) significant poverty reduction in all 36 states + FCT yearly.",
+      "citations": [
+        "2031 Scorecard, p. 74"
+      ],
+      "pages": [
+        74
+      ]
     },
     {
       "id": "qa-158",
       "category": "First 100 days & Covenant",
       "pillar": null,
       "question": "When is the presidential election date mentioned in 'Our covenant with Nigerians' and what is the inauguration date?",
-      "answer": "* *Our covenant with Nigerians* cites election day as **16 January 2027**, and *The first 100 days* states the administration will take office and hit the ground running on **29 May 2027**, reporting publicly on Day 100 by early September 2027 [First 100 Days, p. 72; Our Covenant, p. 77].",
-      "citations": ["First 100 Days, p. 72", "Our Covenant, p. 77"],
-      "pages": [72, 77]
+      "answer": "*Our covenant with Nigerians* cites election day as **16 January 2027**, and *The first 100 days* states the administration will take office and hit the ground running on **29 May 2027**, reporting publicly on Day 100 by early September 2027.",
+      "citations": [
+        "First 100 Days, p. 72",
+        "Our Covenant, p. 77"
+      ],
+      "pages": [
+        72,
+        77
+      ]
     },
     {
       "id": "qa-159",
       "category": "Pillar 2: Food and the cost of living",
       "pillar": 2,
       "question": "What does the manifesto propose on post-harvest losses, illegal highway levies, and the National Strategic Food Reserve?",
-      "answer": "* Build community storage hubs in every local government area and cluster-level modular processing with states, LGAs, and private partners [Pillar 2, p. 19].\n* End illegal levies and roadside checkpoints raising food haulage costs, shift bulk food to rail, river, and CNG trucks, and operate the **national strategic food reserve** by published rules—buying at harvest and releasing during the lean season [Pillar 2, p. 19].",
-      "citations": ["Pillar 2, p. 19"],
-      "pages": [19]
+      "answer": "- Build community storage hubs in every local government area and cluster-level modular processing with states, LGAs, and private partners.\n- End illegal levies and roadside checkpoints raising food haulage costs, shift bulk food to rail, river, and CNG trucks, and operate the **national strategic food reserve** by published rules—buying at harvest and releasing during the lean season.",
+      "citations": [
+        "Pillar 2, p. 19"
+      ],
+      "pages": [
+        19
+      ]
     },
     {
       "id": "qa-160",
       "category": "Pillar 2: Food and the cost of living",
       "pillar": 2,
       "question": "What specific roles do federal, state, and local governments play in Pillar 2 agricultural delivery?",
-      "answer": "* **States & FCT:** Provide land, maintain rural roads, run extension services, and host cluster processing/storage hubs [Pillar 2, p. 19].\n* **Local Governments:** Register farmers on the verified digital register, manage community storage hubs and markets, and report local prices and output monthly, competing for NEC staple-crop performance grants [Pillar 2, p. 19].\n* **Federal Government:** Supply finance, research, standards, large irrigation schemes, and farm-corridor security [Pillar 2, p. 19].",
-      "citations": ["Pillar 2, p. 19"],
-      "pages": [19]
+      "answer": "- Provide land, maintain rural roads, run extension services, and host cluster processing/storage hubs.\n- Register farmers on the verified digital register, manage community storage hubs and markets, and report local prices and output monthly, competing for NEC staple-crop performance grants.\n- Supply finance, research, standards, large irrigation schemes, and farm-corridor security.",
+      "citations": [
+        "Pillar 2, p. 19"
+      ],
+      "pages": [
+        19
+      ]
     },
     {
       "id": "qa-161",
       "category": "Pillar 2: Food and the cost of living",
       "pillar": 2,
       "question": "How many megawatts will Mambilla Dam generate and how many hectares will it irrigate?",
-      "answer": "* Following resolution of legal hurdles by the recent ICC ruling, work will resume on the Mambilla Hydroelectric Dam with capacity to generate **3,050 MW** of electricity, extend all-season irrigation by **20,000 hectares** (boosting agro-allied growth especially in Taraba and Benue States), and generate over **50,000** construction jobs [Pillar 2, p. 18].",
-      "citations": ["Pillar 2, p. 18"],
-      "pages": [18]
+      "answer": "Work will resume on the Mambilla Hydroelectric Dam following the recent ICC ruling on legal hurdles. The project will generate 3,050 MW of electricity, extend all-season irrigation by 20,000 hectares to boost agro-allied growth in Taraba and Benue States, and create over 50,000 construction jobs.",
+      "citations": [
+        "Pillar 2, p. 18"
+      ],
+      "pages": [
+        18
+      ]
     },
     {
       "id": "qa-162",
       "category": "Pillar 5: Power, fuel, oil and gas",
       "pillar": 5,
       "question": "How will fuel pricing and pump taxes change under the NDC government?",
-      "answer": "* The NDC will review domestic refined fuel pricing on a domestic production cost-reflective basis rather than international reference pricing, restore fuel subsidies free of corruption/leakages, and cut taxes and levies layered on domestic production and distribution that make up around **50%** of pump prices [Pillar 5, p. 33; Financing, p. 68].",
-      "citations": ["Pillar 5, p. 33", "Financing, p. 68"],
-      "pages": [33, 68]
+      "answer": "The NDC will price domestically refined fuel based on production costs rather than international references while restoring corruption-free fuel subsidies. It will also cut taxes and levies layered on domestic production and distribution that account for around 50% of pump prices.",
+      "citations": [
+        "Pillar 5, p. 33",
+        "Financing, p. 68"
+      ],
+      "pages": [
+        33,
+        68
+      ]
     },
     {
       "id": "qa-163",
       "category": "Financing: How we will pay for it",
       "pillar": null,
       "question": "Who receives energy coupons, how long do they last, and how are they paid for?",
-      "answer": "* Poor households and small businesses will receive targeted **energy coupons** (also termed subsidy coupons) for **three to four years** [Pillar 5, p. 34; Financing, p. 68].\n* They are funded through the dedicated **subsidy-savings account** established in Fiscal Rule 7 using audited savings from 2023-onward subsidy removal and FX unification [Financing, pp. 68–69].",
-      "citations": ["Pillar 5, p. 34", "Financing, p. 68", "Financing, p. 69"],
-      "pages": [34, 68, 69]
+      "answer": "- Poor households and small businesses will receive targeted **energy coupons** (also termed subsidy coupons) for **three to four years**.\n- They are funded through the dedicated **subsidy-savings account** established in Fiscal Rule 7 using audited savings from 2023-onward subsidy removal and FX unification.",
+      "citations": [
+        "Pillar 5, p. 34",
+        "Financing, p. 68",
+        "Financing, p. 69"
+      ],
+      "pages": [
+        34,
+        68,
+        69
+      ]
     },
     {
       "id": "qa-164",
       "category": "Pillar 5: Power, fuel, oil and gas",
       "pillar": 5,
       "question": "What does the manifesto propose for the four state-owned refineries and modular refiners?",
-      "answer": "* After ~**$3 billion** in APC repairs left all state refineries shut down in February 2026 [Pillar 5, p. 31], the NDC will begin open bidding within the first 100 days to place the **four state refineries** under open, competitive concessions to experienced operators paid strictly when the plants produce—ending hand-picked private memoranda [Pillar 5, p. 34; First 100 Days, p. 73].\n* Local public, private, and modular refiners will receive guaranteed crude supply first under the Petroleum Industry Act domestic crude obligation in naira, with faster licensing for modular plants including near Kolmani [Pillar 5, pp. 34–35].",
-      "citations": ["Pillar 5, p. 31", "Pillar 5, p. 34", "Pillar 5, p. 35", "First 100 Days, p. 73"],
-      "pages": [31, 34, 35, 73]
+      "answer": "The NDC will launch open bidding within its first 100 days to place the four state refineries under competitive concessions to experienced operators paid strictly upon production, following ~3 billion dollars in APC repairs that left all state refineries shut down by February 2026. Local and modular refiners will also receive guaranteed crude supply in naira under the Petroleum Industry Act, alongside faster licensing for plants near Kolmani.",
+      "citations": [
+        "Pillar 5, p. 31",
+        "Pillar 5, p. 34",
+        "Pillar 5, p. 35",
+        "First 100 Days, p. 73"
+      ],
+      "pages": [
+        31,
+        34,
+        35,
+        73
+      ]
     },
     {
       "id": "qa-165",
       "category": "Pillar 3: Stable economy and honest public finance",
       "pillar": 3,
       "question": "Why does the manifesto cite both 35% and 30% for reducing federal interest payments?",
-      "answer": "* Pillar 3 (`How you will know`, p. 25), Financing projections (pp. 70–71), and the 2031 Scorecard (p. 74) specify bringing federal interest payments **Below 35%** of federal revenue by 2031 (down from ~54% in 2026), whereas **Fiscal Rule 5** (p. 69) states a stricter figure of **below [30%]** of federal revenue alongside auditing every loan since 2015 [Pillar 3, p. 25; Financing, pp. 69–71; 2031 Scorecard, p. 74].",
-      "citations": ["Pillar 3, p. 25", "Financing, p. 69", "Financing, pp. 70-71", "2031 Scorecard, p. 74"],
-      "pages": [25, 69, 70, 71, 74]
+      "answer": "Pillar 3 (`How you will know`, p. 25), Financing projections (pp. 70–71), and the 2031 Scorecard (p. 74) specify bringing federal interest payments **Below 35%** of federal revenue by 2031 (down from ~54% in 2026), whereas **Fiscal Rule 5** (p. 69) states a stricter figure of **below [30%]** of federal revenue alongside auditing every loan since 2015.",
+      "citations": [
+        "Pillar 3, p. 25",
+        "Financing, p. 69",
+        "Financing, pp. 70-71",
+        "2031 Scorecard, p. 74"
+      ],
+      "pages": [
+        25,
+        69,
+        70,
+        71,
+        74
+      ]
     },
     {
       "id": "qa-166",
       "category": "Pillar 1: Security and national unity",
       "pillar": 1,
       "question": "How will police numbers, pay, and community vetting change under Pillar 1?",
-      "answer": "* Police strength will grow from ~**1 officer per 640** people toward the benchmark of **1 officer per 450** people, funded via the protected security budget and officers returned from VIP escort duty (banned Day 1 and enacted into law) [Pillar 1, pp. 12–13; Financing, p. 68].\n* Recruits will be vetted by local ward committees, receive higher pay, equipment, and life/medical insurance [Pillar 1, p. 13].",
-      "citations": ["Pillar 1, p. 12", "Pillar 1, p. 13", "Financing, p. 68"],
-      "pages": [12, 13, 68]
+      "answer": "Police strength will increase from about 1 officer per 640 people toward a benchmark of 1 officer per 450 people, funded by a protected security budget and officers reassigned from banned VIP escort duties. Recruits will undergo local ward committee vetting, receive higher pay and equipment, and obtain life and medical insurance.",
+      "citations": [
+        "Pillar 1, p. 12",
+        "Pillar 1, p. 13",
+        "Financing, p. 68"
+      ],
+      "pages": [
+        12,
+        13,
+        68
+      ]
     },
     {
       "id": "qa-167",
       "category": "Pillar 1: Security and national unity",
       "pillar": 1,
       "question": "What technology and rapid-response tools will the NDC deploy against highway kidnapping?",
-      "answer": "* Reclaim forests like Sambisa with access roads into farming belts, establish a specialised mobile police command in high-risk states within 100 days, and deploy **drones, sensors, CCTV, secure communications, an app-based panic-button network, and 112 verified dispatch centres** across all 36 states and FCT [Pillar 1, p. 13; First 100 Days, p. 73; Financing, p. 68].",
-      "citations": ["Pillar 1, p. 13", "Financing, p. 68", "First 100 Days, p. 73"],
-      "pages": [13, 68, 73]
+      "answer": "The NDC will reclaim forests like Sambisa with new access roads, establish specialized mobile police commands in high-risk states within 100 days, and deploy drones, sensors, CCTV, secure communications, an app-based panic-button network, and 112 verified dispatch centres across all 36 states and the FCT.",
+      "citations": [
+        "Pillar 1, p. 13",
+        "Financing, p. 68",
+        "First 100 Days, p. 73"
+      ],
+      "pages": [
+        13,
+        68,
+        73
+      ]
     },
     {
       "id": "qa-168",
       "category": "Pillar 1: Security and national unity",
       "pillar": 1,
       "question": "What is the NDC position on bandit amnesty and civilian casualties?",
-      "answer": "* Reject unconditional or blanket amnesties for violent bandits and terrorists while keeping doors open only to groups willing to disarm, paired with lawful force, justice, and victim compensation [Pillar 1, p. 14].\n* Overhaul intelligence and targeting rules for air, water, and ground operations, and investigate every civilian death openly [Pillar 1, p. 14].",
-      "citations": ["Pillar 1, p. 14"],
-      "pages": [14]
+      "answer": "The NDC rejects unconditional or blanket amnesties for violent bandits and terrorists while keeping doors open only to groups willing to disarm alongside lawful force and victim compensation. It will also overhaul intelligence and targeting rules for security operations and openly investigate every civilian death.",
+      "citations": [
+        "Pillar 1, p. 14"
+      ],
+      "pages": [
+        14
+      ]
     },
     {
       "id": "qa-169",
       "category": "Pillar 2: Food and the cost of living",
       "pillar": 2,
       "question": "What export infrastructure and credit-history reforms does Pillar 2 offer farmers?",
-      "answer": "* Build **export terminals, testing laboratories, and international-standard certification** so Nigerian farm produce wins global prices [Pillar 2, p. 18].\n* Allow farmers and agro-processors to use **verified tax-payment records** and digital land titles as part of their credit history and loan collateral [Pillar 2, p. 18].",
-      "citations": ["Pillar 2, p. 18"],
-      "pages": [18]
+      "answer": "Pillar 2 introduces export terminals, testing laboratories, and international-standard certification to help Nigerian farm produce secure global market prices. It also allows farmers and agro-processors to use verified tax-payment records and digital land titles for credit history and loan collateral.",
+      "citations": [
+        "Pillar 2, p. 18"
+      ],
+      "pages": [
+        18
+      ]
     },
     {
       "id": "qa-170",
       "category": "Pillar 3: Stable economy and honest public finance",
       "pillar": 3,
       "question": "How will Proof-of-Execution and zero-based budgeting stop budget padding and waste?",
-      "answer": "* On inauguration, deploy a high-level waste-and-duplication team, move progressively to genuine **zero-based budgeting**, apply strict **Proof-of-Execution** (no new tranche released without independently verified delivery published online), publish timely full-accrual audited accounts, and obey Fiscal Responsibility Act MTEF limits [Pillar 3, p. 23; Financing, p. 65; First 100 Days, p. 72].",
-      "citations": ["Pillar 3, p. 23", "Financing, p. 65", "First 100 Days, p. 72"],
-      "pages": [23, 65, 72]
+      "answer": "The NDC will deploy a waste-and-duplication team upon inauguration, transition to zero-based budgeting, and enforce strict Proof-of-Execution where no new funds are released without independently verified delivery published online. The administration will also publish timely full-accrual audited accounts and adhere to Fiscal Responsibility Act MTEF limits.",
+      "citations": [
+        "Pillar 3, p. 23",
+        "Financing, p. 65",
+        "First 100 Days, p. 72"
+      ],
+      "pages": [
+        23,
+        65,
+        72
+      ]
     },
     {
       "id": "qa-171",
       "category": "Pillar 3: Stable economy and honest public finance",
       "pillar": 3,
       "question": "What reforms are planned for Nigeria Revenue Service (NRS), micro-traders, and company tax rates?",
-      "answer": "* Consolidate federal taxes, royalties (including oil/gas royalties), and duties under **Nigeria Revenue Service**, issue a single taxpayer ID with free e-invoicing, offer micro-traders one optional simplified return replacing multiple levies (poor exempt), focus enforcement on big evaders, and review the combined **30% corporate tax + 4% development levy** once tax-to-GDP widens toward **15%** [Pillar 3, pp. 23–24; Financing, p. 67].",
-      "citations": ["Pillar 3, p. 23", "Pillar 3, p. 24", "Financing, p. 67"],
-      "pages": [23, 24, 67]
+      "answer": "The reform plan streamlines tax administration and business levies to improve compliance and support small businesses. \n- Consolidate federal taxes, royalties (including oil/gas royalties), and duties under the Nigeria Revenue Service.\n- Issue a single taxpayer ID with free e-invoicing.\n- Offer micro-traders one optional simplified return replacing multiple levies, while keeping the poor exempt.\n- Focus enforcement on big evaders.\n- Review the combined 30% corporate tax and 4% development levy once the tax-to-GDP ratio widens toward 15%.",
+      "citations": [
+        "Pillar 3, p. 23",
+        "Pillar 3, p. 24",
+        "Financing, p. 67"
+      ],
+      "pages": [
+        23,
+        24,
+        67
+      ]
     },
     {
       "id": "qa-172",
       "category": "Pillar 4: From consumption to production",
       "pillar": 4,
       "question": "How will the NDC support Nigerian vehicle assembly plants and petrochemicals/pharmaceuticals?",
-      "answer": "* Invite back historic and current vehicle assemblers across **Kano, Lagos, Kaduna, Enugu, Ibadan, and Bauchi**, court major investors in steel, petrochemicals, pharmaceuticals, and autos, focus AfCFTA export expansion on refined fuels, petrochemicals, plastics, garments, pharma, and processed foods, and cut state support for firms missing published job/export targets [Pillar 4, pp. 28–29].",
-      "citations": ["Pillar 4, p. 28", "Pillar 4, p. 29"],
-      "pages": [28, 29]
+      "answer": "The NDC plans to revitalize domestic manufacturing and vehicle assembly through targeted investments and export expansion. \n- Invite back historic and current vehicle assemblers across Kano, Lagos, Kaduna, Enugu, Ibadan, and Bauchi.\n- Court major investors in steel, petrochemicals, pharmaceuticals, and autos.\n- Focus AfCFTA export expansion on refined fuels, petrochemicals, plastics, garments, pharma, and processed foods.\n- Cut state support for firms that fail to meet published job and export targets.",
+      "citations": [
+        "Pillar 4, p. 28",
+        "Pillar 4, p. 29"
+      ],
+      "pages": [
+        28,
+        29
+      ]
     },
     {
       "id": "qa-173",
       "category": "Pillar 4: From consumption to production",
       "pillar": 4,
       "question": "What does Pillar 4 propose for artisanal miners and formal job creation?",
-      "answer": "* With only **7%** of workers in formal jobs (Q2 2024 baseline; **93%** informal), Pillar 4 aims to lift formal employment annually, licence and formalise **artisanal miners** into safe tax-paying operations while shutting down illegal mining and processing more minerals domestically [Pillar 4, p. 29; Pillar 3, p. 23].",
-      "citations": ["Pillar 3, p. 23", "Pillar 4, p. 29"],
-      "pages": [23, 29]
+      "answer": "Pillar 4 addresses the predominance of informal labor by formalizing jobs and reforming the solid minerals sector. Given that only 7% of workers held formal jobs in the Q2 2024 baseline while 93% remained informal, the plan aims to lift formal employment annually. \n- Licence and formalize artisanal miners into safe, tax-paying operations.\n- Shut down illegal mining activities.\n- Process more minerals domestically.",
+      "citations": [
+        "Pillar 3, p. 23",
+        "Pillar 4, p. 27",
+        "Pillar 4, p. 29"
+      ],
+      "pages": [
+        23,
+        27,
+        29
+      ]
     },
     {
       "id": "qa-174",
       "category": "Pillar 5: Power, fuel, oil and gas",
       "pillar": 5,
       "question": "What is the NDC's Day-1 and 100-Day electricity rescue plan?",
-      "answer": "* On **Day One**, convene top Nigerian power engineers and managers; within the **First 100 Days**, resolve gas-supply and trillion-naira payment bottlenecks so idle thermal plants (656 MW unused in August 2026) generate reliably under willing-buyer/willing-seller contracts, and publish **weekly** megawatts generated, transmitted, and delivered by area [Pillar 5, pp. 31–32; First 100 Days, pp. 72–73].",
-      "citations": ["Pillar 5, p. 31", "Pillar 5, p. 32", "First 100 Days, pp. 72-73"],
-      "pages": [31, 32, 72, 73]
+      "answer": "The electricity rescue plan aims to immediately engage sector experts and resolve core financial and supply bottlenecks within the first three months. \n- On Day One, convene top Nigerian power engineers and managers.\n- Within the First 100 Days, resolve gas-supply and trillion-naira payment bottlenecks so idle thermal plants (656 MW unused in August 2026) generate reliably under willing-buyer/willing-seller contracts.\n- Publish weekly megawatts generated, transmitted, and delivered by area.",
+      "citations": [
+        "Pillar 5, p. 31",
+        "Pillar 5, p. 32",
+        "First 100 Days, pp. 72-73"
+      ],
+      "pages": [
+        31,
+        32,
+        72,
+        73
+      ]
     },
     {
       "id": "qa-175",
       "category": "Pillar 5: Power, fuel, oil and gas",
       "pillar": 5,
       "question": "How will Nigeria reach over 10,000 MW and eliminate national grid collapses?",
-      "answer": "* Place **NISO** and **TCN** on performance contracts that penalise collapses, complete real-time fault-monitoring and transmission upgrades (since existing grid cannot carry 10,000 MW), support **15+ states** building state/regional grids under Electricity Act 2023, add Mambilla/small hydro/Northern solar/mini-grids, and raise grid supply from **4,102 MW** to **over 10,000 MW** with **zero collapses** [Pillar 5, pp. 31–32, 36; 2031 Scorecard, p. 74].",
-      "citations": ["Pillar 5, p. 31", "Pillar 5, p. 32", "Pillar 5, p. 36", "2031 Scorecard, p. 74"],
-      "pages": [31, 32, 36, 74]
+      "answer": "Nigeria aims to expand its power capacity beyond 10,000 MW and eliminate national grid collapses through infrastructure upgrades and decentralized generation. \n- Place NISO and TCN on performance contracts that penalize collapses.\n- Complete real-time fault-monitoring and transmission upgrades, as the existing grid cannot carry 10,000 MW.\n- Support 15+ states building state and regional grids under the Electricity Act 2023.\n- Add Mambilla, small hydro, Northern solar, and mini-grids.\n- Raise grid supply from 4,102 MW to over 10,000 MW with zero collapses.",
+      "citations": [
+        "Pillar 5, p. 31",
+        "Pillar 5, p. 32",
+        "Pillar 5, p. 36",
+        "2031 Scorecard, p. 74"
+      ],
+      "pages": [
+        31,
+        32,
+        36,
+        74
+      ]
     },
     {
       "id": "qa-176",
       "category": "Pillar 5: Power, fuel, oil and gas",
       "pillar": 5,
       "question": "How will Nigeria's Autogas plan reduce petrol demand across 12 to 15 million vehicles?",
-      "answer": "* Establish a one-time recoverable **Autogas conversion fund** (funded by redirecting existing intervention funds and repaid/re-lent by vehicle owners) targeting **up to 20% of Nigeria's 12–15 million vehicles** using CNG/LPG/LNG, while focusing intervention funds on gas compression, loading, and Autogas retail stations nationwide [Pillar 5, pp. 33–35; Financing, p. 68].",
-      "citations": ["Pillar 5, p. 33", "Pillar 5, p. 34", "Pillar 5, p. 35", "Financing, p. 68"],
-      "pages": [33, 34, 35, 68]
+      "answer": "The Autogas plan seeks to lower petrol demand across a significant portion of the country's vehicle fleet by facilitating fuel conversion. \n- Establish a one-time recoverable Autogas conversion fund, funded by redirecting existing intervention funds and repaid or re-lent by vehicle owners.\n- Target up to 20% of Nigeria's 12–15 million vehicles using CNG, LPG, or LNG.\n- Focus intervention funds on gas compression, loading, and Autogas retail stations nationwide.",
+      "citations": [
+        "Pillar 5, p. 33",
+        "Pillar 5, p. 34",
+        "Pillar 5, p. 35",
+        "Financing, p. 68"
+      ],
+      "pages": [
+        33,
+        34,
+        35,
+        68
+      ]
     },
     {
       "id": "qa-177",
       "category": "Pillar 5: Power, fuel, oil and gas",
       "pillar": 5,
       "question": "What does Pillar 5 propose for gas-based industries in towns and villages and energy exports?",
-      "answer": "* Expand gas utilisation into hinterland agro- and mineral-processing clusters as petrochemical feedstock and heating fuel [Pillar 5, p. 34].\n* Promote refined oil and gas exports across Africa through government-licensed land/sea export terminals under composite regional-plus-international pricing once domestic supply is secured [Pillar 5, p. 34].",
-      "citations": ["Pillar 5, p. 34"],
-      "pages": [34]
+      "answer": "Pillar 5 promotes domestic gas utilization and expands export channels for oil and gas products. \n- Expand gas utilization into hinterland agro- and mineral-processing clusters as petrochemical feedstock and heating fuel.\n- Promote refined oil and gas exports across Africa through government-licensed land and sea export terminals under composite regional-plus-international pricing once domestic supply is secured.",
+      "citations": [
+        "Pillar 5, p. 34"
+      ],
+      "pages": [
+        34
+      ]
     },
     {
       "id": "qa-178",
       "category": "Pillar 6: Education",
       "pillar": 6,
       "question": "What curriculum, equal-standing vocational law, and zone research university reforms appear in Pillar 6?",
-      "answer": "* Reform curricula around literacy, numeracy, digital skills, trades, ethics, and history; pass national certification giving **technical, vocational, and apprenticeship training equal standing in law** with degrees; designate **at least one research-intensive university per geopolitical zone**; and use School-Based Management Committees to audit projects [Pillar 6, pp. 39–40].",
-      "citations": ["Pillar 6, p. 39", "Pillar 6, p. 40"],
-      "pages": [39, 40]
+      "answer": "Education reforms focus on modernizing foundational skills, legal parity for vocational training, and institutional research capacity. \n- Reform curricula around literacy, numeracy, digital skills, trades, ethics, and history.\n- Pass national certification giving technical, vocational, and apprenticeship training equal standing in law with degrees.\n- Designate at least one research-intensive university per geopolitical zone.\n- Use School-Based Management Committees to audit projects.",
+      "citations": [
+        "Pillar 6, p. 39",
+        "Pillar 6, p. 40"
+      ],
+      "pages": [
+        39,
+        40
+      ]
     },
     {
       "id": "qa-179",
       "category": "Pillar 6: Education",
       "pillar": 6,
       "question": "What does Pillar 6 propose regarding learning outcomes, student loans, and off-grid solar for schools?",
-      "answer": "* Conduct a national learning assessment in **2027** to track basic reading/arithmetic annually by state, tie UBEC matching grants to measurable learning gains, fit off-grid solar onto schools, make **student loan** upkeep timely with income-linked repayment (exempt below tax-free income) covering polytechnics/vocational learners, and encourage public officials to enrol their children in public schools [Pillar 6, pp. 39–40].",
-      "citations": ["Pillar 6, p. 39", "Pillar 6, p. 40"],
-      "pages": [39, 40]
+      "answer": "The policy outlines measures to track learning outcomes, fund students, and improve school infrastructure. \n- Conduct a national learning assessment in 2027 to track basic reading and arithmetic annually by state.\n- Tie UBEC matching grants to measurable learning gains.\n- Fit off-grid solar systems onto schools.\n- Make student loan upkeep timely with income-linked repayment, exempting those below tax-free income, while covering polytechnics and vocational learners.\n- Encourage public officials to enroll their children in public schools.",
+      "citations": [
+        "Pillar 6, p. 39",
+        "Pillar 6, p. 40"
+      ],
+      "pages": [
+        39,
+        40
+      ]
     },
     {
       "id": "qa-180",
       "category": "Pillar 7: Infrastructure, water, housing and the digital economy",
       "pillar": 7,
       "question": "What are the NDC's aviation, international air gateway, and bilateral air service plans?",
-      "answer": "* Review Nigeria's **Bilateral Air Services Agreements** to ensure fair reciprocity for Nigerian carriers, strengthen domestic aviation safety and competitiveness, and build new **international air gateways** linked directly to cargo terminals for agricultural and manufactured exports [Pillar 7, p. 43].",
-      "citations": ["Pillar 7, p. 43"],
-      "pages": [43]
+      "answer": "Aviation sector strategies aim to protect local carriers, improve safety standards, and develop export-oriented transport hubs. \n- Review Nigeria's Bilateral Air Services Agreements to ensure fair reciprocity for Nigerian carriers.\n- Strengthen domestic aviation safety and competitiveness.\n- Build new international air gateways linked directly to cargo terminals for agricultural and manufactured exports.",
+      "citations": [
+        "Pillar 7, p. 43"
+      ],
+      "pages": [
+        43
+      ]
     },
     {
       "id": "qa-181",
       "category": "Pillar 8: Good governance and accountability",
       "pillar": 8,
       "question": "How does Pillar 8 protect press freedom, court orders, and Proceeds of Crime asset recovery?",
-      "answer": "* Protect free expression with zero social-media bans (unlike 2021's 7-month Twitter suspension) and strict obedience to court orders [Pillar 8, p. 47].\n* Enforce the **Proceeds of Crime (Recovery and Management) Act 2022** via a public register of recovered assets allocated directly to schools, clinics, and the young founders' innovation fund, while pursuing stolen assets abroad through mutual legal assistance [Pillar 8, p. 47].",
-      "citations": ["Pillar 8, p. 47"],
-      "pages": [47]
+      "answer": "- Protect free expression with zero social-media bans (unlike 2021's 7-month Twitter suspension) and strict obedience to court orders.\n- Enforce the **Proceeds of Crime (Recovery and Management) Act 2022** via a public register of recovered assets allocated directly to schools, clinics, and the young founders' innovation fund, while pursuing stolen assets abroad through mutual legal assistance.",
+      "citations": [
+        "Pillar 8, p. 47"
+      ],
+      "pages": [
+        47
+      ]
     },
     {
       "id": "qa-182",
       "category": "Pillar 10: Health",
       "pillar": 10,
       "question": "What are the childhood stunting, newborn death, immunisation, and out-of-pocket health baselines cited in Pillar 10?",
-      "answer": "* Citing NDHS 2023–24, Pillar 10 reports **110 under-five deaths** and **41 newborn deaths** per 1,000 live births, **40%** of under-fives stunted, **31%** of children receiving zero vaccines (up from 19%), **46%** skilled birth attendance, **39%** full immunisation, and **72%** WHO-measured out-of-pocket health spending [Pillar 10, pp. 53, 56].",
-      "citations": ["Pillar 10, p. 53", "Pillar 10, p. 56"],
-      "pages": [53, 56]
+      "answer": "Citing NDHS 2023–24, Pillar 10 reports **110 under-five deaths** and **41 newborn deaths** per 1,000 live births, **40%** of under-fives stunted, **31%** of children receiving zero vaccines (up from 19%), **46%** skilled birth attendance, **39%** full immunisation, and **72%** WHO-measured out-of-pocket health spending.",
+      "citations": [
+        "Pillar 10, p. 53",
+        "Pillar 10, p. 56"
+      ],
+      "pages": [
+        53,
+        56
+      ]
     },
     {
       "id": "qa-183",
       "category": "Pillar 10: Health",
       "pillar": 10,
       "question": "What does Pillar 10 propose on NCDC disease research, electronic health records, and tertiary hospitals?",
-      "answer": "* Modernise federal tertiary hospitals until leaders no longer need overseas treatment, expand cancer and diagnostic centres with private partners, set interoperable standards for **electronic health records and lab/insurance claims**, fund **NCDC** One Health research (malaria, TB, HIV, AMR, maternal health, cancer, sickle cell, mental health), and ring-fence primary care during budget adjustments [Pillar 10, p. 55].",
-      "citations": ["Pillar 10, p. 55"],
-      "pages": [55]
+      "answer": "Modernise federal tertiary hospitals until leaders no longer need overseas treatment, expand cancer and diagnostic centres with private partners, set interoperable standards for **electronic health records and lab/insurance claims**, fund **NCDC** One Health research (malaria, TB, HIV, AMR, maternal health, cancer, sickle cell, mental health), and ring-fence primary care during budget adjustments.",
+      "citations": [
+        "Pillar 10, p. 55"
+      ],
+      "pages": [
+        55
+      ]
     },
     {
       "id": "qa-184",
       "category": "Pillar 11: Technology, the digital economy and open state",
       "pillar": 11,
       "question": "How will Pillar 11 protect data privacy, telecom infrastructure, and Nigeria Startup Act founders?",
-      "answer": "* Bind all digital data exchanges to the **Nigeria Data Protection Act** with citizen visibility and independent review, make the **Startup Act** portal a multi-day one-stop shop for company registration and incentives with zero retrospective investor tax changes, strike a federal–state **right-of-way** compact, designate telecom assets as critical national infrastructure, and keep the **5% telecom excise** abolished [Pillar 11, pp. 59–61].",
-      "citations": ["Pillar 11, p. 59", "Pillar 11, p. 60", "Pillar 11, p. 61"],
-      "pages": [59, 60, 61]
+      "answer": "Bind all digital data exchanges to the **Nigeria Data Protection Act** with citizen visibility and independent review, make the **Startup Act** portal a multi-day one-stop shop for company registration and incentives with zero retrospective investor tax changes, strike a federal–state **right-of-way** compact, designate telecom assets as critical national infrastructure, and keep the **5% telecom excise** abolished.",
+      "citations": [
+        "Pillar 11, p. 59",
+        "Pillar 11, p. 60",
+        "Pillar 11, p. 61"
+      ],
+      "pages": [
+        59,
+        60,
+        61
+      ]
     },
     {
       "id": "qa-185",
       "category": "Pillar 11: Technology, the digital economy and open state",
       "pillar": 11,
       "question": "What hard choices and risks does Pillar 11 openly acknowledge?",
-      "answer": "* Pillar 11 candidly names five challenges: vested interests will resist open procurement/direct payments; joined-up databases risk abuse unless governed by law; internet prices will fall gradually rather than overnight; state governments control right-of-way and land; and **reliable electricity** remains the hardest constraint on Nigeria's digital economy [Pillar 11, p. 61].",
-      "citations": ["Pillar 11, p. 61"],
-      "pages": [61]
+      "answer": "Pillar 11 candidly names five challenges: vested interests will resist open procurement/direct payments; joined-up databases risk abuse unless governed by law; internet prices will fall gradually rather than overnight; state governments control right-of-way and land; and **reliable electricity** remains the hardest constraint on Nigeria's digital economy.",
+      "citations": [
+        "Pillar 11, p. 61"
+      ],
+      "pages": [
+        61
+      ]
     },
     {
       "id": "qa-186",
       "category": "Pillar 12: Fairness, inequality and social justice",
       "pillar": 12,
       "question": "How does Pillar 12 protect youth sports, poor litigants, retirees, and people held in pre-trial detention?",
-      "answer": "* Establish a **standing youth council** and special presidential initiative for **sports academies and facilities** with states/LGAs [Pillar 12, p. 63].\n* Clear unpaid **pension arrears** (oldest first from Day 100) and index pensions to salary reviews at least every five years; expand **legal aid** for poor citizens and expedite pre-trial detention cases [Pillar 12, p. 64; First 100 Days, p. 73].",
-      "citations": ["Pillar 12, p. 63", "Pillar 12, p. 64", "First 100 Days, p. 73"],
-      "pages": [63, 64, 73]
+      "answer": "- Establish a **standing youth council** and special presidential initiative for **sports academies and facilities** with states/LGAs.\n- Clear unpaid **pension arrears** (oldest first from Day 100) and index pensions to salary reviews at least every five years; expand **legal aid** for poor citizens and expedite pre-trial detention cases.",
+      "citations": [
+        "Pillar 12, p. 63",
+        "Pillar 12, p. 64",
+        "First 100 Days, p. 73"
+      ],
+      "pages": [
+        63,
+        64,
+        73
+      ]
     },
     {
       "id": "qa-187",
       "category": "Financing: How we will pay for it",
       "pillar": null,
       "question": "What are Fiscal Rules 1 to 7 under 'How we will pay for it'?",
-      "answer": "* (1) **No borrowing for consumption** (close recurrent deficit by **2029**, publish every named capital loan); (2) **Ring-fenced protected spending** for health, education, and security; (3) **Costed year-by-year first budget**; (4) **Poor come last for cuts**; (5) Bring **interest below [30%]** of federal revenue by 2031 (contrasting with Below 35% on pp. 25, 70–71, 74) and audit loans since 2015; (6) **Cautious oil budgets** feeding a published stabilisation fund; and (7) Audited **subsidy-savings account** funding energy coupons [Financing, pp. 68–69].",
-      "citations": ["Financing, p. 68", "Financing, p. 69"],
-      "pages": [68, 69]
+      "answer": "(1) **No borrowing for consumption** (close recurrent deficit by **2029**, publish every named capital loan); (2) **Ring-fenced protected spending** for health, education, and security; (3) **Costed year-by-year first budget**; (4) **Poor come last for cuts**; (5) Bring **interest below [30%]** of federal revenue by 2031 (contrasting with Below 35% on pp. 25, 70–71, 74) and audit loans since 2015; (6) **Cautious oil budgets** feeding a published stabilisation fund; and (7) Audited **subsidy-savings account** funding energy coupons.",
+      "citations": [
+        "Pillar 3, p. 25",
+        "Financing, pp. 68-71",
+        "2031 Scorecard, p. 74"
+      ],
+      "pages": [
+        25,
+        68,
+        69,
+        70,
+        71,
+        74
+      ]
     },
     {
       "id": "qa-188",
       "category": "Financing: How we will pay for it",
       "pillar": null,
       "question": "Will the NDC raise tax rates on ordinary households to pay for its promises?",
-      "answer": "* **No.** Financing explicitly pledges that \"the household is the last place we will look for money\" and \"Nothing in this manifesto will [be] paid for by raising tax rates on ordinary households,\" relying instead on anti-waste savings, growing the tax base (enforcement on high earners/corporates, not raising rates on compliant payers), PPPs, asset optimisation, and exports [Financing, pp. 65, 67; Pillar 3, pp. 23–24].",
-      "citations": ["Pillar 3, pp. 23-24", "Financing, p. 65", "Financing, p. 67"],
-      "pages": [23, 24, 65, 67]
+      "answer": "**No.** Financing explicitly pledges that \"the household is the last place we will look for money\" and \"Nothing in this manifesto will [be] paid for by raising tax rates on ordinary households,\" relying instead on anti-waste savings, growing the tax base (enforcement on high earners/corporates, not raising rates on compliant payers), PPPs, asset optimisation, and exports.",
+      "citations": [
+        "Pillar 3, pp. 23-24",
+        "Financing, p. 65",
+        "Financing, p. 67"
+      ],
+      "pages": [
+        23,
+        24,
+        65,
+        67
+      ]
     },
     {
       "id": "qa-189",
       "category": "First 100 days & Past record",
       "pillar": null,
       "question": "What will the Obi–Kwankwaso government do specifically on Day 1, in Month 1, and by Day 100?",
-      "answer": "* **Day 1:** Cut executive pay, allowances, convoys, and foreign travel and publish figures; declare food and manufacturing emergencies; chair first weekly National Security Council meeting; convene power technical group and waste-review team [First 100 Days, p. 72].\n* **Month 1:** Launch state-targeted food drive with verified farmer register; clear/hold priority farm/highway corridors; begin 6-zone presidential town halls; mandate open competitive bidding and weekly FEC publications [First 100 Days, p. 72].\n* **By Day 100:** Fix power gas/payment bottlenecks and publish weekly MW stats; audit major projects including Lagos–Calabar; start open bidding to concession the 4 state refineries and publish fuel import licences; send electoral e-transmission, Special Counsel/AGF separation, Federal Audit Service, and Whistleblower bills; deploy mobile police command; submit 10%-health first budget; launch MSME/venture funds, school meals, pension arrears clearance, open social register, and monthly food basket price tracking [First 100 Days, pp. 72–73].",
-      "citations": ["First 100 Days, p. 72", "First 100 Days, p. 73"],
-      "pages": [72, 73]
+      "answer": "- Cut executive pay, allowances, convoys, and foreign travel and publish figures; declare food and manufacturing emergencies; chair first weekly National Security Council meeting; convene power technical group and waste-review team.\n- Launch state-targeted food drive with verified farmer register; clear/hold priority farm/highway corridors; begin 6-zone presidential town halls; mandate open competitive bidding and weekly FEC publications.\n- Fix power gas/payment bottlenecks and publish weekly MW stats; audit major projects including Lagos–Calabar; start open bidding to concession the 4 state refineries and publish fuel import licences; send electoral e-transmission, Special Counsel/AGF separation, Federal Audit Service, and Whistleblower bills; deploy mobile police command; submit 10%-health first budget; launch MSME/venture funds, school meals, pension arrears clearance, open social register, and monthly food basket price tracking.",
+      "citations": [
+        "First 100 Days, p. 72",
+        "First 100 Days, p. 73"
+      ],
+      "pages": [
+        72,
+        73
+      ]
     },
     {
       "id": "qa-190",
       "category": "The record: we have done this before",
       "pillar": null,
       "question": "How did Peter Obi manage Anambra's finances, education, health, and industry from 2006 to 2014?",
-      "answer": "* **Finance & Transparency:** Handed over **₦91.7 billion** in balances and investments (~**$550 million**, including ~$156 million FX investments) in March 2014 with a written statement of balances, issued zero bonds, and ended 2013 with about **$30 million** external debt (among Nigeria's lowest, DMO) [Past Record, p. 75].\n* **Education, Health & Industry:** Returned schools to mission owners while continuing teacher pay/repairs, taking Anambra to **first place in 2013 WASSCE**, distributed **22,500+ laptops** and **1,400 printers** plus **Microsoft academies** in 500+ schools, established Anambra's first teaching hospital at **Amaku, Awka**, attracted SABMiller's first greenfield brewery, and chaired South-East Governors' Forum / NEC power committees [Past Record, p. 76].",
-      "citations": ["Past Record, p. 75", "Past Record, p. 76"],
-      "pages": [75, 76]
+      "answer": "- Handed over **₦91.7 billion** in balances and investments (~**$550 million**, including ~$156 million FX investments) in March 2014 with a written statement of balances, issued zero bonds, and ended 2013 with about **$30 million** external debt (among Nigeria's lowest, DMO).\n- Returned schools to mission owners while continuing teacher pay/repairs, taking Anambra to **first place in 2013 WASSCE**, distributed **22,500+ laptops** and **1,400 printers** plus **Microsoft academies** in 500+ schools, established Anambra's first teaching hospital at **Amaku, Awka**, attracted SABMiller's first greenfield brewery, and chaired South-East Governors' Forum / NEC power committees.",
+      "citations": [
+        "Past Record, p. 75",
+        "Past Record, p. 76"
+      ],
+      "pages": [
+        75,
+        76
+      ]
     },
     {
       "id": "qa-191",
       "category": "The record: we have done this before",
       "pillar": null,
       "question": "How did Rabiu Musa Kwankwaso govern Kano State on budgets, education, skills, and finance?",
-      "answer": "* **Finance & Transparency:** Took zero foreign loans in 2011–2015 (external debt fell, DMO), shifted Kano's budget from 30% capital / 70% recurrent (2011) to **65% capital / 35% recurrent** (2014), introduced a **Treasury Single Account (TSA) and e-payments in 2011**, and published weekly EXCO decisions and contract approvals in national newspapers [Past Record, p. 75].\n* **Education & Enterprise:** Introduced free school meals and uniforms, more than doubling public primary enrolment from ~**1 million to ~2.4 million**, built **44 secondary schools** and **44 Islamic studies academies** (one per LGA by 2013), founded **two state universities**, awarded **2,600+ foreign scholarships** across 14 countries, established **26 skills institutes** training **360,000+** youths/women and **37 microfinance banks**, and previously served as House Deputy Speaker, Minister of Defence, special envoy, and Senator [Past Record, p. 76].",
-      "citations": ["Past Record, p. 75", "Past Record, p. 76"],
-      "pages": [75, 76]
+      "answer": "- Took zero foreign loans in 2011–2015 (external debt fell, DMO), shifted Kano's budget from 30% capital / 70% recurrent (2011) to **65% capital / 35% recurrent** (2014), introduced a **Treasury Single Account (TSA) and e-payments in 2011**, and published weekly EXCO decisions and contract approvals in national newspapers.\n- Introduced free school meals and uniforms, more than doubling public primary enrolment from ~**1 million to ~2.4 million**, built **44 secondary schools** and **44 Islamic studies academies** (one per LGA by 2013), founded **two state universities**, awarded **2,600+ foreign scholarships** across 14 countries, established **26 skills institutes** training **360,000+** youths/women and **37 microfinance banks**, and previously served as House Deputy Speaker, Minister of Defence, special envoy, and Senator.",
+      "citations": [
+        "Past Record, p. 75",
+        "Past Record, p. 76"
+      ],
+      "pages": [
+        75,
+        76
+      ]
     },
     {
       "id": "qa-192",
       "category": "Foreword & Principles",
       "pillar": null,
       "question": "Who takes the roles of President and Vice-President on the NDC 2027 ticket and for how many terms?",
-      "answer": "* Under the NDC covenant, **Peter Gregory Obi** will serve as President and **Rabiu Musa Kwankwaso** as Vice-President for **a single four-year term** (`One term. One country`), pledging to serve one term and hand over in peace [Cover, p. 1; Foreword, p. 3; Our Covenant, p. 77].",
-      "citations": ["Cover, p. 1", "Foreword, p. 3", "Our Covenant, p. 77"],
-      "pages": [1, 3, 77]
+      "answer": "Under the NDC covenant, **Peter Gregory Obi** will serve as President and **Rabiu Musa Kwankwaso** as Vice-President for **a single four-year term** (`One term. One country`), pledging to serve one term and hand over in peace.",
+      "citations": [
+        "Cover, p. 1",
+        "Foreword, p. 3",
+        "Our Covenant, p. 77"
+      ],
+      "pages": [
+        1,
+        3,
+        77
+      ]
     },
     {
       "id": "qa-193",
       "category": "Pillar 1: Security and national unity",
       "pillar": 1,
       "question": "What are the five 'How you will know' KPI benchmarks for security under Pillar 1?",
-      "answer": "* Reduce abductions from **7,825/year** (Jul 2025–Jun 2026) to **Zero**, school abductions from 300+ (Nov 2025) to **Zero**, displaced persons from **over 3.7 million** to **Zero** (with at least two-thirds abduction cut and half of displaced home in the 2031 Scorecard p. 74), clear and hold all priority farm/road corridors, and pass enabling laws making ratified state police operational and sustainable [Pillar 1, p. 15; 2031 Scorecard, p. 74].",
-      "citations": ["Pillar 1, p. 15", "2031 Scorecard, p. 74"],
-      "pages": [15, 74]
+      "answer": "Reduce abductions from **7,825/year** (Jul 2025–Jun 2026) to **Zero**, school abductions from 300+ (Nov 2025) to **Zero**, displaced persons from **over 3.7 million** to **Zero** (with at least two-thirds abduction cut and half of displaced home in the 2031 Scorecard p. 74), clear and hold all priority farm/road corridors, and pass enabling laws making ratified state police operational and sustainable.",
+      "citations": [
+        "Pillar 1, p. 15",
+        "2031 Scorecard, p. 74"
+      ],
+      "pages": [
+        15,
+        74
+      ]
     },
     {
       "id": "qa-194",
       "category": "Pillar 5: Power, fuel, oil and gas",
       "pillar": 5,
       "question": "How does Pillar 5 balance oil and gas investment with renewable energy climate talks?",
-      "answer": "* The NDC rejects false conflict between gas and renewables, positioning oil/gas and renewable energy as mutually reinforcing: Nigeria will participate actively in global Climate Leadership Meetings and Energy Transition Council Dialogues to defend workable financing timelines that prevent strangling Nigerian gas and oil investment while expanding solar/hydro renewables [Pillar 5, pp. 31–33].",
-      "citations": ["Pillar 5, p. 31", "Pillar 5, p. 33"],
-      "pages": [31, 33]
+      "answer": "The NDC rejects false conflict between gas and renewables, positioning oil/gas and renewable energy as mutually reinforcing: Nigeria will participate actively in global Climate Leadership Meetings and Energy Transition Council Dialogues to defend workable financing timelines that prevent strangling Nigerian gas and oil investment while expanding solar/hydro renewables.",
+      "citations": [
+        "Pillar 5, p. 31",
+        "Pillar 5, p. 33"
+      ],
+      "pages": [
+        31,
+        33
+      ]
     },
     {
       "id": "qa-195",
       "category": "Pillar 5: Power, fuel, oil and gas",
       "pillar": 5,
       "question": "What specific corruption and reporting reforms will overhaul NNPC?",
-      "answer": "* Noting NNPC's audited 2025 accounts reported a record profit almost entirely driven by \"sundry income\" while revenue fell by a quarter, the NDC will run NNPC as a transparent commercial company publishing **segment accounts, every crude-sale contract, and every off-book obligation**, while listing viable SOEs including **NNPC and NLNG** on the expanded capital market [Pillar 5, p. 35; Financing, p. 67].",
-      "citations": ["Pillar 5, p. 35", "Financing, p. 67"],
-      "pages": [35, 67]
+      "answer": "Noting NNPC's audited 2025 accounts reported a record profit almost entirely driven by \"sundry income\" while revenue fell by a quarter, the NDC will run NNPC as a transparent commercial company publishing **segment accounts, every crude-sale contract, and every off-book obligation**, while listing viable SOEs including **NNPC and NLNG** on the expanded capital market.",
+      "citations": [
+        "Pillar 5, p. 35",
+        "Financing, p. 67"
+      ],
+      "pages": [
+        35,
+        67
+      ]
     },
     {
       "id": "qa-196",
       "category": "Pillar 11: Technology, the digital economy and open state",
       "pillar": 11,
       "question": "Where will money come from to fund Pillar 11's eight digital commitments without new consumer taxes?",
-      "answer": "* Financing comes from already committed **Project BRIDGE** funding (including **$500 million** World Bank approved October 2025 plus AfDB/EBRD), the ring-fenced technology share of the **Development Levy** under company tax reform, the **Universal Service Provision Fund**, and competitively procured private capital—requiring **no new consumer taxes** [Pillar 11, pp. 59–60].",
-      "citations": ["Pillar 11, p. 59", "Pillar 11, p. 60"],
-      "pages": [59, 60]
+      "answer": "Financing comes from already committed **Project BRIDGE** funding (including **$500 million** World Bank approved October 2025 plus AfDB/EBRD), the ring-fenced technology share of the **Development Levy** under company tax reform, the **Universal Service Provision Fund**, and competitively procured private capital—requiring **no new consumer taxes**.",
+      "citations": [
+        "Pillar 11, p. 59",
+        "Pillar 11, p. 60"
+      ],
+      "pages": [
+        59,
+        60
+      ]
     },
     {
       "id": "qa-197",
       "category": "Pillar 2: Food and the cost of living",
       "pillar": 2,
       "question": "How will smallholders access guaranteed prices and affordable farm machinery?",
-      "answer": "* Provide **guaranteed minimum prices** to farmers for agricultural produce, incentivise private domestic manufacturing of farm machinery and inputs, deploy **tractor hiring units in all 774 LGAs** plus cluster mechanisation centres, build LGA storage hubs to cut waste, and deliver credit via cooperatives on a verified digital register [Pillar 2, pp. 18–19].",
-      "citations": ["Pillar 2, p. 18", "Pillar 2, p. 19"],
-      "pages": [18, 19]
+      "answer": "Provide **guaranteed minimum prices** to farmers for agricultural produce, incentivise private domestic manufacturing of farm machinery and inputs, deploy **tractor hiring units in all 774 LGAs** plus cluster mechanisation centres, build LGA storage hubs to cut waste, and deliver credit via cooperatives on a verified digital register.",
+      "citations": [
+        "Pillar 2, p. 18",
+        "Pillar 2, p. 19"
+      ],
+      "pages": [
+        18,
+        19
+      ]
     },
     {
       "id": "qa-198",
       "category": "Pillar 4: From consumption to production",
       "pillar": 4,
       "question": "What does Pillar 4 propose on Nigeria First procurement compliance and Special Agro-Industrial Processing Zones?",
-      "answer": "* Enforce the **Public Procurement Act** margin of preference and **\"Nigeria First\"** policy (which lacked published compliance since May 2025) and publish which agencies obey it, enforce job/technology-transfer/local-content rules on major federal projects, and finish and power **Special Agro-Industrial Processing Zones (SAPZs)** alongside state industrial parks [Pillar 4, pp. 27–29].",
-      "citations": ["Pillar 4, p. 27", "Pillar 4, p. 28", "Pillar 4, p. 29"],
-      "pages": [27, 28, 29]
+      "answer": "Enforce the **Public Procurement Act** margin of preference and **\"Nigeria First\"** policy (which lacked published compliance since May 2025) and publish which agencies obey it, enforce job/technology-transfer/local-content rules on major federal projects, and finish and power **Special Agro-Industrial Processing Zones (SAPZs)** alongside state industrial parks.",
+      "citations": [
+        "Pillar 4, p. 27",
+        "Pillar 4, p. 28",
+        "Pillar 4, p. 29"
+      ],
+      "pages": [
+        27,
+        28,
+        29
+      ]
     },
     {
       "id": "qa-199",
       "category": "Pillar 12: Fairness, inequality and social justice",
       "pillar": 12,
       "question": "How many households received APC cash transfers vs the 15 million promised and how will NDC fix social transfers?",
-      "answer": "* While the APC promised cash transfers to **15 million households**, only **8.5 million** had been paid by September 2025 (and **₦33.75 billion** paid in 2023 could not be verified to beneficiaries) [State of the Nation, p. 4; Pillar 12, p. 63].\n* The NDC will open, clean, and publish the **National Social Register** within its first 100 days using a verifiable public formula and pay direct digital NIN-verified transfers to every eligible household linked to skills, credit, and work [Pillar 11, p. 59; Pillar 12, pp. 63–64; First 100 Days, p. 73].",
-      "citations": ["State of the Nation, p. 4", "Pillar 11, p. 59", "Pillar 12, pp. 63-64", "First 100 Days, p. 73"],
-      "pages": [4, 59, 63, 64, 73]
+      "answer": "- While the APC promised cash transfers to **15 million households**, only **8.5 million** had been paid by September 2025 (and **₦33.75 billion** paid in 2023 could not be verified to beneficiaries).\n- The NDC will open, clean, and publish the **National Social Register** within its first 100 days using a verifiable public formula and pay direct digital NIN-verified transfers to every eligible household linked to skills, credit, and work.",
+      "citations": [
+        "State of the Nation, p. 4",
+        "Pillar 11, p. 59",
+        "Pillar 12, pp. 63-64",
+        "First 100 Days, p. 73"
+      ],
+      "pages": [
+        4,
+        59,
+        63,
+        64,
+        73
+      ]
     },
     {
       "id": "qa-200",
       "category": "Financing: How we will pay for it",
       "pillar": null,
       "question": "How much does each 1% of GDP in new tax revenue yield and what tax-to-GDP target is set for 2031?",
-      "answer": "* Raising tax revenue by one percentage point of GDP is worth roughly **₦4.5–5 trillion a year** at current GDP (with roughly half reaching the federal budget after FAAC sharing); the NDC targets **5 additional percentage points** from about **10% to 15% of GDP by 2031** strictly by widening the tax base and e-invoicing compliance rather than raising tax rates [Pillar 3, pp. 24–25; Financing, pp. 67, 70–71].",
-      "citations": ["Pillar 3, pp. 24-25", "Financing, p. 67", "Financing, pp. 70-71"],
-      "pages": [24, 25, 67, 70, 71]
+      "answer": "Raising tax revenue by one percentage point of GDP is worth roughly **₦4.5–5 trillion a year** at current GDP (with roughly half reaching the federal budget after FAAC sharing); the NDC targets **5 additional percentage points** from about **10% to 15% of GDP by 2031** strictly by widening the tax base and e-invoicing compliance rather than raising tax rates.",
+      "citations": [
+        "Pillar 3, pp. 24-25",
+        "Financing, p. 67",
+        "Financing, pp. 70-71"
+      ],
+      "pages": [
+        24,
+        25,
+        67,
+        70,
+        71
+      ]
     },
     {
       "id": "qa-201",
       "category": "Pillar 5: Power, fuel, oil and gas",
       "pillar": 5,
       "question": "How will oil theft be stopped at wellheads, flow stations, and export terminals?",
-      "answer": "* Install digital **meters at every wellhead, flow station, and export terminal** so every barrel of crude is counted (stopping losses such as $46 billion reported by NEITI for 2009–2020), deploy the statutory **Coast Guard** with the Navy at sea, and prosecute government/security officials who enable oil theft alongside oil thieves [Pillar 5, p. 35; Pillar 7, p. 43; Financing, p. 65].",
-      "citations": ["Pillar 5, p. 35", "Pillar 7, p. 43", "Financing, p. 65"],
-      "pages": [35, 43, 65]
+      "answer": "Oil theft will be tackled by installing digital meters at every wellhead, flow station, and export terminal to accurately count every barrel and stop losses like the $46 billion reported by NEITI for 2009–2020. \n- Deploy the statutory Coast Guard alongside the Navy at sea.\n- Prosecute government and security officials who enable oil theft right alongside the thieves.",
+      "citations": [
+        "Pillar 5, p. 35",
+        "Pillar 7, p. 43",
+        "Financing, p. 65"
+      ],
+      "pages": [
+        35,
+        43,
+        65
+      ]
     },
     {
       "id": "qa-202",
       "category": "Pillar 5: Power, fuel, oil and gas",
       "pillar": 5,
       "question": "How will host communities and the NDDC benefit under Pillar 5's oil and gas reforms?",
-      "answer": "* Fully enforce the host-community provisions of the **Petroleum Industry Act (PIA)** so every host-community trust receives its statutory **3% of operating costs** audited openly, clean up polluted land and water in oil-producing areas, and reform the **NDDC** and amnesty programme so funds reach residents directly [Pillar 5, p. 35].",
-      "citations": ["Pillar 5, p. 35"],
-      "pages": [35]
+      "answer": "Host communities and the NDDC will benefit through stronger enforcement and transparent fund management under the petroleum reforms.\n- Fully enforce host-community provisions under the Petroleum Industry Act (PIA) so every trust receives its statutory 3% of operating costs with open audits.\n- Clean up polluted land and water in oil-producing regions.\n- Reform the NDDC and amnesty programme to ensure funds go directly to residents.",
+      "citations": [
+        "Pillar 5, p. 35"
+      ],
+      "pages": [
+        35
+      ]
     },
     {
       "id": "qa-203",
       "category": "Pillar 8: Good governance and accountability",
       "pillar": 8,
       "question": "What security, anti-corruption, and governance bills will go to the National Assembly within 100 days?",
-      "answer": "* Within **100 days**, the President will transmit bills to: (1) make **electronic election result transmission** mandatory by closing the Electoral Act 2026 'communication failure' loophole; (2) pass constitutional amendments creating an independent **Office of Special Counsel** and **separating the Attorney-General from Minister of Justice**; and (3) enact the **Federal Audit Service** and **Whistleblower Protection** bills [First 100 Days, p. 73; Pillar 8, pp. 46–47].",
-      "citations": ["Pillar 8, pp. 46-47", "First 100 Days, p. 73"],
-      "pages": [46, 47, 73]
+      "answer": "Within **100 days**, the President will transmit bills to: (1) make **electronic election result transmission** mandatory by closing the Electoral Act 2026 'communication failure' loophole; (2) pass constitutional amendments creating an independent **Office of Special Counsel** and **separating the Attorney-General from Minister of Justice**; and (3) enact the **Federal Audit Service** and **Whistleblower Protection** bills.",
+      "citations": [
+        "Pillar 8, pp. 46-47",
+        "First 100 Days, p. 73"
+      ],
+      "pages": [
+        46,
+        47,
+        73
+      ]
     },
     {
       "id": "qa-204",
       "category": "Pillar 2: Food and the cost of living",
       "pillar": 2,
       "question": "What does Pillar 2 promise for land reform, smallholder collateral, and commercial farming land banks?",
-      "answer": "* Collaborate with state governments to **digitally title farmland**, establish land banks for commercial agriculture with **fair compensation**, provide smallholders secure tenure to borrow against, and allow verified tax payments as supplementary credit history [Pillar 2, p. 18; Pillar 7, p. 44].",
-      "citations": ["Pillar 2, p. 18", "Pillar 7, p. 44"],
-      "pages": [18, 44]
+      "answer": "Land reforms will modernize agriculture and expand access to financing for farmers across the country.\n- Collaborate with state governments to digitally title farmland.\n- Establish land banks for commercial agriculture with fair compensation.\n- Provide smallholders with secure tenure to borrow against, while allowing verified tax payments as supplementary credit history.",
+      "citations": [
+        "Pillar 2, p. 18",
+        "Pillar 7, p. 44"
+      ],
+      "pages": [
+        18,
+        44
+      ]
     },
     {
       "id": "qa-205",
       "category": "Pillar 3: Stable economy and honest public finance",
       "pillar": 3,
       "question": "How will the NDC reform economic statistics, state GDP tracking, and cabinet/agency appointments?",
-      "answer": "* Replace the national plan with a **4-year National Development Plan** overseen by a presidential Economic Transformation Council, appoint proven professionals to lead **Finance, CBN, NNPC, NRS, Customs, and NPA**, and fund **NBS** to track the informal/digital economy and publish **state-level GDP** alongside state statistics bureaus [Pillar 3, p. 24].",
-      "citations": ["Pillar 3, p. 24"],
-      "pages": [24]
+      "answer": "Economic statistics and appointments will be revamped to improve governance and long-term planning.\n- Replace the national plan with a 4-year National Development Plan overseen by a presidential Economic Transformation Council.\n- Appoint proven professionals to lead Finance, CBN, NNPC, NRS, Customs, and NPA.\n- Fund NBS to track the informal and digital economy and publish state-level GDP alongside state statistics bureaus.",
+      "citations": [
+        "Pillar 3, p. 24"
+      ],
+      "pages": [
+        24
+      ]
     },
     {
       "id": "qa-206",
       "category": "Pillar 6: Education",
       "pillar": 6,
       "question": "How much does the NDC allocate to federal education spending and what global benchmark does it target?",
-      "answer": "* Raise federal education spending from **6.05%** in the 2026 budget bill to **at least 12% by 2031** (rising toward **15%** in Financing commitment summaries) and coordinate state matching grants toward the **15–20%** international public-spending benchmark [Pillar 6, pp. 38, 40; Financing, pp. 68, 70; 2031 Scorecard, p. 74].",
-      "citations": ["Pillar 6, p. 38", "Pillar 6, p. 40", "Financing, p. 68", "Financing, p. 70", "2031 Scorecard, p. 74"],
-      "pages": [38, 40, 68, 70, 74]
+      "answer": "Federal education spending will see a steady increase over the coming years to meet national and international standards. Funding will rise from 6.05% in the 2026 budget bill to at least 12% by 2031, aiming toward 15% in financing commitments and coordinating state matching grants toward the 15–20% international public-spending benchmark.",
+      "citations": [
+        "Pillar 6, p. 38",
+        "Pillar 6, p. 40",
+        "Financing, p. 68",
+        "Financing, p. 70",
+        "2031 Scorecard, p. 74"
+      ],
+      "pages": [
+        38,
+        40,
+        68,
+        70,
+        74
+      ]
     },
     {
       "id": "qa-207",
       "category": "Pillar 10: Health",
       "pillar": 10,
       "question": "How much health spending is planned in Year 1 vs 2031 and what funds the Year-1 jump to 10%?",
-      "answer": "* Raise health from **4.26%** (2026 budget bill) to **at least 10% in the very first budget** (`First 100 Days`, p. 73) and **15% (Abuja Declaration)** by **2031** [Pillar 10, pp. 53–54, 56; Financing, p. 70; First 100 Days, p. 73].\n* The initial jump to 10% is explicitly funded from the **discretionary Service-Wide Votes**, **capped tax waivers**, and **Day-1 cuts to political perks**, published line-by-line with the budget [Financing, pp. 68–69].",
-      "citations": ["Pillar 10, pp. 53-54", "Pillar 10, p. 56", "Financing, p. 68", "Financing, p. 69", "Financing, p. 70", "First 100 Days, p. 73"],
-      "pages": [53, 54, 56, 68, 69, 70, 73]
+      "answer": "- Raise health from **4.26%** (2026 budget bill) to **at least 10% in the very first budget** (`First 100 Days`, p. 73) and **15% (Abuja Declaration)** by **2031**.\n- The initial jump to 10% is explicitly funded from the **discretionary Service-Wide Votes**, **capped tax waivers**, and **Day-1 cuts to political perks**, published line-by-line with the budget.",
+      "citations": [
+        "Pillar 10, pp. 53-54",
+        "Pillar 10, p. 56",
+        "Financing, p. 68",
+        "Financing, p. 69",
+        "Financing, p. 70",
+        "First 100 Days, p. 73"
+      ],
+      "pages": [
+        53,
+        54,
+        56,
+        68,
+        69,
+        70,
+        73
+      ]
     },
     {
       "id": "qa-208",
       "category": "Pillar 7: Infrastructure, water, housing and the digital economy",
       "pillar": 7,
       "question": "Which river ports will be activated or built and how will the River Niger be maintained?",
-      "answer": "* Bring the existing idle river ports at **Baro, Onitsha, and Lokoja** into active cargo operation with road/rail links and concessions, complete **Idah** river port, build new river ports along the Benue River at **Makurdi, Ibi, and Yola**, and dredge and maintain the **River Niger channel to Baro** [Pillar 7, pp. 43–44].",
-      "citations": ["Pillar 7, p. 43", "Pillar 7, p. 44"],
-      "pages": [43, 44]
+      "answer": "River transport will be expanded to boost cargo operations and connectivity through improved ports and waterways.\n- Bring existing idle river ports at Baro, Onitsha, and Lokoja into active cargo operation with road and rail links and concessions.\n- Complete the Idah river port and build new ones along the Benue River at Makurdi, Ibi, and Yola.\n- Dredge and maintain the River Niger channel to Baro.",
+      "citations": [
+        "Pillar 7, p. 43",
+        "Pillar 7, p. 44"
+      ],
+      "pages": [
+        43,
+        44
+      ]
     },
     {
       "id": "qa-209",
       "category": "Pillar 1: Security and national unity",
       "pillar": 1,
       "question": "What security agencies handle external defence, internal policing, borders, and critical infrastructure under Pillar 1?",
-      "answer": "* **Armed Forces:** Refocused on external defence, borders, and eliminating active insurgencies [Pillar 1, p. 13].\n* **Nigeria Police & Specialised Mobile Command:** Lead agency for internal security, taking back and holding zones systematically, backed by state police with national safeguards [Pillar 1, p. 13].\n* **NSCDC, Border Units, Customs & Coast Guard:** NSCDC equipped to guard critical infrastructure; dedicated border units, Customs, NSCDC, and Coast Guard stop small-arms smuggling and piracy [Pillar 1, p. 13; Pillar 7, p. 43].",
-      "citations": ["Pillar 1, p. 13", "Pillar 7, p. 43"],
-      "pages": [13, 43]
+      "answer": "National security duties will be divided among specialized agencies to handle external defense, internal policing, and infrastructure protection.\n- Armed Forces: Refocused on external defense, borders, and eliminating active insurgencies.\n- Nigeria Police & Specialised Mobile Command: Lead agency for internal security, taking back and holding zones systematically, backed by state police with national safeguards.\n- NSCDC, Border Units, Customs & Coast Guard: NSCDC equipped to guard critical infrastructure; dedicated border units, Customs, NSCDC, and Coast Guard stop small-arms smuggling and piracy.",
+      "citations": [
+        "Pillar 1, p. 13",
+        "Pillar 7, p. 43"
+      ],
+      "pages": [
+        13,
+        43
+      ]
     },
     {
       "id": "qa-210",
       "category": "Pillar 9: Nigeria in the world, diaspora and blue economy",
       "pillar": 9,
       "question": "How will Nigerian seaports and maritime shipping be upgraded across the East and West?",
-      "answer": "* Complete planned deep-sea ports, modernise Eastern ports (**Port Harcourt, Ibom, Onne, Warri, and Calabar**), decongest Lagos ports toward **72-hour** clearance, connect all ports via rail and inland dry ports, and deploy the **Cabotage Vessel Financing Fund** to build Nigerian shipbuilding capacity [Pillar 7, p. 43; Pillar 9, p. 51].",
-      "citations": ["Pillar 7, p. 43", "Pillar 9, p. 51"],
-      "pages": [43, 51]
+      "answer": "Seaports and maritime shipping across the East and West will be modernized to streamline trade and build local capacity.\n- Complete planned deep-sea ports and modernize Eastern ports including Port Harcourt, Ibom, Onne, Warri, and Calabar.\n- Decongest Lagos ports toward 72-hour clearance times.\n- Connect all ports via rail and inland dry ports.\n- Deploy the Cabotage Vessel Financing Fund to build Nigerian shipbuilding capacity.",
+      "citations": [
+        "Pillar 7, p. 43",
+        "Pillar 9, p. 51"
+      ],
+      "pages": [
+        43,
+        51
+      ]
     },
     {
       "id": "qa-211",
       "category": "Pillar 11: Technology, the digital economy and open state",
       "pillar": 11,
       "question": "What does Pillar 11 propose on artificial intelligence, data centres, and government cloud spending?",
-      "answer": "* Scale and fund the **Nigerian-language AI model** launched in 2025 alongside shared public computing capacity and open datasets, maintain a public register of government AI systems ranked by risk level, attract private **data-centre** investment far beyond today's **under 100 MW** capacity, and conduct a **100-day tech-spending audit** shifting agencies onto Nigerian-hosted cloud services [Pillar 11, pp. 59–60].",
-      "citations": ["Pillar 11, p. 59", "Pillar 11, p. 60"],
-      "pages": [59, 60]
+      "answer": "The strategy proposes scaling the Nigerian-language AI model launched in 2025, attracting private data-centre investment beyond today's under 100 MW capacity, and running a 100-day tech-spending audit to shift agencies onto Nigerian-hosted cloud services.\n- Scale and fund the Nigerian-language AI model launched in 2025 alongside shared public computing capacity and open datasets.\n- Maintain a public register of government AI systems ranked by risk level.\n- Attract private data-centre investment far beyond today's under 100 MW capacity.\n- Conduct a 100-day tech-spending audit shifting agencies onto Nigerian-hosted cloud services.",
+      "citations": [
+        "Pillar 11, p. 59",
+        "Pillar 11, p. 60"
+      ],
+      "pages": [
+        59,
+        60
+      ]
     },
     {
       "id": "qa-212",
       "category": "Pillar 11: Technology, the digital economy and open state",
       "pillar": 11,
       "question": "What does the manifesto propose for Nollywood, Nigerian musicians, fashion, and creative copyright?",
-      "answer": "* Building on Conviction 8 (sports and creative talent) and Pillar 11, the NDC will **strictly enforce copyright against piracy**, fund skills training, support sports academies, and back **Nollywood, Nigerian music, and fashion** as major global export industries [What We Believe, p. 9; Pillar 11, p. 59; Pillar 12, p. 63].",
-      "citations": ["What We Believe, p. 9", "Pillar 11, p. 59", "Pillar 12, p. 63"],
-      "pages": [9, 59, 63]
+      "answer": "Building on Conviction 8 (sports and creative talent) and Pillar 11, the NDC will **strictly enforce copyright against piracy**, fund skills training, support sports academies, and back **Nollywood, Nigerian music, and fashion** as major global export industries.",
+      "citations": [
+        "What We Believe, p. 9",
+        "Pillar 11, p. 59",
+        "Pillar 12, p. 63"
+      ],
+      "pages": [
+        9,
+        59,
+        63
+      ]
     },
     {
       "id": "qa-213",
       "category": "Pillar 4: From consumption to production",
       "pillar": 4,
       "question": "How does Pillar 4 coordinate BOI, NEXIM Bank, SMEDAN, NIPC, and NEPC?",
-      "answer": "* Align **Bank of Industry (BOI), NEXIM Bank, SMEDAN, and RMRDC** behind one coordinated export-and-domestic manufacturing plan, enforce concessionary interest rates through DFIs like BOI and DBN, and finish merging **NIPC and NEPC** (approved Feb 2024) into one investor-and-export agency [Pillar 4, pp. 27–28].",
-      "citations": ["Pillar 4, p. 27", "Pillar 4, p. 28"],
-      "pages": [27, 28]
+      "answer": "Pillar 4 aligns key development and trade institutions behind a single manufacturing plan and merges overlapping agencies.\n- Align Bank of Industry (BOI), NEXIM Bank, SMEDAN, and RMRDC behind one coordinated export-and-domestic manufacturing plan.\n- Enforce concessionary interest rates through DFIs like BOI and DBN.\n- Finish merging NIPC and NEPC (approved Feb 2024) into one investor-and-export agency.",
+      "citations": [
+        "Pillar 4, p. 27",
+        "Pillar 4, p. 28"
+      ],
+      "pages": [
+        27,
+        28
+      ]
     },
     {
       "id": "qa-214",
       "category": "Financing: How we will pay for it",
       "pillar": null,
       "question": "What role do MOFI (₦42T to ₦100T), NSIA, pension funds (₦32T), and capital markets ($1T) play in financing?",
-      "answer": "* Under Financing Sources 4–8: unlock Nigeria's ~$25B/yr diaspora capital and ~**₦32 trillion pension funds** for infrastructure [Financing, p. 66]; expand **MOFI** asset optimisation from ~**₦42 trillion toward ₦100 trillion** [Financing, p. 66]; deepen **NSIA** climate and sovereign finance [Financing, p. 66]; and grow the **capital market to $1 trillion** (**≥60% of GDP**) by listing viable SOEs like **NNPC, NLNG, BOI, and BOA** [Financing, p. 67].",
-      "citations": ["Financing, p. 66", "Financing, p. 67"],
-      "pages": [66, 67]
+      "answer": "Under Financing Sources 4–8: unlock Nigeria's ~$25B/yr diaspora capital and ~**₦32 trillion pension funds** for infrastructure; expand **MOFI** asset optimisation from ~**₦42 trillion toward ₦100 trillion**; deepen **NSIA** climate and sovereign finance; and grow the **capital market to $1 trillion** (**≥60% of GDP**) by listing viable SOEs like **NNPC, NLNG, BOI, and BOA**.",
+      "citations": [
+        "Financing, p. 66",
+        "Financing, p. 67"
+      ],
+      "pages": [
+        66,
+        67
+      ]
     },
     {
       "id": "qa-215",
       "category": "Pillar 5: Power, fuel, oil and gas",
       "pillar": 5,
       "question": "How will Nigeria end import secrecy and keep a strategic fuel reserve?",
-      "answer": "* Enforce full **publication of every fuel import licence, allocation, and price** so imports compete on open published terms (beginning within the **first 100 days**), prioritise local crude sales to domestic refiners first in naira, and maintain a **strategic fuel reserve** so supply shocks never become national crises [Pillar 5, pp. 34–35; First 100 Days, p. 73].",
-      "citations": ["Pillar 5, p. 34", "Pillar 5, p. 35", "First 100 Days, p. 73"],
-      "pages": [34, 35, 73]
+      "answer": "Nigeria will eliminate fuel import secrecy and protect supply by mandating public disclosures and maintaining national reserves.\n- Enforce full publication of every fuel import licence, allocation, and price so imports compete on open published terms (beginning within the first 100 days).\n- Prioritise local crude sales to domestic refiners first in naira.\n- Maintain a strategic fuel reserve so supply shocks never become national crises.",
+      "citations": [
+        "Pillar 5, p. 34",
+        "Pillar 5, p. 35",
+        "First 100 Days, p. 73"
+      ],
+      "pages": [
+        34,
+        35,
+        73
+      ]
     },
     {
       "id": "qa-216",
       "category": "Pillar 2: Food and the cost of living",
       "pillar": 2,
       "question": "Why does the manifesto want rural small earth dams and micro-turbines?",
-      "answer": "* Alongside mega-projects like Mambilla (`3,050 MW` / `20,000 hectares`), Pillar 2 will build **small earth dams, water reservoirs, and rural micro-turbines** to give farming communities reliable all-season water and local electricity to process harvests at source [Pillar 2, p. 18].",
-      "citations": ["Pillar 2, p. 18"],
-      "pages": [18]
+      "answer": "Alongside mega-projects like Mambilla (3,050 MW / 20,000 hectares), Pillar 2 will build small earth dams, water reservoirs, and rural micro-turbines to give farming communities reliable all-season water and local electricity to process harvests at source.",
+      "citations": [
+        "Pillar 2, p. 18"
+      ],
+      "pages": [
+        18
+      ]
     },
     {
       "id": "qa-217",
       "category": "Pillar 8: Good governance and accountability",
       "pillar": 8,
       "question": "How will the NDC ensure political appointees and the President declare assets publicly?",
-      "answer": "* In Pillar 8 and Pillar 11, the President, Vice-President, and every Minister will **publish their asset declarations upon taking office and leaving office**, and the administration will legislate **public online access to redacted asset declarations** via the Code of Conduct Bureau [Pillar 8, p. 47; Pillar 11, p. 58].",
-      "citations": ["Pillar 8, p. 47", "Pillar 11, p. 58"],
-      "pages": [47, 58]
+      "answer": "In Pillar 8 and Pillar 11, the President, Vice-President, and every Minister will **publish their asset declarations upon taking office and leaving office**, and the administration will legislate **public online access to redacted asset declarations** via the Code of Conduct Bureau.",
+      "citations": [
+        "Pillar 8, p. 47",
+        "Pillar 11, p. 58"
+      ],
+      "pages": [
+        47,
+        58
+      ]
     },
     {
       "id": "qa-218",
       "category": "Pillar 10: Health",
       "pillar": 10,
       "question": "What does Pillar 10 promise for accident victims, security personnel, and deadly disease coverage?",
-      "answer": "* Partner with the motor insurance sector and the accident-victims compensation fund to deliver **free emergency and trauma care** at nominated hospitals in every LGA; provide **100% free medical coverage** for military, police, and security forces; and expand health insurance to cover Nigeria's **five deadliest diseases** [Pillar 10, p. 54].",
-      "citations": ["Pillar 10, p. 54"],
-      "pages": [54]
+      "answer": "Pillar 10 aims to improve emergency healthcare access and safety coverage for vulnerable groups and security personnel.\n- Partner with the motor insurance sector and the accident-victims compensation fund to deliver free emergency and trauma care at nominated hospitals in every LGA.\n- Provide 100% free medical coverage for military, police, and security forces.\n- Expand health insurance to cover Nigeria's five deadliest diseases.",
+      "citations": [
+        "Pillar 10, p. 54"
+      ],
+      "pages": [
+        54
+      ]
     },
     {
       "id": "qa-219",
       "category": "Pillar 6: Education",
       "pillar": 6,
       "question": "What is the NDC's plan for Federal Government Unity Schools and university stability?",
-      "answer": "* Restore **Federal Government Colleges (unity schools)** to their founding standard of national integration and affordable excellence [Pillar 1, p. 14; Pillar 6, p. 39].\n* Upgrade existing universities/polytechnics/colleges before building new ones, grant universities operational autonomy with financial accountability, and fund the **January 2026 university staff union agreement** on a stable formula to end strikes permanently [Pillar 6, p. 39].",
-      "citations": ["Pillar 1, p. 14", "Pillar 6, p. 39"],
-      "pages": [14, 39]
+      "answer": "The NDC plans to revitalize unity schools and stabilize higher education through funding and operational autonomy.\n- Restore Federal Government Colleges (unity schools) to their founding standard of national integration and affordable excellence.\n- Upgrade existing universities/polytechnics/colleges before building new ones.\n- Grant universities operational autonomy with financial accountability.\n- Fund the January 2026 university staff union agreement on a stable formula to end strikes permanently.",
+      "citations": [
+        "Pillar 1, p. 14",
+        "Pillar 6, p. 39"
+      ],
+      "pages": [
+        14,
+        39
+      ]
     },
     {
       "id": "qa-220",
       "category": "Pillar 12: Fairness, inequality and social justice",
       "pillar": 12,
       "question": "How does Pillar 12 support Nigerian women in governance, law, and anti-trafficking?",
-      "answer": "* Reserve **at least 35%** of federal appointments for women (up from **7 of 48** cabinet posts in 2024), back constitutional amendments for **reserved legislative seats for women**, grant citizenship eligibility to **foreign-born husbands of Nigerian women**, and strengthen NAPTIP against gender-based violence and trafficking [Pillar 12, pp. 63–64].",
-      "citations": ["Pillar 12, pp. 63-64"],
-      "pages": [63, 64]
+      "answer": "Pillar 12 enhances women's representation in government, guarantees legal equality, and strengthens anti-trafficking measures.\n- Reserve at least 35% of federal appointments for women (up from 7 of 48 cabinet posts in 2024).\n- Back constitutional amendments for reserved legislative seats for women.\n- Grant citizenship eligibility to foreign-born husbands of Nigerian women.\n- Strengthen NAPTIP against gender-based violence and trafficking.",
+      "citations": [
+        "Pillar 12, pp. 63-64"
+      ],
+      "pages": [
+        63,
+        64
+      ]
     },
     {
       "id": "qa-221",
       "category": "Financing: How we will pay for it",
       "pillar": null,
       "question": "How is health, education, policing, energy coupons, Autogas, and power funded in the p. 68 table?",
-      "answer": "* **Health (10%→15%) & poor insurance:** Discretionary Service-Wide Votes, capped waivers, and perk cuts [Financing, p. 68].\n* **Education (→15%), meals, classrooms:** Tax-base growth, state matching grants, borrowing rule [Financing, p. 68].\n* **Police (1:450), 112 dispatch centres:** Protected security budget, VIP escort reallocation, open defence contracting [Financing, p. 68].\n* **Energy coupons (3–4 yrs) & pump tax cuts:** Audited **subsidy-savings account** (coupons); wider tax base + crude metering (pump taxes) [Financing, p. 68].\n* **Autogas, Victims Fund & Power:** Redirected revolving intervention funds (**Autogas**); recovered ransoms/criminal assets (**Victims Fund**); private capital, performance concessions, and revenue-earning concessional loans (**Power**) [Financing, p. 68].",
-      "citations": ["Financing, p. 68"],
-      "pages": [68]
+      "answer": "The initiatives outlined in the table on page 68 are funded through a mix of budgetary adjustments, targeted savings, and private capital.\n- Health (10%→15%) & poor insurance: Discretionary Service-Wide Votes, capped waivers, and perk cuts.\n- Education (→15%), meals, classrooms: Tax-base growth, state matching grants, borrowing rule.\n- Police (1:450), 112 dispatch centres: Protected security budget, VIP escort reallocation, open defence contracting.\n- Energy coupons (3–4 yrs) & pump tax cuts: Audited **subsidy-savings account** (coupons); wider tax base + crude metering (pump taxes).\n- Autogas, Victims Fund & Power: Redirected revolving intervention funds (**Autogas**); recovered ransoms/criminal assets (**Victims Fund**); private capital, performance concessions, and revenue-earning concessional loans (**Power**).",
+      "citations": [
+        "Financing, p. 68"
+      ],
+      "pages": [
+        68
+      ]
     },
     {
       "id": "qa-222",
       "category": "Pillar 11: Technology, the digital economy and open state",
       "pillar": 11,
       "question": "What does Pillar 11 say about making public procurement on NOCOPO legally enforceable?",
-      "answer": "* Currently federal agencies frequently ignore non-binding circulars requiring **NOCOPO** publication; from late **2027**, the NDC will make complete end-to-end e-procurement disclosure a **binding legal duty with sanctions**, targeting **100% online publication** of above-threshold federal contracts by **May 2029** [Pillar 11, pp. 59–61].",
-      "citations": ["Pillar 11, p. 59", "Pillar 11, p. 60", "Pillar 11, p. 61"],
-      "pages": [59, 60, 61]
+      "answer": "Federal agencies currently often ignore non-binding circulars that require publishing information on **NOCOPO**. Starting in late **2027**, the NDC will make complete end-to-end e-procurement disclosure a **binding legal duty with sanctions**, with the goal of achieving **100% online publication** of above-threshold federal contracts by **May 2029**.",
+      "citations": [
+        "Pillar 11, p. 59",
+        "Pillar 11, p. 60",
+        "Pillar 11, p. 61"
+      ],
+      "pages": [
+        59,
+        60,
+        61
+      ]
     },
     {
       "id": "qa-223",
       "category": "Pillar 5: Power, fuel, oil and gas",
       "pillar": 5,
       "question": "What is the NDC commitment on metering Nigeria's 4.7 million unmetered electricity customers?",
-      "answer": "* In August 2026, **4.7 million** electricity customers still had no meter; Pillar 5 pledges to enforce strict DisCo metering targets (revoking licences of defaulters), deliver the **Presidential Metering Initiative** in full to achieve **zero unmetered customers**, end **estimated billing**, and protect poor households with a lifeline tariff [Pillar 5, pp. 31–32, 36].",
-      "citations": ["Pillar 5, p. 31", "Pillar 5, p. 32", "Pillar 5, p. 36"],
-      "pages": [31, 32, 36]
+      "answer": "As of August 2026, **4.7 million** electricity customers remained unmetered. Pillar 5 commits to enforcing strict DisCo metering targets and revoking the licences of defaulters, fully delivering the **Presidential Metering Initiative** to eliminate unmetered customers completely, ending **estimated billing**, and introducing a lifeline tariff to protect poor households.",
+      "citations": [
+        "Pillar 5, p. 31",
+        "Pillar 5, p. 32",
+        "Pillar 5, p. 36"
+      ],
+      "pages": [
+        31,
+        32,
+        36
+      ]
     },
     {
       "id": "qa-224",
       "category": "Financing: How we will pay for it",
       "pillar": null,
       "question": "What happens to recurrent government deficits under Fiscal Rule 1 and by what year must consumption borrowing end?",
-      "answer": "* Under **Fiscal Rule 1 (No borrowing for consumption)**, the NDC commits to closing the gap between recurrent spending and revenue by **2029**, after which every borrowed naira must build a productive capital asset with every loan named and published [Pillar 3, p. 22; Financing, pp. 68, 70].",
-      "citations": ["Pillar 3, p. 22", "Financing, p. 68", "Financing, p. 70"],
-      "pages": [22, 68, 70]
+      "answer": "Under **Fiscal Rule 1 (No borrowing for consumption)**, the government will stop using borrowed funds for recurrent spending by **2029**. After this deadline, every borrowed naira must be tied to a productive capital asset, and all loans must be explicitly named and published.",
+      "citations": [
+        "Pillar 3, p. 22",
+        "Financing, p. 68",
+        "Financing, p. 70"
+      ],
+      "pages": [
+        22,
+        68,
+        70
+      ]
     },
     {
       "id": "qa-225",
       "category": "Pillar 2: Food and the cost of living",
       "pillar": 2,
       "question": "Why does Pillar 2 describe Nigeria's food inflation as a supply and borrowing-cost problem?",
-      "answer": "* Pillar 2 notes that despite the APC's July 2023 food emergency declaration, food inflation stayed at **19.57%** (August 2026) with **34.7 million** facing acute hunger because of farm insecurity, bad roads, poor power, costly fuel/fertiliser, low productivity, and prohibitive borrowing interest rates on farmers and small processors—requiring production-led supply reforms rather than press releases [Pillar 2, p. 17].",
-      "citations": ["Pillar 2, p. 17"],
-      "pages": [17]
+      "answer": "Pillar 2 notes that despite the APC's July 2023 food emergency declaration, food inflation stayed at **19.57%** (August 2026) with **34.7 million** facing acute hunger because of farm insecurity, bad roads, poor power, costly fuel/fertiliser, low productivity, and prohibitive borrowing interest rates on farmers and small processors—requiring production-led supply reforms rather than press releases.",
+      "citations": [
+        "Pillar 2, p. 17"
+      ],
+      "pages": [
+        17
+      ]
     }
   ]
 }

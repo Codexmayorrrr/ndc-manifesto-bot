@@ -1,15 +1,28 @@
 import dns from 'node:dns';
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import { extractCitations, type ParsedCitation } from './citations';
+import {
+  buildUiSourcesFromCitations,
+  extractCitations,
+  normalizeUiSources,
+  stripInlineBracketCitations,
+  uiSourcesToParsedCitations,
+  type ParsedCitation,
+  type UiSource,
+} from './citations';
 import type { ChatTurnInput } from './gemini';
-import { verifyGroundedResponse, type GroundingAuditResult } from './grounding-guardrail';
+import {
+  verifyGroundedResponse,
+  type ClaimAuditEntry,
+  type GroundingAuditResult,
+} from './grounding-guardrail';
+import { getManifestoSectionForPage } from './manifesto-index';
 import type { HybridPolicyUnitHit } from './retriever';
 
 dns.setDefaultResultOrder('ipv4first');
 
 const MANIFESTO_PATH = path.join(process.cwd(), 'data', 'manifesto_clean.md');
-const MAX_POLICY_CONTEXT_CHARS = 6200; // ~1,550 tokens ceiling for top 5 policy units
+const MAX_POLICY_CONTEXT_CHARS = 5200; // ~1,300 tokens ceiling so total prompt stays <= 2,300 tokens
 const DEFAULT_GEMINI_OPENAI_BASE = 'https://generativelanguage.googleapis.com/v1beta/openai';
 const DEFAULT_GEMINI_LIGHT_MODELS = [
   'gemini-flash-lite-latest',
@@ -36,6 +49,8 @@ export interface SynthesizerEndpointConfig {
 export interface Tier3SynthesisResult {
   answer: string;
   citations: ParsedCitation[];
+  uiSources: UiSource[];
+  claimsAudit: ClaimAuditEntry[];
   model: string;
   provider: string;
   outOfScope: boolean;
@@ -148,16 +163,22 @@ export function formatPolicyUnitsContext(
 }
 
 const TIER3_SYSTEM_PROMPT = [
-  'You are the grounded policy synthesizer for the Nigeria Democratic Congress (NDC) 2027–2031 Manifesto ("The Obi–Kwankwaso Plan").',
-  'You will receive ONLY the top 5 matching `policy_units` rows retrieved from the manifesto database.',
+  'You explain the NDC 2027–2031 Manifesto directly to Nigerians using ONLY the 5 retrieved `policy_units`.',
   '',
-  'STRICT RULES (zero hallucinations, temperature 0.0):',
-  '1. Answer ONLY using facts, figures, dates, and policy mechanisms explicitly stated in the retrieved `policy_units` blocks. Never invent statistics, agencies, or page numbers.',
-  '2. Start directly with a concise Markdown heading (`### ...`) or bullet point (`- ...`). NEVER start with an uncited intro sentence or uncited summary.',
-  '3. EVERY single bullet point and EVERY non-heading narrative line MUST end with or contain at least one exact inline bracketed citation copied from the unit where that fact appears, e.g. `[Pillar 2, p. 18]`, `[Pillar 5, p. 34]`, `[Financing, p. 68]`, `[Financing, p. 69]`, `[First 100 Days, p. 73]`, `[2031 Scorecard, p. 74]`, `[State of the Nation, p. 5]`, `[Past Record, p. 75]`.',
-  '4. When a `policy_unit` text marks `[Page X]` or `[p. Y]` inline, cite the exact page number surrounding each fact — NEVER cite a single page if facts come from multiple pages, and NEVER write page ranges like `pp. 33–35` when single-page `[Pillar 5, p. 33]` / `[Pillar 5, p. 34]` can be cited.',
-  '5. DISCREPANCIES: If `DISCREPANCY_ALERT` appears in the context OR retrieved units state conflicting figures across sections (for example `Below 35%` interest-to-revenue on pp. 25, 70, 71, 74 vs `below [30%]` in Fiscal Rule 5 on p. 69), state BOTH exact numbers and cite BOTH pages transparently.',
-  '6. OUT-OF-SCOPE SAFETY: If the retrieved `policy_units` contain NO commitment addressing the user question, respond cleanly without citations stating: "The NDC 2027–2031 Manifesto does not contain any policy or commitment on that topic."',
+  'Return ONLY a valid JSON object matching:',
+  '{ "answer_markdown": string, "claims_audit": [{ "claim": string, "source_quote": string, "page": number, "section": string }], "ui_sources": [{ "section": string, "pages": number[], "label": string }], "out_of_scope": boolean }',
+  '',
+  'STYLE (`answer_markdown`):',
+  '- Lead directly in 1–2 plain, conversational sentences; use brief bullets (`- ...`) for multiple actions or figures.',
+  '- Never start with "According to...", "Based on...", or "The manifesto states...". Never print schema terms (`2026_baseline`, `ndc_proposal`, `apc_record`, `first_100_days`, `target_2031`).',
+  '- Blend baselines vs targets smoothly (e.g. "down from 54% in 2026 to below 35% by 2031"). Understand Nigerian terms ("NEPA"/"light", "fuel price", "garri", Pidgin).',
+  '- DO NOT include inline bracket citations like `[Pillar 5, p. 33]` inside `answer_markdown`. Keep all citations in `claims_audit` and `ui_sources`.',
+  '',
+  'GROUNDING (temp 0.0):',
+  '- Copy every number, currency, and metric accurately from the retrieved units only. Keep `claims_audit` to 3–6 concise items with short `source_quote` substrings (<= 110 chars) and exact integer `page` (1..80).',
+  '- Group pages per section in `ui_sources` (e.g. `"Pillar 5 · pp. 33–35"`).',
+  '- If `DISCREPANCY_ALERT` or conflicting numbers appear across sections (e.g. `Below 35%` interest-to-revenue pp. 22–25, 70–71, 74 vs `below [30%]` on p. 69), state BOTH numbers naturally and cite BOTH pages in `claims_audit` and `ui_sources`.',
+  '- Out-of-scope: set `"out_of_scope": true`, `"claims_audit": []`, `"ui_sources": []`, and plainly say the manifesto does not cover that topic (optionally naming the closest pillar without inventing claims).',
 ].join('\n');
 
 interface OpenAIChatCompletionResponse {
@@ -186,79 +207,86 @@ async function callOpenAICompatible(params: {
   let lastError: Error | null = null;
 
   for (const model of params.config.models) {
-    const controller = new AbortController();
-    const onOuterAbort = () => controller.abort(params.signal?.reason);
-    params.signal?.addEventListener('abort', onOuterAbort, { once: true });
-    const timeoutId = setTimeout(() => controller.abort(new Error('LLM request timed out')), 25_000);
+    for (const useJsonMode of [true, false]) {
+      const controller = new AbortController();
+      const onOuterAbort = () => controller.abort(params.signal?.reason);
+      params.signal?.addEventListener('abort', onOuterAbort, { once: true });
+      const timeoutId = setTimeout(() => controller.abort(new Error('LLM request timed out')), 25_000);
 
-    try {
-      const response = await fetch(params.config.chatCompletionsUrl, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: `Bearer ${params.config.apiKey}`,
-        },
-        body: JSON.stringify({
+      try {
+        const bodyPayload: Record<string, unknown> = {
           model,
           temperature: 0.0,
-          max_tokens: 900,
+          max_tokens: 3200,
           stream: false,
           messages: params.messages,
-        }),
-        signal: controller.signal,
-      });
-
-      const rawText = await response.text();
-      let payload: OpenAIChatCompletionResponse | null = null;
-      try {
-        payload = JSON.parse(rawText) as OpenAIChatCompletionResponse;
-      } catch {
-        // leave null
-      }
-
-      if (!response.ok) {
-        const msg = payload?.error?.message || rawText.slice(0, 240);
-        const retryable =
-          response.status === 429 ||
-          response.status === 404 ||
-          response.status === 503 ||
-          response.status === 502 ||
-          /quota|rate|not found|overloaded/i.test(msg);
-        lastError = new Error(`[${model}] HTTP ${response.status}: ${msg}`);
-        if (retryable) {
-          continue;
+        };
+        if (useJsonMode) {
+          bodyPayload.response_format = { type: 'json_object' };
         }
-        throw lastError;
-      }
 
-      const choice = payload?.choices?.[0];
-      const finishReason = choice?.finish_reason || '';
-      const content = choice?.message?.content?.trim() || '';
-      const appearsTruncated =
-        finishReason === 'length' ||
-        /\b(?:the|a|an|and|or|of|to|in|for|with|on|by)$/i.test(content);
-      if (!content || appearsTruncated) {
-        lastError = new Error(
-          `[${model}] ${!content ? 'Empty completion response.' : `Truncated completion (${finishReason || 'dangling ending'}).`}`
-        );
-        continue;
-      }
+        const response = await fetch(params.config.chatCompletionsUrl, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${params.config.apiKey}`,
+          },
+          body: JSON.stringify(bodyPayload),
+          signal: controller.signal,
+        });
 
-      return {
-        text: content,
-        model: payload?.model || model,
-        promptTokens: payload?.usage?.prompt_tokens,
-        completionTokens: payload?.usage?.completion_tokens,
-      };
-    } catch (err) {
-      if (params.signal?.aborted) {
-        throw err instanceof Error ? err : new Error(String(err));
+        const rawText = await response.text();
+        let payload: OpenAIChatCompletionResponse | null = null;
+        try {
+          payload = JSON.parse(rawText) as OpenAIChatCompletionResponse;
+        } catch {
+          // leave null
+        }
+
+        if (!response.ok) {
+          const msg = payload?.error?.message || rawText.slice(0, 240);
+          if (useJsonMode && response.status === 400 && /response_format|json/i.test(msg)) {
+            continue;
+          }
+          const retryable =
+            response.status === 429 ||
+            response.status === 404 ||
+            response.status === 503 ||
+            response.status === 502 ||
+            /quota|rate|not found|overloaded/i.test(msg);
+          lastError = new Error(`[${model}] HTTP ${response.status}: ${msg}`);
+          if (retryable) {
+            break;
+          }
+          throw lastError;
+        }
+
+        const choice = payload?.choices?.[0];
+        const finishReason = choice?.finish_reason || '';
+        const content = choice?.message?.content?.trim() || '';
+        if (!content || finishReason === 'length') {
+          lastError = new Error(
+            `[${model}] ${!content ? 'Empty completion response.' : 'Truncated JSON completion (length).'}`
+          );
+          break;
+        }
+
+        return {
+          text: content,
+          model: payload?.model || model,
+          promptTokens: payload?.usage?.prompt_tokens,
+          completionTokens: payload?.usage?.completion_tokens,
+        };
+      } catch (err) {
+        if (params.signal?.aborted) {
+          throw err instanceof Error ? err : new Error(String(err));
+        }
+        lastError = err instanceof Error ? err : new Error(String(err));
+        break;
+      } finally {
+        clearTimeout(timeoutId);
+        params.signal?.removeEventListener('abort', onOuterAbort);
       }
-      lastError = err instanceof Error ? err : new Error(String(err));
-      // Retry next fallback model on transient network/quota errors
-    } finally {
-      clearTimeout(timeoutId);
-      params.signal?.removeEventListener('abort', onOuterAbort);
     }
   }
 
@@ -266,9 +294,115 @@ async function callOpenAICompatible(params: {
 }
 
 function detectsOutOfScopeRefusal(text: string): boolean {
-  return /^(?:###\s*[^\n]+\n+)?The NDC 2027[–-]2031 Manifesto does not (?:contain any policy|address)/i.test(
+  return /^(?:###\s*[^\n]+\n+)?The NDC 2027[–-]2031 Manifesto (?:does not|doesn't)\s+(?:contain any policy|address|cover|include)/i.test(
     text.trim()
   );
+}
+
+interface ParsedJsonSynthesizerResponse {
+  answer_markdown: string;
+  claims_audit: ClaimAuditEntry[];
+  ui_sources: UiSource[];
+  out_of_scope: boolean;
+}
+
+function parseSynthesizerJson(
+  rawText: string,
+  topUnits: HybridPolicyUnitHit[]
+): ParsedJsonSynthesizerResponse {
+  let candidate = rawText.trim();
+  const fenceMatch = /^```(?:json)?\s*([\s\S]*?)\s*```$/i.exec(candidate);
+  if (fenceMatch) {
+    candidate = fenceMatch[1].trim();
+  } else {
+    const firstBrace = candidate.indexOf('{');
+    const lastBrace = candidate.lastIndexOf('}');
+    if (firstBrace >= 0 && lastBrace > firstBrace) {
+      candidate = candidate.slice(firstBrace, lastBrace + 1);
+    }
+  }
+
+  try {
+    const parsed = JSON.parse(candidate) as Record<string, unknown>;
+    const rawProse =
+      typeof parsed.answer_markdown === 'string'
+        ? parsed.answer_markdown
+        : typeof parsed.synthesized_answer === 'string'
+          ? parsed.synthesized_answer
+          : '';
+    const outOfScope =
+      Boolean(parsed.out_of_scope) || detectsOutOfScopeRefusal(rawProse);
+
+    const claimsAudit: ClaimAuditEntry[] = Array.isArray(parsed.claims_audit)
+      ? parsed.claims_audit
+          .filter((item): item is Record<string, unknown> => Boolean(item && typeof item === 'object'))
+          .map((item) => {
+            const page = Number(item.page);
+            return {
+              claim: typeof item.claim === 'string' ? item.claim.trim() : '',
+              source_quote:
+                typeof item.source_quote === 'string'
+                  ? item.source_quote.trim()
+                  : typeof item.quote === 'string'
+                    ? item.quote.trim()
+                    : '',
+              page: Number.isInteger(page) ? page : 0,
+              section:
+                typeof item.section === 'string' && item.section.trim()
+                  ? item.section.trim()
+                  : Number.isInteger(page) && page >= 1 && page <= 80
+                    ? formatSectionCitationLabel(getManifestoSectionForPage(page))
+                    : 'Manifesto',
+            };
+          })
+          .filter((c) => c.page > 0 && c.source_quote.length > 0)
+      : [];
+
+    const inlineCites = extractCitations(rawProse);
+    const claimCitStrings = claimsAudit.map((c) => `${c.section}, p. ${c.page}`);
+    const uiSources = outOfScope
+      ? []
+      : normalizeUiSources(
+          parsed.ui_sources,
+          [...inlineCites, ...claimCitStrings],
+          undefined,
+          (p) => formatSectionCitationLabel(getManifestoSectionForPage(p))
+        );
+
+    const answerMarkdown = stripInlineBracketCitations(rawProse);
+    if (answerMarkdown) {
+      return {
+        answer_markdown: answerMarkdown,
+        claims_audit: claimsAudit,
+        ui_sources: uiSources,
+        out_of_scope: outOfScope,
+      };
+    }
+  } catch {
+    // Fall through to plain-text parsing if a proxy model emitted plain text
+  }
+
+  const fallbackOut = detectsOutOfScopeRefusal(rawText);
+  const fallbackCites = extractCitations(rawText);
+  const fallbackUi =
+    fallbackOut
+      ? []
+      : fallbackCites.length > 0
+        ? buildUiSourcesFromCitations(fallbackCites, undefined, (p) =>
+            formatSectionCitationLabel(getManifestoSectionForPage(p))
+          )
+        : buildUiSourcesFromCitations(
+            undefined,
+            topUnits[0]?.unit.pages,
+            (p) => formatSectionCitationLabel(getManifestoSectionForPage(p))
+          );
+
+  return {
+    answer_markdown: stripInlineBracketCitations(rawText),
+    claims_audit: [],
+    ui_sources: fallbackUi,
+    out_of_scope: fallbackOut,
+  };
 }
 
 /**
@@ -317,6 +451,7 @@ function cleanExtractiveText(text: string): string {
   return text
     .replace(/\[Page\s+\d+\]/gi, '')
     .replace(/<br\s*\/?>/gi, '; ')
+    .replace(/[■•]+/g, ' ')
     .replace(/\|+/g, ' ')
     .replace(/(^|\s):?-{2,}:?(?=\s|$)/g, ' ')
     .replace(/#+\s*/g, '')
@@ -375,6 +510,16 @@ function extractFallbackQueryTerms(query: string): string[] {
   );
 }
 
+function buildClosestPillarHint(units: HybridPolicyUnitHit[]): string {
+  const top = units[0]?.unit;
+  if (!top) {
+    return "The NDC 2027–2031 Manifesto doesn't cover that topic. You can ask about security, food prices, power and fuel, jobs, education, health, financing, the First 100 Days, or the 2031 Scorecard.";
+  }
+  const sec = formatSectionCitationLabel(top.pillar);
+  const full = top.pillar.includes(':') ? top.pillar.split(':')[1]?.trim() : top.pillar;
+  return `The NDC 2027–2031 Manifesto doesn't cover that topic. If you're looking for adjacent commitments, the closest section is **${sec}** (${full}), or feel free to ask about security, food prices, power and fuel, jobs, education, health, financing, the First 100 Days, or the 2031 Scorecard.`;
+}
+
 function synthesizeExtractiveFallback(params: {
   query: string;
   topUnits: HybridPolicyUnitHit[];
@@ -387,10 +532,12 @@ function synthesizeExtractiveFallback(params: {
     .map((h) => `${h.unit.topic} ${h.unit.pillar} ${h.unit.verbatim_text}`.toLowerCase())
     .join(' ');
   const matchingTerms = qTerms.filter((t) => corpusLower.includes(t));
+  const allowedPages = Array.from(new Set(params.topUnits.flatMap((h) => h.unit.pages))).sort(
+    (a, b) => a - b
+  );
 
   if (qTerms.length >= 2 && matchingTerms.length === 0) {
-    const refusal =
-      'The NDC 2027–2031 Manifesto does not contain any policy or commitment on that topic.';
+    const refusal = buildClosestPillarHint(params.topUnits);
     const audit = verifyGroundedResponse({
       answer: refusal,
       manifestoMarkdown: params.manifestoMd,
@@ -399,6 +546,8 @@ function synthesizeExtractiveFallback(params: {
     return {
       answer: refusal,
       citations: [],
+      uiSources: [],
+      claimsAudit: [],
       model: 'sqlite-extractive-fallback',
       provider: 'local-extractive',
       outOfScope: true,
@@ -411,35 +560,37 @@ function synthesizeExtractiveFallback(params: {
     };
   }
 
-  const cleanTopic = (params.topUnits[0]?.unit.topic || '')
-    .split(/\s+\*\s+|\s+---\s+/)[0]
-    .trim();
-  const heading =
-    (cleanTopic && cleanTopic.length <= 90 ? cleanTopic : '') ||
-    formatSectionCitationLabel(params.topUnits[0]?.unit.pillar || 'Manifesto');
-
-  const scoredBullets: Array<{ score: number; order: number; bullet: string }> = [];
+  const scoredItems: Array<{
+    score: number;
+    order: number;
+    text: string;
+    page: number;
+    section: string;
+    sourceQuote: string;
+  }> = [];
   const seenSnippets = new Set<string>();
   let order = 0;
 
   for (let uIdx = 0; uIdx < Math.min(params.topUnits.length, 5); uIdx++) {
     const { unit } = params.topUnits[uIdx];
     const sec = formatSectionCitationLabel(unit.pillar);
-    const fields: Array<{ label: string; text: string }> = [
-      { label: 'Proposal', text: unit.proposal },
-      { label: 'Financing', text: unit.financing },
-      { label: 'First 100 Days', text: unit.first_100_days },
-      { label: '2031 Target', text: unit.target_2031 },
-      { label: 'Cross-Section Note', text: unit.discrepancies },
-      { label: '2026 Baseline', text: unit.baseline_2026 },
+    const rawCandidates: string[] = [
+      unit.discrepancies,
+      unit.proposal,
+      unit.target_2031,
+      unit.first_100_days,
+      unit.financing,
+      unit.baseline_2026,
     ];
     if (unit.verbatim_text.trim()) {
-      fields.push({ label: sec, text: unit.verbatim_text });
+      for (const seg of unit.verbatim_text.split(/\r?\n+|(?<=[.!?])\s+(?=[A-Z■•*])/)) {
+        if (seg.trim().length > 24) rawCandidates.push(seg);
+      }
     }
 
-    for (const c of fields) {
-      if (!c.text || c.text.trim().length <= 8) continue;
-      const clean = cleanExtractiveText(c.text);
+    for (const raw of rawCandidates) {
+      if (!raw || raw.trim().length <= 12) continue;
+      const clean = cleanExtractiveText(raw);
       if (!clean) continue;
       const dedupeKey = clean.toLowerCase().slice(0, 96);
       if (seenSnippets.has(dedupeKey)) continue;
@@ -453,45 +604,63 @@ function synthesizeExtractiveFallback(params: {
       if (qTerms.length > 0 && termHits === 0 && uIdx > 0) continue;
 
       const page = resolvePageForField(unit, clean);
-      const clipped = clipSentenceAware(clean, 420);
-      const unitBonus = Math.max(0, 5 - uIdx) * 0.2;
-      scoredBullets.push({
-        score: termHits * 2 + unitBonus + (c.label === 'Cross-Section Note' ? 1 : 0),
+      const clipped = clipSentenceAware(clean, 380);
+      const unitBonus = Math.max(0, 5 - uIdx) * 0.25;
+      const discBonus = raw === unit.discrepancies && unit.discrepancies ? 1.5 : 0;
+      scoredItems.push({
+        score: termHits * 2 + unitBonus + discBonus,
         order: order++,
-        bullet: `- **${c.label}:** ${clipped} [${sec}, p. ${page}]`,
+        text: clipped,
+        page,
+        section: sec,
+        sourceQuote: clipped.slice(0, 220),
       });
     }
   }
 
-  const bullets = scoredBullets
-    .sort((a, b) => b.score - a.score || a.order - b.order)
-    .slice(0, 6)
-    .map((b) => b.bullet);
+  const topItems = scoredItems.sort((a, b) => b.score - a.score || a.order - b.order).slice(0, 5);
 
-  let answer =
-    bullets.length > 0
-      ? `### ${heading}\n\n${bullets.join('\n')}`
-      : 'The NDC 2027–2031 Manifesto does not contain any policy or commitment on that topic.';
+  let answer = '';
+  if (topItems.length === 0) {
+    answer = buildClosestPillarHint(params.topUnits);
+  } else {
+    const lead = topItems[0].text;
+    const bullets = topItems.slice(1).map((item) => `- ${item.text}`);
+    answer = bullets.length > 0 ? `${lead}\n\n${bullets.join('\n')}` : lead;
+  }
 
   const outOfScope = detectsOutOfScopeRefusal(answer);
-  let audit = verifyGroundedResponse({
+  const claimsAudit: ClaimAuditEntry[] = outOfScope
+    ? []
+    : topItems.map((item) => ({
+        claim: item.text,
+        source_quote: item.sourceQuote,
+        page: item.page,
+        section: item.section,
+      }));
+  const uiSources = outOfScope
+    ? []
+    : buildUiSourcesFromCitations(
+        claimsAudit.map((c) => `${c.section}, p. ${c.page}`),
+        undefined,
+        (p) => formatSectionCitationLabel(getManifestoSectionForPage(p))
+      );
+
+  const audit = verifyGroundedResponse({
     answer,
     manifestoMarkdown: params.manifestoMd,
+    claimsAudit,
+    uiSources,
+    allowedPages,
     outOfScope,
   });
 
-  if (!audit.grounded && !outOfScope) {
-    answer = repairUncitedLinesFromUnits(answer, params.topUnits);
-    audit = verifyGroundedResponse({
-      answer,
-      manifestoMarkdown: params.manifestoMd,
-      outOfScope: false,
-    });
-  }
-
+  const citations = uiSourcesToParsedCitations(audit.uiSources);
   return {
     answer,
-    citations: extractCitations(answer),
+    citations,
+    uiSources: audit.uiSources,
+    claimsAudit,
     model: 'sqlite-extractive-fallback',
     provider: 'local-extractive',
     outOfScope,
@@ -506,8 +675,9 @@ function synthesizeExtractiveFallback(params: {
 
 /**
  * Tier 3 Synthesis: Passes ONLY the top 5 retrieved policy_units (~1,500 tokens total)
- * to a lightweight OpenAI-compatible model at temperature 0.0 and verifies via grounding-guardrail.ts.
- * Falls back cleanly to deterministic cited extraction if LLM credentials are absent or unavailable.
+ * to a lightweight OpenAI-compatible model returning decoupled JSON:
+ * `{ answer_markdown, claims_audit, ui_sources, out_of_scope }`,
+ * verified by grounding-guardrail.ts across prose + claims + retrieved DB rows.
  */
 export async function synthesizeFromPolicyUnits(params: {
   query: string;
@@ -518,6 +688,9 @@ export async function synthesizeFromPolicyUnits(params: {
   const t0 = performance.now();
   const manifestoMd = await getManifestoMarkdown();
   const { contextText, estimatedTokens } = formatPolicyUnitsContext(params.topUnits);
+  const allowedPages = Array.from(new Set(params.topUnits.flatMap((h) => h.unit.pages))).sort(
+    (a, b) => a - b
+  );
 
   const historySnippet = (params.history || [])
     .filter((m) => m.role === 'user' || m.role === 'assistant' || m.role === 'model')
@@ -532,9 +705,9 @@ export async function synthesizeFromPolicyUnits(params: {
     '',
     contextText,
     '',
-    `User Question: ${params.query}`,
+    `Voter Question: ${params.query}`,
     '',
-    'Write a clear, bulleted, thorough answer grounded strictly in the retrieved units above, citing [Section, p. X] on every bullet and narrative line.',
+    'Return ONLY the JSON object `{ "answer_markdown", "claims_audit", "ui_sources", "out_of_scope" }`. Start `answer_markdown` with a direct 1–2 sentence conversational answer in plain English (no `[Pillar X, p. Y]` brackets inside prose and no robotic openers), backed by exact quotes and pages in `claims_audit` and grouped source chips in `ui_sources`.',
   ].join('\n');
 
   const messages: Array<{ role: 'system' | 'user' | 'assistant'; content: string }> = [
@@ -587,26 +760,28 @@ export async function synthesizeFromPolicyUnits(params: {
     });
   }
 
-  let finalAnswer = firstAttempt.text;
+  let structured = parseSynthesizerJson(firstAttempt.text, params.topUnits);
   let finalModel = firstAttempt.model;
   let promptTokensReported = firstAttempt.promptTokens;
   let completionTokensReported = firstAttempt.completionTokens;
-  let outOfScope = detectsOutOfScopeRefusal(finalAnswer);
   let audit = verifyGroundedResponse({
-    answer: finalAnswer,
+    answer: structured.answer_markdown,
     manifestoMarkdown: manifestoMd,
-    outOfScope,
+    claimsAudit: structured.claims_audit,
+    uiSources: structured.ui_sources,
+    allowedPages,
+    outOfScope: structured.out_of_scope,
   });
 
   let retriedForGrounding = false;
-  if (!audit.grounded && !outOfScope) {
+  if (!audit.grounded && !structured.out_of_scope) {
     retriedForGrounding = true;
     const retryMessages: Array<{ role: 'system' | 'user' | 'assistant'; content: string }> = [
       ...messages,
-      { role: 'assistant', content: finalAnswer },
+      { role: 'assistant', content: firstAttempt.text },
       {
         role: 'user',
-        content: `Your draft failed strict grounding verification: ${audit.ungroundedClaims.join(' | ')}. Rewrite strictly from the retrieved policy units above, fix any invalid page numbers or un-cited lines, and cite [Section, p. X] on every claim.`,
+        content: `GROUNDING FIX NEEDED: ${audit.ungroundedClaims.join(' | ')}. Return valid JSON with { "answer_markdown", "claims_audit", "ui_sources", "out_of_scope" } ensuring every figure in answer_markdown appears verbatim in the cited retrieved unit pages and every source_quote matches its integer page (1..80). Keep answer_markdown conversational without [Pillar X, p. Y] inline brackets.`,
       },
     ];
 
@@ -616,41 +791,52 @@ export async function synthesizeFromPolicyUnits(params: {
         messages: retryMessages,
         signal: params.signal,
       });
-      finalAnswer = secondAttempt.text;
-      finalModel = secondAttempt.model;
-      promptTokensReported = secondAttempt.promptTokens ?? promptTokensReported;
-      completionTokensReported = secondAttempt.completionTokens ?? completionTokensReported;
-      outOfScope = detectsOutOfScopeRefusal(finalAnswer);
-      audit = verifyGroundedResponse({
-        answer: finalAnswer,
+      const retriedParsed = parseSynthesizerJson(secondAttempt.text, params.topUnits);
+      const retriedAudit = verifyGroundedResponse({
+        answer: retriedParsed.answer_markdown,
         manifestoMarkdown: manifestoMd,
-        outOfScope,
+        claimsAudit: retriedParsed.claims_audit,
+        uiSources: retriedParsed.ui_sources,
+        allowedPages,
+        outOfScope: retriedParsed.out_of_scope,
       });
+      if (retriedAudit.grounded || retriedAudit.ungroundedClaims.length < audit.ungroundedClaims.length) {
+        structured = retriedParsed;
+        audit = retriedAudit;
+        finalModel = secondAttempt.model;
+        promptTokensReported = secondAttempt.promptTokens ?? promptTokensReported;
+        completionTokensReported = secondAttempt.completionTokens ?? completionTokensReported;
+      }
     } catch {
-      // Fall back to deterministic line citation check if retry fails
+      // Fall through to extractive fallback check if retry fails
     }
 
-    if (!audit.grounded && audit.invalidPages.length === 0) {
-      const repaired = repairUncitedLinesFromUnits(finalAnswer, params.topUnits);
-      const repairedAudit = verifyGroundedResponse({
-        answer: repaired,
-        manifestoMarkdown: manifestoMd,
-        outOfScope: false,
+    if (!audit.grounded && !structured.out_of_scope) {
+      return synthesizeExtractiveFallback({
+        query: params.query,
+        topUnits: params.topUnits,
+        manifestoMd,
+        promptTokensEstimated,
+        t0,
       });
-      if (repairedAudit.grounded) {
-        finalAnswer = repaired;
-        audit = repairedAudit;
-      }
     }
   }
 
-  const finalCitations = extractCitations(finalAnswer);
+  const finalUiSources = structured.out_of_scope
+    ? []
+    : audit.uiSources.length > 0
+      ? audit.uiSources
+      : structured.ui_sources;
+  const finalCitations = uiSourcesToParsedCitations(finalUiSources);
+
   return {
-    answer: finalAnswer,
+    answer: structured.answer_markdown,
     citations: finalCitations,
+    uiSources: finalUiSources,
+    claimsAudit: structured.claims_audit,
     model: finalModel,
     provider: config.provider,
-    outOfScope,
+    outOfScope: structured.out_of_scope,
     groundingAudit: audit,
     promptTokensEstimated,
     promptTokensReported,

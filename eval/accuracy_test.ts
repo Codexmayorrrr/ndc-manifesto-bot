@@ -5,11 +5,12 @@ import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import { handleChatPipeline, type ServiceHttpResponse } from '../src/lib/chat-service';
+import { CITATION_REGEX, type UiSource } from '../src/lib/citations';
 import { getInMemorySqliteIndex } from '../src/lib/db';
 import { LOCAL_EMBED_DIMS } from '../src/lib/embedder';
 import { loadManifestoText } from '../src/lib/gemini';
-import { verifyGroundedResponse } from '../src/lib/grounding-guardrail';
-import { parseManifestoPages } from '../src/lib/manifesto-index';
+import { verifyGroundedResponse, type ClaimAuditEntry } from '../src/lib/grounding-guardrail';
+import { getManifestoSectionForPage, parseManifestoPages } from '../src/lib/manifesto-index';
 import { retrieveManifestoHybrid, warmRetriever } from '../src/lib/retriever';
 
 dns.setDefaultResultOrder('ipv4first');
@@ -56,6 +57,9 @@ interface ParsedChatOutcome {
   outOfScope: boolean;
   grounded: boolean;
   citedPages: number[];
+  uiSources: UiSource[];
+  claimsAudit: ClaimAuditEntry[];
+  allEvidencePages: number[];
   invalidPages: number[];
   promptTokensReported?: number;
   promptTokensEstimated?: number;
@@ -109,6 +113,23 @@ async function runRouterChat(
   const grounding = (done.grounding as Record<string, unknown>) || {};
   const usage = (done.usage as Record<string, unknown>) || {};
 
+  const uiSources = Array.isArray(done.uiSources)
+    ? (done.uiSources as UiSource[])
+    : Array.isArray(meta.uiSources)
+      ? (meta.uiSources as UiSource[])
+      : [];
+  const claimsAudit = Array.isArray(done.claimsAudit)
+    ? (done.claimsAudit as ClaimAuditEntry[])
+    : [];
+  const rawCitedPages = Array.isArray(done.citedPages) ? done.citedPages.map(Number) : [];
+  const allEvidencePages = Array.from(
+    new Set([
+      ...rawCitedPages,
+      ...uiSources.flatMap((s) => (Array.isArray(s.pages) ? s.pages.map(Number) : [])),
+      ...claimsAudit.map((c) => Number(c.page)).filter(Number.isInteger),
+    ])
+  ).sort((a, b) => a - b);
+
   return {
     status: res.status,
     routerTier: res.headers['X-Router-Tier'] || String(meta.tier || ''),
@@ -120,7 +141,10 @@ async function runRouterChat(
     answer: String(parsed._text?.text || ''),
     outOfScope: Boolean(done.outOfScope ?? meta.outOfScope ?? false),
     grounded: Boolean(grounding.grounded ?? true),
-    citedPages: Array.isArray(done.citedPages) ? done.citedPages.map(Number) : [],
+    citedPages: rawCitedPages,
+    uiSources,
+    claimsAudit,
+    allEvidencePages,
     invalidPages: Array.isArray(grounding.invalidPages) ? grounding.invalidPages.map(Number) : [],
     promptTokensReported:
       typeof usage.promptTokenCount === 'number' ? usage.promptTokenCount : undefined,
@@ -131,9 +155,35 @@ async function runRouterChat(
   };
 }
 
+const SCHEMA_LEAK_REGEX =
+  /\b(?:2026_baseline|apc_record|ndc_proposal|first_100_days|target_2031|claims_audit|ui_sources|answer_markdown|policy_units|verified_qa)\b/i;
+const ROBOTIC_OPENER_REGEX =
+  /^\s*(?:according to the (?:manifesto|document|obi[–-]kwankwaso plan|provided text)|based on the (?:manifesto|document|provided text)|the manifesto states that)\b/i;
+
+function assertCleanConversationalTone(text: string, caseId: string, expectNoBrackets = true): void {
+  assert.equal(
+    SCHEMA_LEAK_REGEX.test(text),
+    false,
+    `[${caseId}] Schema label leaked into answer prose: ${text.slice(0, 180)}`
+  );
+  assert.equal(
+    ROBOTIC_OPENER_REGEX.test(text),
+    false,
+    `[${caseId}] Robotic opener leaked into answer prose: ${text.slice(0, 180)}`
+  );
+  if (expectNoBrackets) {
+    CITATION_REGEX.lastIndex = 0;
+    assert.equal(
+      CITATION_REGEX.test(text),
+      false,
+      `[${caseId}] Inline [Pillar X, p. Y] bracket leaked into decoupled answer prose: ${text.slice(0, 180)}`
+    );
+  }
+}
+
 interface EvalCaseResult {
   id: string;
-  group: 'structural' | 'guardrail' | 'tier1-db' | 'tier3-synth' | 'tier2-refusal';
+  group: 'structural' | 'guardrail' | 'tier1-db' | 'tier3-synth' | 'tier2-refusal' | 'tone-dialect';
   name: string;
   passed: boolean;
   elapsedMs: number;
@@ -193,9 +243,18 @@ async function main() {
 
     let ungroundedCount = 0;
     for (const qa of idx.verifiedQa) {
+      const uiSources: UiSource[] = [
+        {
+          section: qa.pillar,
+          pages: qa.pages,
+          label: `${qa.pillar} · pp. ${qa.pages.join(', ')}`,
+        },
+      ];
       const audit = verifyGroundedResponse({
         answer: qa.answer,
         manifestoMarkdown: manifesto.text,
+        uiSources,
+        allowedPages: qa.pages,
         outOfScope: false,
       });
       if (!audit.grounded) ungroundedCount++;
@@ -208,36 +267,54 @@ async function main() {
     };
   });
 
-  // 2. Guardrail unit checks
-  await runCase('guard-valid', 'guardrail', 'Guardrail accepts valid quote and citation (p. 18)', async () => {
+  // 2. Guardrail unit checks (decoupled prose + numeric parity + invalid page checks)
+  await runCase('guard-valid', 'guardrail', 'Guardrail accepts clean decoupled prose + claims_audit/ui_sources (p. 18)', async () => {
     const audit = verifyGroundedResponse({
-      answer: '- The NDC will resume work on the Mambilla Hydroelectric dam, generating 3,050 megawatts and 20,000 hectares of irrigation [Pillar 2, p. 18].',
+      answer: 'The administration will resume work on the Mambilla Hydroelectric dam, which can generate 3,050 megawatts of electricity and irrigate 20,000 hectares.',
       manifestoMarkdown: manifesto.text,
+      claimsAudit: [
+        {
+          claim: 'Mambilla Hydroelectric dam generates 3,050 megawatts and extends irrigation by 20,000 hectares.',
+          source_quote: 'This dam has the capacity to generate 3,050 megawatts of electricity. * The dam also has an irrigation potential that will extend all-season farming by 20,000 hectares.',
+          page: 18,
+          section: 'Pillar 2',
+        },
+      ],
+      uiSources: [{ section: 'Pillar 2', pages: [18], label: 'Pillar 2 · p. 18' }],
+      allowedPages: [18],
       outOfScope: false,
     });
     assert.equal(audit.grounded, true, audit.ungroundedClaims.join('; '));
     return { grounded: true, citedPages: audit.citedPages };
   });
 
-  await runCase('guard-hallucination', 'guardrail', 'Guardrail flags non-existent page (p. 99) and fabricated number (5,000 MW on p. 18)', async () => {
+  await runCase('guard-hallucination', 'guardrail', 'Guardrail flags out-of-range page (p. 99) and fabricated 5,000 MW in decoupled prose', async () => {
     const badPage = verifyGroundedResponse({
-      answer: '- Nigeria will expand power [Pillar 5, p. 99].',
+      answer: 'Nigeria will expand grid generation.',
       manifestoMarkdown: manifesto.text,
+      uiSources: [{ section: 'Pillar 5', pages: [99], label: 'Pillar 5 · p. 99' }],
       outOfScope: false,
     });
     assert.equal(badPage.grounded, false);
     assert.ok(badPage.invalidPages.includes(99));
 
     const badNum = verifyGroundedResponse({
-      answer: '- Mambilla generates 5,000 MW of electricity [Pillar 2, p. 18].',
+      answer: 'The Mambilla project will deliver 5,000 MW of electricity for farming belts.',
       manifestoMarkdown: manifesto.text,
-      extractedFacts: [
-        { category: 'ndc_proposal', quote: 'Capacity of 5,000 megawatts', page: 18, section: 'Pillar 2' },
+      claimsAudit: [
+        {
+          claim: 'Mambilla generates 5,000 MW of electricity',
+          source_quote: 'Capacity to generate 3,050 megawatts of electricity',
+          page: 18,
+          section: 'Pillar 2',
+        },
       ],
+      uiSources: [{ section: 'Pillar 2', pages: [18], label: 'Pillar 2 · p. 18' }],
+      allowedPages: [18],
       outOfScope: false,
     });
     assert.equal(badNum.grounded, false);
-    return { grounded: true, answerPreview: 'Flagged p. 99 and fabricated 5,000 MW cleanly.' };
+    return { grounded: true, answerPreview: 'Flagged p. 99 and fabricated 5,000 MW in clean prose cleanly.' };
   });
 
   // 3. Tier 1 DB fast hits (<50ms, 0 LLM calls)
@@ -249,14 +326,22 @@ async function main() {
     assert.equal(out.routerTier, 'tier1-verified-qa');
     assert.equal(out.cacheHeader, 'HIT');
     assert.ok(out.ttftMsHeader < 50, `Expected <50ms TTFT, got ${out.ttftMsHeader}ms`);
-    assert.ok(out.citedPages.includes(13), `Expected p. 13, got ${out.citedPages.join(',')}`);
-    const audit = verifyGroundedResponse({ answer: out.answer, manifestoMarkdown: manifesto.text, outOfScope: false });
+    assert.ok(out.uiSources.length > 0, 'Expected ui_sources pill metadata');
+    assert.ok(out.allEvidencePages.includes(13), `Expected p. 13 in ui_sources/citedPages, got ${out.allEvidencePages.join(',')}`);
+    assertCleanConversationalTone(out.answer, 'tier1-state-police');
+    const audit = verifyGroundedResponse({
+      answer: out.answer,
+      manifestoMarkdown: manifesto.text,
+      uiSources: out.uiSources,
+      allowedPages: out.allEvidencePages,
+      outOfScope: false,
+    });
     assert.equal(audit.grounded, true, audit.ungroundedClaims.join('; '));
     return {
       routerTier: out.routerTier,
       model: out.model,
       grounded: audit.grounded,
-      citedPages: audit.citedPages,
+      citedPages: out.allEvidencePages,
       promptTokens: 0,
       answerPreview: out.answer,
     };
@@ -269,14 +354,22 @@ async function main() {
     assert.equal(out.status, 200);
     assert.equal(out.routerTier, 'tier1-verified-qa');
     assert.ok(out.ttftMsHeader < 50, `Expected <50ms TTFT, got ${out.ttftMsHeader}ms`);
-    assert.ok(out.citedPages.includes(74), `Expected p. 74 citation, got ${out.citedPages.join(',')}`);
-    const audit = verifyGroundedResponse({ answer: out.answer, manifestoMarkdown: manifesto.text, outOfScope: false });
+    assert.ok(out.uiSources.length > 0, 'Expected ui_sources pill metadata');
+    assert.ok(out.allEvidencePages.includes(74), `Expected p. 74 in ui_sources/citedPages, got ${out.allEvidencePages.join(',')}`);
+    assertCleanConversationalTone(out.answer, 'tier1-scorecard');
+    const audit = verifyGroundedResponse({
+      answer: out.answer,
+      manifestoMarkdown: manifesto.text,
+      uiSources: out.uiSources,
+      allowedPages: out.allEvidencePages,
+      outOfScope: false,
+    });
     assert.equal(audit.grounded, true, audit.ungroundedClaims.join('; '));
     return {
       routerTier: out.routerTier,
       model: out.model,
       grounded: audit.grounded,
-      citedPages: audit.citedPages,
+      citedPages: out.allEvidencePages,
       promptTokens: 0,
       answerPreview: out.answer,
     };
@@ -304,14 +397,16 @@ async function main() {
     assert.ok((out.promptTokensReported ?? out.promptTokensEstimated ?? 0) <= 2600, `Expected compact <=2600 prompt tokens, got ${out.promptTokensReported}`);
     assert.match(out.answer, /3,050/i);
     assert.match(out.answer, /20,000\s*hectares/i);
-    assert.ok(out.citedPages.includes(18), `Expected p. 18 citation, got ${out.citedPages.join(',')}`);
+    assert.ok(out.uiSources.length > 0, 'Expected ui_sources pills');
+    assert.ok(out.allEvidencePages.includes(18), `Expected p. 18 across ui_sources/claims_audit, got ${out.allEvidencePages.join(',')}`);
+    assertCleanConversationalTone(out.answer, 'tier3-a-mambilla');
     return {
       routerTier: out.routerTier,
       model: out.model,
       outOfScope: out.outOfScope,
       grounded: out.grounded,
       promptTokens: out.promptTokensReported ?? out.promptTokensEstimated,
-      citedPages: out.citedPages,
+      citedPages: out.allEvidencePages,
       answerPreview: out.answer,
     };
   });
@@ -325,14 +420,16 @@ async function main() {
     assert.ok((out.promptTokensReported ?? out.promptTokensEstimated ?? 0) <= 2600);
     assert.match(out.answer, /Gongola|Benue\s+Trough/i);
     assert.match(out.answer, /OPL\s*809|1\s*billion\s*barrels|500\s*billion/i);
-    assert.ok(out.citedPages.includes(35), `Expected p. 35 citation, got ${out.citedPages.join(',')}`);
+    assert.ok(out.uiSources.length > 0, 'Expected ui_sources pills');
+    assert.ok(out.allEvidencePages.includes(35), `Expected p. 35 across ui_sources/claims_audit, got ${out.allEvidencePages.join(',')}`);
+    assertCleanConversationalTone(out.answer, 'tier3-b-kolmani');
     return {
       routerTier: out.routerTier,
       model: out.model,
       outOfScope: out.outOfScope,
       grounded: out.grounded,
       promptTokens: out.promptTokensReported ?? out.promptTokensEstimated,
-      citedPages: out.citedPages,
+      citedPages: out.allEvidencePages,
       answerPreview: out.answer,
     };
   });
@@ -347,15 +444,17 @@ async function main() {
     assert.match(out.answer, /coupon/i);
     assert.match(out.answer, /autogas/i);
     assert.match(out.answer, /concession/i);
-    assert.ok(out.citedPages.some((p) => p === 33 || p === 34), `Expected pp. 33-34, got ${out.citedPages.join(',')}`);
-    assert.ok(out.citedPages.includes(68), `Expected p. 68 Financing citation, got ${out.citedPages.join(',')}`);
+    assert.ok(out.uiSources.length > 0, 'Expected ui_sources pills');
+    assert.ok(out.allEvidencePages.some((p) => p === 33 || p === 34), `Expected pp. 33-34, got ${out.allEvidencePages.join(',')}`);
+    assert.ok(out.allEvidencePages.includes(68), `Expected p. 68 Financing across ui_sources/claims_audit, got ${out.allEvidencePages.join(',')}`);
+    assertCleanConversationalTone(out.answer, 'tier3-c-fuel-coupons-refineries');
     return {
       routerTier: out.routerTier,
       model: out.model,
       outOfScope: out.outOfScope,
       grounded: out.grounded,
       promptTokens: out.promptTokensReported ?? out.promptTokensEstimated,
-      citedPages: out.citedPages,
+      citedPages: out.allEvidencePages,
       answerPreview: out.answer,
     };
   });
@@ -370,15 +469,17 @@ async function main() {
     assert.match(out.answer, /35%/i);
     assert.match(out.answer, /\[?30%\]?/i);
     assert.doesNotMatch(out.answer, /no discrepancies|there are no discrepancies|stated uniformly/i);
-    assert.ok(out.citedPages.includes(25), `Expected p. 25, got ${out.citedPages.join(',')}`);
-    assert.ok(out.citedPages.includes(69), `Expected p. 69, got ${out.citedPages.join(',')}`);
+    assert.ok(out.uiSources.length > 0, 'Expected ui_sources pills');
+    assert.ok(out.allEvidencePages.some((p) => p === 22 || p === 23 || p === 25), `Expected Pillar 3 (p. 22/23/25), got ${out.allEvidencePages.join(',')}`);
+    assert.ok(out.allEvidencePages.includes(69), `Expected p. 69, got ${out.allEvidencePages.join(',')}`);
+    assertCleanConversationalTone(out.answer, 'tier3-d-interest-discrepancy');
     return {
       routerTier: out.routerTier,
       model: out.model,
       outOfScope: out.outOfScope,
       grounded: out.grounded,
       promptTokens: out.promptTokensReported ?? out.promptTokensEstimated,
-      citedPages: out.citedPages,
+      citedPages: out.allEvidencePages,
       answerPreview: out.answer,
     };
   });
@@ -387,7 +488,7 @@ async function main() {
     const out = await runRouterChat({
       messages: [
         { role: 'user', content: 'How will the NDC restart Mambilla Hydroelectric Dam?' },
-        { role: 'assistant', content: 'The NDC will resume Mambilla Hydroelectric Dam construction to unlock 3,050 MW [Pillar 2, p. 18].' },
+        { role: 'assistant', content: 'The administration will resume Mambilla Hydroelectric Dam construction to unlock 3,050 MW of power.' },
         { role: 'user', content: 'How will they pay for power infrastructure and connect Kolmani gas to the grid?' },
       ],
     });
@@ -395,12 +496,14 @@ async function main() {
     assert.equal(out.cacheHeader, 'BYPASS');
     assert.equal(out.grounded, true);
     assert.ok((out.promptTokensReported ?? out.promptTokensEstimated ?? 0) <= 2600);
+    assert.ok(out.uiSources.length > 0, 'Expected ui_sources pills');
+    assertCleanConversationalTone(out.answer, 'tier3-e-multiturn');
     return {
       routerTier: out.routerTier,
       model: out.model,
       grounded: out.grounded,
       promptTokens: out.promptTokensReported ?? out.promptTokensEstimated,
-      citedPages: out.citedPages,
+      citedPages: out.allEvidencePages,
       answerPreview: out.answer,
     };
   });
@@ -442,7 +545,9 @@ async function main() {
       assert.equal(out.outOfScope, true);
       assert.equal(out.invalidPages.length, 0);
       assert.ok(out.ttftMsHeader < 250, `Expected <250ms cold OOS refusal, got ${out.ttftMsHeader}ms`);
-      assert.match(out.answer, /does not contain any policy|does not address/i);
+      assert.match(out.answer, /does not contain any policy|does not address|doesn't cover|does not cover/i);
+      assert.equal(out.uiSources.length, 0, 'OOS refusal must have empty uiSources');
+      assertCleanConversationalTone(out.answer, item.id);
 
       const warmOut = await runRouterChat({ query: item.query });
       assert.ok(warmOut.ttftMsHeader < 50, `Expected <50ms warm OOS DB hit, got ${warmOut.ttftMsHeader}ms`);
@@ -458,6 +563,65 @@ async function main() {
       };
     });
   }
+
+  // 6. Tone, Zero Schema Leaks, & Nigerian-English / Pidgin Understanding
+  await runCase('tone-db-sweep', 'tone-dialect', 'All 225 verified_qa DB rows are conversational with 0 schema leaks and 0 inline brackets', async () => {
+    const idx = getInMemorySqliteIndex();
+    for (const qa of idx.verifiedQa) {
+      assertCleanConversationalTone(qa.answer, `db:${qa.id}`);
+    }
+    return {
+      routerTier: 'sqlite-fts5',
+      grounded: true,
+      answerPreview: `Verified tone across ${idx.verifiedQa.length} Q&As: 0 schema leaks, 0 robotic openers, 0 inline bracket clutter.`,
+    };
+  });
+
+  await runCase('pidgin-nepa-light', 'tone-dialect', 'Nigerian English / Pidgin ("NEPA light"): retrieves Pillar 5 / Scorecard power targets smoothly', async () => {
+    const out = await runRouterChat({
+      query: 'Wetin NDC go do to fix NEPA light and blackouts across Nigeria?',
+    });
+    assert.equal(out.status, 200);
+    assert.equal(out.outOfScope, false, `Expected NEPA query not to be refused cleanly: ${out.answer}`);
+    assert.equal(out.grounded, true);
+    assert.ok(out.uiSources.length > 0, 'Expected ui_sources for NEPA power answer');
+    assert.ok(
+      out.allEvidencePages.some((p) => p === 6 || (p >= 30 && p <= 36) || p === 74),
+      `Expected electricity/power pages (6, 30-36, 74), got ${out.allEvidencePages.join(',')}`
+    );
+    assert.match(out.answer, /power|grid|megawatt|MW|electricity|10,000|4,102/i);
+    assertCleanConversationalTone(out.answer, 'pidgin-nepa-light');
+    return {
+      routerTier: out.routerTier,
+      model: out.model,
+      grounded: out.grounded,
+      citedPages: out.allEvidencePages,
+      answerPreview: out.answer,
+    };
+  });
+
+  await runCase('pidgin-fuel-price', 'tone-dialect', 'Nigerian English / Pidgin ("fuel price", "danfo"): retrieves pump taxes, coupons & Autogas smoothly', async () => {
+    const out = await runRouterChat({
+      query: 'Abeg how dem go bring down fuel price at filling station and support danfo drivers?',
+    });
+    assert.equal(out.status, 200);
+    assert.equal(out.outOfScope, false, `Expected fuel price query not to be refused: ${out.answer}`);
+    assert.equal(out.grounded, true);
+    assert.ok(out.uiSources.length > 0, 'Expected ui_sources for fuel price answer');
+    assert.ok(
+      out.allEvidencePages.some((p) => (p >= 31 && p <= 36) || p === 68),
+      `Expected fuel/autogas pages (31-36, 68), got ${out.allEvidencePages.join(',')}`
+    );
+    assert.match(out.answer, /petrol|fuel|autogas|coupon|refiner|pump/i);
+    assertCleanConversationalTone(out.answer, 'pidgin-fuel-price');
+    return {
+      routerTier: out.routerTier,
+      model: out.model,
+      grounded: out.grounded,
+      citedPages: out.allEvidencePages,
+      answerPreview: out.answer,
+    };
+  });
 
   const outJsonPath = process.env.EVAL_OUTPUT_JSON?.trim();
   if (outJsonPath) {

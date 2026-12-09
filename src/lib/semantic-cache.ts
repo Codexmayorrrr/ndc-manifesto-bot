@@ -1,6 +1,6 @@
 import crypto from 'node:crypto';
 import { Index } from '@upstash/vector';
-import { normalizeCitations, type ParsedCitation } from './citations';
+import { normalizeCitations, normalizeUiSources, type ParsedCitation } from './citations';
 import { verifyGroundedResponse, type GroundingAuditResult } from './grounding-guardrail';
 import { postJsonHttp } from './http-pool';
 import {
@@ -360,11 +360,13 @@ export async function lookupSemanticCache(
     }
 
     const citations = normalizeCitations(meta?.citations, answer);
+    const uiSources = normalizeUiSources(undefined, citations);
     const manifesto = await loadManifestoText();
     if (manifesto) {
       const guard = verifyGroundedResponse({
         answer,
         manifestoMarkdown: manifesto.text,
+        uiSources,
         outOfScope: false,
       });
       if (!guard.grounded) {

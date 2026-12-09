@@ -1,5 +1,6 @@
 import {
   cosineSimilarity,
+  expandColloquialNigerianQuery,
   extractSearchTerms,
   getInMemorySqliteIndex,
   isPostgresMode,
@@ -81,7 +82,8 @@ function getCorpusCache(index: InMemorySqliteIndex) {
  * measures topic overlap rather than adversarial prompt framing.
  */
 export function stripManifestoMetaFraming(query: string): string {
-  const stripped = query
+  const expanded = expandColloquialNigerianQuery(query);
+  const stripped = expanded
     .replace(
       /\b(?:does|what|how|which|will|do|are|is)\s+(?:the\s+)?(?:ndc|obi[–-]kwankwaso|2027[–-]2031|manifesto)\b/gi,
       ' '
@@ -89,7 +91,7 @@ export function stripManifestoMetaFraming(query: string): string {
     .replace(/\b(?:ndc|2027[–-]2031|manifesto|nigerian?)\b/gi, ' ')
     .replace(/\s+/g, ' ')
     .trim();
-  return stripped || query.trim();
+  return stripped || expanded.trim() || query.trim();
 }
 
 export function getVerifiedQaThreshold(): number {

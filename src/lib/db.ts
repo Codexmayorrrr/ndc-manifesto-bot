@@ -53,7 +53,35 @@ const STOPWORDS = new Set([
   'ndc', 'manifesto', 'nigeria', 'nigerian', 'nigerians', 'government', 'plan', 'policy',
   'policies', 'proposal', 'proposals', 'propose', 'commit', 'commitment', 'commitments',
   'target', 'targets', 'does', 'say', 'tell', 'explain', 'detail', 'describe', 'list',
+  'wetin', 'dem', 'dey', 'wey', 'abeg', 'una', 'shey', 'abi', 'wan', 'don', 'jare',
 ]);
+
+/**
+ * Expands everyday Nigerian English & Pidgin civic phrases (e.g. "NEPA", "blackout", "fuel price",
+ * "garri", "danfo", "japa") into manifesto-native search concepts while stripping Pidgin particles.
+ */
+export function expandColloquialNigerianQuery(query: string): string {
+  let normalized = query
+    .replace(/\b(?:up\s+nepa|nepa\s+light|nepa|phcn|tcn)\b/gi, 'electricity power grid megawatts DisCos 10,000 MW')
+    .replace(/\b(?:blackouts?|power\s+failures?|no\s+light|steady\s+light|constant\s+light|fix\s+light|give\s+light)\b/gi, 'electricity power grid collapse megawatts')
+    .replace(/\b(?:fuel\s+price|pump\s+price|petrol\s+price|filling\s+stations?|fuel\s+subsidy|pms|diesel\s+price)\b/gi, 'petrol fuel pump price refinery subsidy autogas coupon')
+    .replace(/\bgarri\b/gi, 'food inflation agriculture farming prices')
+    .replace(/\b(?:food\s+cost|food\s+price|market\s+price)\b/gi, 'food inflation agriculture prices')
+    .replace(/\b(?:danfo|okada|keke)\b/gi, 'Autogas CNG transport vehicles')
+    .replace(/\b(?:japa|brain\s+drain)\b/gi, 'emigration youth jobs doctors skills')
+    .replace(/\b(?:governor\s+boys|political\s+thugs)\b/gi, 'state policing safeguards governor abuse')
+    .replace(/\bwetin\b/gi, 'what')
+    .replace(/\b(?:no\s+go)\b/gi, 'will not')
+    .replace(/\b(?:go\s+do|go\s+fit)\b/gi, 'will do')
+    .replace(/\b(?:go\s+make|make\s+e)\b/gi, 'will make')
+    .replace(/\bgo\b/gi, 'will')
+    .replace(/\b(?:dem|una|dey|wey|abeg|shey|abi|jare|wahala)\b/gi, ' ');
+
+  if (/\blight\b/i.test(query) && !/\bweight|tax|touch|rail|nepa|blackout|steady|constant|fix\b/i.test(query)) {
+    normalized = `${normalized} electricity power grid megawatts`;
+  }
+  return normalized.replace(/\s+/g, ' ').trim();
+}
 
 export function getDbPath(): string {
   return process.env.NDC_DB_PATH?.trim() || path.join(process.cwd(), 'data', 'ndc_manifesto.db');

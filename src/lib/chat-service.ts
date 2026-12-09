@@ -1,7 +1,12 @@
 import crypto from 'node:crypto';
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import { extractCitations } from './citations';
+import {
+  buildUiSourcesFromCitations,
+  extractCitations,
+  stripInlineBracketCitations,
+  uiSourcesToParsedCitations,
+} from './citations';
 import { getDbPath, getInMemorySqliteIndex, isPostgresMode } from './db';
 import { getLastEmbedderError, isEmbedderWarmed, LOCAL_EMBED_MODEL_ID } from './embedder';
 import { loadManifestoText, refreshOrRotateContextCache, type ChatTurnInput } from './gemini';
@@ -618,7 +623,16 @@ export async function handleChatPipeline(params: {
   // Tier 1: verified_qa similarity >= 0.90 -> instant verified DB answer (<50ms, 0 LLM calls)
   if (standalone && retrieval.tier1QaHit) {
     const qaHit = retrieval.tier1QaHit;
-    const citations = extractCitations(qaHit.qa.answer);
+    const uiSources = buildUiSourcesFromCitations(
+      qaHit.qa.citations,
+      qaHit.qa.pages,
+      getManifestoSectionForPage
+    );
+    const citations =
+      uiSources.length > 0
+        ? uiSourcesToParsedCitations(uiSources)
+        : extractCitations(qaHit.qa.answer);
+    const cleanAnswer = stripInlineBracketCitations(qaHit.qa.answer);
     const ttftMs = Math.max(1, Math.round(performance.now() - requestStartMs));
 
     const ssePayload =
@@ -631,8 +645,9 @@ export async function handleChatPipeline(params: {
         qaId: qaHit.qa.id,
         retrievalMs: retrieval.timingsMs.totalMs,
         citations,
+        uiSources,
       }) +
-      formatSse('delta', { text: qaHit.qa.answer }) +
+      formatSse('delta', { text: cleanAnswer }) +
       formatSse('done', {
         cache: 'HIT',
         tier: 'tier1-verified-qa',
@@ -640,13 +655,14 @@ export async function handleChatPipeline(params: {
         ttftMs,
         totalMs: ttftMs,
         citations,
+        uiSources,
         citedPages: qaHit.qa.pages,
         grounding: {
           grounded: true,
           outOfScope: false,
           invalidPages: [],
           ungroundedClaims: [],
-          verifiedFactCount: citations.length,
+          verifiedFactCount: Math.max(citations.length, uiSources.length),
         },
       });
 
@@ -668,10 +684,19 @@ export async function handleChatPipeline(params: {
     };
   }
 
-  // Tier 2: top policy_units score below refusal threshold -> clean out-of-scope refusal (0 LLM calls)
+  // Tier 2: top policy_units score below refusal threshold -> conversational out-of-scope refusal (0 LLM calls)
   if (retrieval.isOutOfScope) {
-    const refusalText =
-      'The NDC 2027–2031 Manifesto does not address that topic.\n\nTry asking about security, food prices, the economy, jobs, power and fuel, education, health, infrastructure, governance, financing, the First 100 Days, or the 2031 Scorecard.';
+    const closestUnit = retrieval.topPolicyUnits[0]?.unit;
+    let closestHint = '';
+    if (closestUnit && retrieval.topPolicySimilarity >= 0.5) {
+      const colonIdx = closestUnit.pillar.indexOf(':');
+      const secName = colonIdx > -1 ? closestUnit.pillar.slice(0, colonIdx).trim() : closestUnit.pillar;
+      const secSub = colonIdx > -1 ? closestUnit.pillar.slice(colonIdx + 1).trim() : '';
+      closestHint = secSub
+        ? ` If you're exploring adjacent topics, **${secName}** covers ${secSub.toLowerCase()}.`
+        : ` The closest section is **${secName}**.`;
+    }
+    const refusalText = `The NDC 2027–2031 Manifesto doesn't cover that topic.${closestHint} You can ask about security, food prices, the economy, jobs, power and fuel, education, health, infrastructure, governance, financing, the First 100 Days, or the 2031 Scorecard.`;
     const ttftMs = Math.max(1, Math.round(performance.now() - requestStartMs));
 
     const ssePayload =
@@ -683,6 +708,7 @@ export async function handleChatPipeline(params: {
         score: Number(retrieval.topPolicySimilarity.toFixed(4)),
         retrievalMs: retrieval.timingsMs.totalMs,
         ttftMs,
+        uiSources: [],
       }) +
       formatSse('delta', { text: refusalText }) +
       formatSse('done', {
@@ -693,6 +719,7 @@ export async function handleChatPipeline(params: {
         ttftMs,
         totalMs: ttftMs,
         citations: [],
+        uiSources: [],
         citedPages: [],
         grounding: {
           grounded: true,
@@ -751,6 +778,7 @@ export async function handleChatPipeline(params: {
         promptTokensEstimated: syn.promptTokensEstimated,
         unitsPassed: syn.unitsPassed,
         citations: syn.citations,
+        uiSources: syn.uiSources,
       }) +
       formatSse('delta', { text: syn.answer }) +
       formatSse('done', {
@@ -762,6 +790,8 @@ export async function handleChatPipeline(params: {
         ttftMs: totalMs,
         totalMs,
         citations: syn.citations,
+        uiSources: syn.uiSources,
+        claimsAudit: syn.claimsAudit,
         citedPages: syn.citedPages,
         promptTokensEstimated: syn.promptTokensEstimated,
         grounding: {

@@ -12,7 +12,15 @@ import {
   SquarePen,
   Sun,
 } from 'lucide-react';
-import { extractCitations, parseCitationPageNumber, type ParsedCitation } from '@/lib/citations';
+import {
+  buildUiSourcesFromCitations,
+  extractCitations,
+  normalizeUiSources,
+  parseCitationPageNumber,
+  uiSourcesToParsedCitations,
+  type ParsedCitation,
+  type UiSource,
+} from '@/lib/citations';
 import { Composer } from './Composer';
 import { EvidenceDrawer, type ActiveEvidenceState } from './EvidenceDrawer';
 import { MarkdownWithCitations, type CitationSelection } from './MarkdownWithCitations';
@@ -38,6 +46,7 @@ interface ChatMessageItem {
   content: string;
   telemetry?: TurnTelemetry;
   citations?: ParsedCitation[];
+  uiSources?: UiSource[];
   stopped?: boolean;
   error?: string;
   failedQuery?: string;
@@ -257,6 +266,27 @@ export function ManifestoChat() {
     });
   }, []);
 
+  const openSourcePill = useCallback(
+    (source: UiSource, turnCitations?: ParsedCitation[], turnUiSources?: UiSource[]) => {
+      const targetPage = source.pages[0] ?? 1;
+      const expandedFromUi =
+        turnUiSources && turnUiSources.length > 0
+          ? uiSourcesToParsedCitations(turnUiSources)
+          : uiSourcesToParsedCitations([source]);
+      const citationsList =
+        expandedFromUi.length > 0
+          ? expandedFromUi
+          : turnCitations && turnCitations.length > 0
+            ? turnCitations
+            : [{ raw: `[${source.section}, p. ${targetPage}]`, section: source.section, page: `p. ${targetPage}` }];
+      setEvidence({
+        page: targetPage,
+        citations: citationsList,
+      });
+    },
+    []
+  );
+
   const runChatRequest = useCallback(
     async (historyToSend: ChatMessageItem[], assistantId: string, queryText: string) => {
       setIsStreaming(true);
@@ -341,8 +371,16 @@ export function ManifestoChat() {
           }
 
           if (eventName === 'meta') {
+            const metaCitations = Array.isArray(payload.citations)
+              ? (payload.citations as ParsedCitation[])
+              : [];
+            const metaUiSources = Array.isArray(payload.uiSources)
+              ? normalizeUiSources(payload.uiSources, metaCitations)
+              : undefined;
             updateAssistant((m) => ({
               ...m,
+              citations: metaCitations.length > 0 ? metaCitations : m.citations,
+              uiSources: metaUiSources && metaUiSources.length > 0 ? metaUiSources : m.uiSources,
               telemetry: {
                 cache: (payload.cache as TurnTelemetry['cache']) ?? m.telemetry?.cache,
                 region: (payload.region as string) ?? m.telemetry?.region,
@@ -358,13 +396,20 @@ export function ManifestoChat() {
               updateAssistant((m) => ({ ...m, content: accumulatedText }));
             }
           } else if (eventName === 'done') {
-            const citations = Array.isArray(payload.citations)
+            const rawCitations = Array.isArray(payload.citations)
               ? (payload.citations as ParsedCitation[])
               : extractCitations(accumulatedText);
+            const citedPages = Array.isArray(payload.citedPages)
+              ? payload.citedPages.map(Number).filter(Number.isInteger)
+              : undefined;
+            const uiSources = normalizeUiSources(payload.uiSources, rawCitations, citedPages);
+            const citations =
+              rawCitations.length > 0 ? rawCitations : uiSourcesToParsedCitations(uiSources);
             updateAssistant((m) => ({
               ...m,
               content: accumulatedText,
               citations,
+              uiSources,
               telemetry: {
                 cache: (payload.cache as TurnTelemetry['cache']) ?? m.telemetry?.cache,
                 region: (payload.region as string) ?? m.telemetry?.region,
@@ -664,7 +709,15 @@ export function ManifestoChat() {
                   }
 
                   const turnCitations = msg.citations ?? [];
-                  const citedPageCount = countUniqueCitedPages(turnCitations);
+                  const turnUiSources =
+                    msg.uiSources && msg.uiSources.length > 0
+                      ? msg.uiSources
+                      : turnCitations.length > 0
+                        ? buildUiSourcesFromCitations(turnCitations)
+                        : [];
+                  const citedPageCount = countUniqueCitedPages(
+                    turnCitations.length > 0 ? turnCitations : uiSourcesToParsedCitations(turnUiSources)
+                  );
 
                   return (
                     <article
@@ -725,9 +778,44 @@ export function ManifestoChat() {
                           </div>
                         )}
 
+                        {/* Compact Source Pills from ui_sources */}
+                        {msg.content && !activeStreamingTurn && turnUiSources.length > 0 && (
+                          <div
+                            className="flex flex-wrap items-center gap-1.5 pt-1"
+                            role="group"
+                            aria-label="Verified manifesto sources"
+                          >
+                            {turnUiSources.map((src) => {
+                              const isCurrent =
+                                evidence !== null && src.pages.includes(evidence.page);
+                              return (
+                                <button
+                                  key={src.label}
+                                  type="button"
+                                  onClick={() => openSourcePill(src, turnCitations, turnUiSources)}
+                                  aria-label={`Open ${src.label} in source reader`}
+                                  aria-pressed={isCurrent}
+                                  className={`press-feedback inline-flex min-h-8 cursor-pointer items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-medium tabular-nums transition-colors ${
+                                    isCurrent
+                                      ? 'border-[var(--accent-solid)] bg-[var(--accent-solid)] text-[var(--accent-fg)]'
+                                      : 'border-[var(--border-subtle)] bg-[var(--bg-surface-muted)] text-[var(--ink-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)]'
+                                  }`}
+                                >
+                                  <BookOpen
+                                    className="h-3 w-3 shrink-0 opacity-75"
+                                    strokeWidth={1.75}
+                                    aria-hidden="true"
+                                  />
+                                  <span>{src.label}</span>
+                                </button>
+                              );
+                            })}
+                          </div>
+                        )}
+
                         {/* Quiet Action Footer */}
                         {msg.content && !activeStreamingTurn && (
-                          <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
+                          <div className="flex flex-wrap items-center justify-between gap-2 pt-0.5">
                             <div className="flex flex-wrap items-center gap-3">
                               <button
                                 type="button"
@@ -757,17 +845,6 @@ export function ManifestoChat() {
                                 </span>
                                 <span>{copiedId === msg.id ? 'Copied' : 'Copy'}</span>
                               </button>
-
-                              {turnCitations.length > 0 && (
-                                <button
-                                  type="button"
-                                  onClick={() => openTurnSources(turnCitations)}
-                                  className="press-feedback btn-ghost-surface inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-lg ps-2 pe-2.5 text-xs font-medium text-[var(--ink-secondary)] tabular-nums"
-                                >
-                                  <BookOpen className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
-                                  <span>Show sources ({turnCitations.length})</span>
-                                </button>
-                              )}
 
                               {msg.stopped && (
                                 <span className="text-xs font-medium text-[var(--ink-muted)]">

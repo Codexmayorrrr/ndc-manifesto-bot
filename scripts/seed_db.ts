@@ -14,6 +14,11 @@ import {
   resetDbCaches,
 } from '../src/lib/db';
 import { embedTextsBatch, LOCAL_EMBED_DIMS, LOCAL_EMBED_MODEL_ID } from '../src/lib/embedder';
+import {
+  buildUiSourcesFromCitations,
+  CITATION_REGEX,
+  stripInlineBracketCitations,
+} from '../src/lib/citations';
 import { verifyGroundedResponse } from '../src/lib/grounding-guardrail';
 import { getManifestoSectionForPage, parseManifestoPages } from '../src/lib/manifesto-index';
 
@@ -373,15 +378,26 @@ async function loadAllVerifiedQas(manifestoMarkdown: string): Promise<VerifiedQa
     }
     seenQuestions.add(qKey);
 
+    const cleanAnswer = stripInlineBracketCitations(item.answer.trim());
+    const uiSources = buildUiSourcesFromCitations(
+      item.citations,
+      item.pages,
+      getManifestoSectionForPage
+    );
     const audit = verifyGroundedResponse({
-      answer: item.answer,
+      answer: cleanAnswer,
       manifestoMarkdown,
+      uiSources,
+      allowedPages: item.pages,
       outOfScope: false,
     });
     if (!audit.grounded) {
       throw new Error(
         `Verified QA grounding check failed on ${item.id}: ${audit.ungroundedClaims.join('; ')}`
       );
+    }
+    if (CITATION_REGEX.test(cleanAnswer)) {
+      throw new Error(`Verified QA ${item.id} still contains inline citation brackets.`);
     }
 
     const pages =
@@ -394,10 +410,11 @@ async function loadAllVerifiedQas(manifestoMarkdown: string): Promise<VerifiedQa
       category: item.category?.trim() || normalizeQaPillar(item.pillar),
       pillar: normalizeQaPillar(item.pillar, item.category),
       question: item.question.trim(),
-      answer: item.answer.trim(),
-      citations: Array.isArray(item.citations) && item.citations.length > 0
-        ? item.citations
-        : audit.citations.map((c) => c.raw.replace(/^\[|\]$/g, '')),
+      answer: cleanAnswer,
+      citations:
+        Array.isArray(item.citations) && item.citations.length > 0
+          ? item.citations
+          : audit.verifiedCitations.map((c) => c.raw.replace(/^\[|\]$/g, '')),
       pages,
     });
   }
