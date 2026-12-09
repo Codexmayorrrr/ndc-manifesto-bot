@@ -356,6 +356,25 @@ function resolvePageForField(
   return unit.pages[0] ?? 1;
 }
 
+function extractFallbackQueryTerms(query: string): string[] {
+  const stop = new Set([
+    'a', 'an', 'the', 'is', 'are', 'was', 'were', 'be', 'do', 'does', 'did', 'will', 'would',
+    'could', 'can', 'and', 'or', 'but', 'if', 'of', 'at', 'by', 'for', 'with', 'about', 'to',
+    'from', 'in', 'on', 'how', 'what', 'which', 'who', 'why', 'when', 'where', 'say', 'says',
+    'tell', 'explain', 'give', 'ndc', 'manifesto', 'nigeria', 'nigerian', 'plan', 'policy',
+    'proposal', 'target', '2027', '2031', 'vs', 'there', 'across', 'sections', 're', 'make',
+  ]);
+  return Array.from(
+    new Set(
+      query
+        .toLowerCase()
+        .replace(/[^a-z0-9₦$%\s-]/g, ' ')
+        .split(/[\s-]+/)
+        .filter((t) => t.length >= 3 && !stop.has(t))
+    )
+  );
+}
+
 function synthesizeExtractiveFallback(params: {
   query: string;
   topUnits: HybridPolicyUnitHit[];
@@ -363,49 +382,91 @@ function synthesizeExtractiveFallback(params: {
   promptTokensEstimated: number;
   t0: number;
 }): Tier3SynthesisResult {
-  const heading =
-    params.topUnits[0]?.unit.topic ||
-    formatSectionCitationLabel(params.topUnits[0]?.unit.pillar || 'Manifesto');
-  const bullets: string[] = [];
-  const seenSnippets = new Set<string>();
+  const qTerms = extractFallbackQueryTerms(params.query);
+  const corpusLower = params.topUnits
+    .map((h) => `${h.unit.topic} ${h.unit.pillar} ${h.unit.verbatim_text}`.toLowerCase())
+    .join(' ');
+  const matchingTerms = qTerms.filter((t) => corpusLower.includes(t));
 
-  for (const hit of params.topUnits.slice(0, 5)) {
-    const { unit } = hit;
+  if (qTerms.length >= 2 && matchingTerms.length === 0) {
+    const refusal =
+      'The NDC 2027–2031 Manifesto does not contain any policy or commitment on that topic.';
+    const audit = verifyGroundedResponse({
+      answer: refusal,
+      manifestoMarkdown: params.manifestoMd,
+      outOfScope: true,
+    });
+    return {
+      answer: refusal,
+      citations: [],
+      model: 'sqlite-extractive-fallback',
+      provider: 'local-extractive',
+      outOfScope: true,
+      groundingAudit: audit,
+      promptTokensEstimated: params.promptTokensEstimated,
+      unitsPassed: params.topUnits.length,
+      citedPages: [],
+      latencyMs: Math.round((performance.now() - params.t0) * 100) / 100,
+      retriedForGrounding: false,
+    };
+  }
+
+  const cleanTopic = (params.topUnits[0]?.unit.topic || '')
+    .split(/\s+\*\s+|\s+---\s+/)[0]
+    .trim();
+  const heading =
+    (cleanTopic && cleanTopic.length <= 90 ? cleanTopic : '') ||
+    formatSectionCitationLabel(params.topUnits[0]?.unit.pillar || 'Manifesto');
+
+  const scoredBullets: Array<{ score: number; order: number; bullet: string }> = [];
+  const seenSnippets = new Set<string>();
+  let order = 0;
+
+  for (let uIdx = 0; uIdx < Math.min(params.topUnits.length, 5); uIdx++) {
+    const { unit } = params.topUnits[uIdx];
     const sec = formatSectionCitationLabel(unit.pillar);
-    const candidates: Array<{ label: string; text: string }> = [
+    const fields: Array<{ label: string; text: string }> = [
       { label: 'Proposal', text: unit.proposal },
       { label: 'Financing', text: unit.financing },
       { label: 'First 100 Days', text: unit.first_100_days },
       { label: '2031 Target', text: unit.target_2031 },
       { label: 'Cross-Section Note', text: unit.discrepancies },
       { label: '2026 Baseline', text: unit.baseline_2026 },
-    ].filter((c) => c.text && c.text.trim().length > 8);
+    ];
+    if (unit.verbatim_text.trim()) {
+      fields.push({ label: sec, text: unit.verbatim_text });
+    }
 
-    let addedForUnit = 0;
-    for (const c of candidates) {
-      if (bullets.length >= 6 || addedForUnit >= 2) break;
+    for (const c of fields) {
+      if (!c.text || c.text.trim().length <= 8) continue;
       const clean = cleanExtractiveText(c.text);
       if (!clean) continue;
       const dedupeKey = clean.toLowerCase().slice(0, 96);
       if (seenSnippets.has(dedupeKey)) continue;
       seenSnippets.add(dedupeKey);
+
+      const lower = clean.toLowerCase();
+      let termHits = 0;
+      for (const t of qTerms) {
+        if (lower.includes(t)) termHits++;
+      }
+      if (qTerms.length > 0 && termHits === 0 && uIdx > 0) continue;
+
       const page = resolvePageForField(unit, clean);
       const clipped = clipSentenceAware(clean, 420);
-      bullets.push(`- **${c.label}:** ${clipped} [${sec}, p. ${page}]`);
-      addedForUnit++;
-    }
-
-    if (addedForUnit === 0 && unit.verbatim_text.trim()) {
-      const clean = cleanExtractiveText(unit.verbatim_text);
-      const dedupeKey = clean.toLowerCase().slice(0, 96);
-      if (clean && !seenSnippets.has(dedupeKey)) {
-        seenSnippets.add(dedupeKey);
-        const page = unit.pages[0] ?? 1;
-        const clipped = clipSentenceAware(clean, 420);
-        bullets.push(`- **${unit.topic || sec}:** ${clipped} [${sec}, p. ${page}]`);
-      }
+      const unitBonus = Math.max(0, 5 - uIdx) * 0.2;
+      scoredBullets.push({
+        score: termHits * 2 + unitBonus + (c.label === 'Cross-Section Note' ? 1 : 0),
+        order: order++,
+        bullet: `- **${c.label}:** ${clipped} [${sec}, p. ${page}]`,
+      });
     }
   }
+
+  const bullets = scoredBullets
+    .sort((a, b) => b.score - a.score || a.order - b.order)
+    .slice(0, 6)
+    .map((b) => b.bullet);
 
   let answer =
     bullets.length > 0

@@ -298,6 +298,17 @@ function evaluateOutOfScope(params: {
   if (params.bestQaSimilarity >= getVerifiedQaThreshold()) {
     return { isOutOfScope: false };
   }
+  if (
+    params.termCount >= 2 &&
+    params.missingCorpusStems >= 2 &&
+    params.top3LexicalCoverage < 0.25 &&
+    params.maxUnitCosine < 0.72
+  ) {
+    return {
+      isOutOfScope: true,
+      refusalReason: `missing_terms=${params.missingCorpusStems}/${params.termCount} cov=${params.top3LexicalCoverage.toFixed(2)} cos=${params.maxUnitCosine.toFixed(4)}`,
+    };
+  }
   const threshold = getPolicyRefusalCosineThreshold();
   if (params.maxUnitCosine >= threshold) {
     return { isOutOfScope: false };
