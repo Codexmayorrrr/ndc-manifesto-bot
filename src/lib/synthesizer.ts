@@ -19,17 +19,33 @@ import {
 import { getManifestoSectionForPage } from './manifesto-index';
 import type { HybridPolicyUnitHit } from './retriever';
 
+import { extractSearchTerms } from './db';
+
 dns.setDefaultResultOrder('ipv4first');
 
 const MANIFESTO_PATH = path.join(process.cwd(), 'data', 'manifesto_clean.md');
-const MAX_POLICY_CONTEXT_CHARS = 5200; // ~1,300 tokens ceiling so total prompt stays <= 2,300 tokens
+const MAX_POLICY_CONTEXT_CHARS = 5800; // ~1,450 context tokens so total prompt stays <= 2,300 tokens
 const DEFAULT_GEMINI_OPENAI_BASE = 'https://generativelanguage.googleapis.com/v1beta/openai';
-const DEFAULT_GEMINI_LIGHT_MODELS = [
+const DEFAULT_GEMINI_API_BASE = 'https://generativelanguage.googleapis.com/v1beta/models';
+const DEFAULT_GEMINI_MODELS = [
+  'gemini-3.1-flash-lite',
   'gemini-flash-lite-latest',
-  'gemini-2.5-flash-lite',
-  'gemini-2.5-flash',
+  'gemini-3.5-flash-lite',
   'gemini-3-flash-preview',
 ];
+
+const ATTEMPT_TIMEOUT_MS = 8_000;
+const SYNTH_CACHE_TTL_MS = 15 * 60 * 1000;
+const MAX_SYNTH_CACHE_ENTRIES = 512;
+
+const modelCooldownUntil = new Map<string, number>();
+
+interface CachedSynthEntry {
+  expiresAt: number;
+  result: Tier3SynthesisResult;
+}
+const synthResponseCache = new Map<string, CachedSynthEntry>();
+const inFlightSynth = new Map<string, Promise<Tier3SynthesisResult>>();
 
 let cachedManifestoMarkdown: string | null = null;
 
@@ -107,7 +123,7 @@ export function resolveSynthesizerConfig(): SynthesizerEndpointConfig {
       process.env.SYNTH_MODELS?.trim() || process.env.GEMINI_SYNTH_MODEL?.trim() || '';
     const models = configured
       ? configured.split(',').map((m) => m.trim()).filter(Boolean)
-      : DEFAULT_GEMINI_LIGHT_MODELS;
+      : DEFAULT_GEMINI_MODELS;
     return {
       provider: 'gemini-openai',
       chatCompletionsUrl: `${DEFAULT_GEMINI_OPENAI_BASE}/chat/completions`,
@@ -122,12 +138,75 @@ export function resolveSynthesizerConfig(): SynthesizerEndpointConfig {
 }
 
 /**
- * Formats ONLY the top 5 matching policy_units (~1,500 tokens total) into compact context blocks
- * with unambiguous section labels, page numbers, and discrepancy alerts.
+ * Selects query-relevant lines from long policy units (> cap) in original reading order
+ * so crucial end-of-unit facts (e.g., ₦1.5T BoA, 774 LGAs, table rows) are never blindly chopped off.
+ */
+function excerptRelevantUnitText(
+  text: string,
+  queryTerms: string[],
+  cap: number
+): string {
+  if (text.length <= cap) return text;
+  if (queryTerms.length === 0) {
+    return `${text.slice(0, cap - 3).trimEnd()}...`;
+  }
+
+  const lines = text.split(/\r?\n/);
+  if (lines.length <= 2) {
+    return `${text.slice(0, cap - 3).trimEnd()}...`;
+  }
+
+  const scored = lines.map((line, idx) => {
+    const trimmed = line.trim();
+    if (!trimmed) return { idx, line, score: -1 };
+    const lower = trimmed.toLowerCase();
+    let hits = 0;
+    for (const t of queryTerms) {
+      if (lower.includes(t)) hits += 3;
+      else if (t.length >= 5 && lower.includes(t.slice(0, 5))) hits += 1.5;
+    }
+    const headerBoost = idx <= 1 ? 2.5 : 0;
+    const numericBoost = /\d/.test(trimmed) ? 0.5 : 0;
+    return { idx, line, score: hits + headerBoost + numericBoost };
+  });
+
+  const prioritized = scored
+    .filter((s) => s.score >= 0)
+    .sort((a, b) => b.score - a.score || a.idx - b.idx);
+
+  const chosenIndices = new Set<number>();
+  let totalChars = 0;
+  for (const item of prioritized) {
+    const cost = item.line.length + 1;
+    if (totalChars + cost > cap - 12 && chosenIndices.size >= 2) {
+      continue;
+    }
+    if (totalChars + cost <= cap - 4 || chosenIndices.size === 0) {
+      chosenIndices.add(item.idx);
+      totalChars += cost;
+    }
+  }
+
+  const ordered = Array.from(chosenIndices)
+    .sort((a, b) => a - b)
+    .map((idx) => lines[idx])
+    .join('\n')
+    .trim();
+
+  if (!ordered) {
+    return `${text.slice(0, cap - 3).trimEnd()}...`;
+  }
+  return ordered.length <= cap ? ordered : `${ordered.slice(0, cap - 3).trimEnd()}...`;
+}
+
+/**
+ * Formats ONLY the retrieved top policy_units (~1,500 tokens total) into compact context blocks
+ * with unambiguous section labels, page numbers, query-aware excerpting, and discrepancy alerts.
  */
 export function formatPolicyUnitsContext(
   hits: HybridPolicyUnitHit[],
-  maxTotalChars = MAX_POLICY_CONTEXT_CHARS
+  maxTotalChars = MAX_POLICY_CONTEXT_CHARS,
+  queryTerms: string[] = []
 ): { contextText: string; estimatedTokens: number } {
   const blocks: string[] = [];
   let usedChars = 0;
@@ -142,14 +221,13 @@ export function formatPolicyUnitsContext(
 
     const overhead = sectionHeader.length + discrepancyLine.length + 28;
     const remainingBudget = maxTotalChars - usedChars - overhead;
-    if (remainingBudget < 180 && i >= 3) break;
+    if (remainingBudget < 260 && i >= 3) break;
 
-    const perUnitCap = i < 3 ? 1350 : Math.max(280, remainingBudget);
-    const body =
-      unit.verbatim_text.length <= perUnitCap
-        ? unit.verbatim_text
-        : `${unit.verbatim_text.slice(0, perUnitCap - 3).trimEnd()}...`;
+    const remainingUnits = Math.max(1, hits.length - i);
+    const fairShare = Math.floor(remainingBudget / remainingUnits);
+    const perUnitCap = i < 3 ? Math.min(1300, Math.max(750, remainingBudget)) : Math.max(580, Math.min(1050, fairShare + 180, remainingBudget));
 
+    const body = excerptRelevantUnitText(unit.verbatim_text, queryTerms, perUnitCap);
     const formatted = `${sectionHeader}${discrepancyLine}\nVerbatim Extract:\n${body}`;
     blocks.push(formatted);
     usedChars += formatted.length + 6;
@@ -163,20 +241,20 @@ export function formatPolicyUnitsContext(
 }
 
 const TIER3_SYSTEM_PROMPT = [
-  'You explain the NDC 2027–2031 Manifesto directly to Nigerians using ONLY the 5 retrieved `policy_units`.',
+  'You explain the NDC 2027–2031 Manifesto directly to Nigerians using ONLY the retrieved `policy_units`.',
   '',
   'Return ONLY a valid JSON object matching:',
   '{ "answer_markdown": string, "claims_audit": [{ "claim": string, "source_quote": string, "page": number, "section": string }], "ui_sources": [{ "section": string, "pages": number[], "label": string }], "out_of_scope": boolean }',
   '',
-  'STYLE (`answer_markdown`):',
-  '- Lead directly in 1–2 plain, conversational sentences; use brief bullets (`- ...`) for multiple actions or figures.',
+  'ACCURACY & MULTI-PART COMPLETENESS (temp 0.0):',
+  '- Answer EVERY part of the voter\'s question (if they ask about multiple topics or compare two policies, address each one clearly).',
+  '- Distinguish **2026 baseline / APC record** from **NDC proposal / 2031 target** accurately (never present a 2026 baseline figure as an NDC target). Copy every number, currency, and unit verbatim from the retrieved extracts.',
   '- Never start with "According to...", "Based on...", or "The manifesto states...". Never print schema terms (`2026_baseline`, `ndc_proposal`, `apc_record`, `first_100_days`, `target_2031`).',
-  '- Blend baselines vs targets smoothly (e.g. "down from 54% in 2026 to below 35% by 2031"). Understand Nigerian terms ("NEPA"/"light", "fuel price", "garri", Pidgin).',
-  '- DO NOT include inline bracket citations like `[Pillar 5, p. 33]` inside `answer_markdown`. Keep all citations in `claims_audit` and `ui_sources`.',
+  '- DO NOT include inline bracket citations like `[Pillar 5, p. 33]` inside `answer_markdown`. Keep citations cleanly in `claims_audit` and `ui_sources`.',
   '',
-  'GROUNDING (temp 0.0):',
-  '- Copy every number, currency, and metric accurately from the retrieved units only. Keep `claims_audit` to 3–6 concise items with short `source_quote` substrings (<= 110 chars) and exact integer `page` (1..80).',
-  '- Group pages per section in `ui_sources` (e.g. `"Pillar 5 · pp. 33–35"`).',
+  'STYLE & JSON COMPACTNESS:',
+  '- Lead directly in 1–2 crisp conversational sentences; use brief bullets (`- ...`) for multiple actions or figures. Understand Nigerian English / Pidgin ("NEPA"/"light", "fuel price", "garri").',
+  '- Keep `claims_audit` to 2–4 concise entries with short `source_quote` substrings (<= 95 chars) and exact integer `page` (1..80). Group pages per section in `ui_sources` (`"Pillar 5 · pp. 33–35"`).',
   '- If `DISCREPANCY_ALERT` or conflicting numbers appear across sections (e.g. `Below 35%` interest-to-revenue pp. 22–25, 70–71, 74 vs `below [30%]` on p. 69), state BOTH numbers naturally and cite BOTH pages in `claims_audit` and `ui_sources`.',
   '- Out-of-scope: set `"out_of_scope": true`, `"claims_audit": []`, `"ui_sources": []`, and plainly say the manifesto does not cover that topic (optionally naming the closest pillar without inventing claims).',
 ].join('\n');
@@ -194,6 +272,167 @@ interface OpenAIChatCompletionResponse {
   error?: { message?: string; code?: string | number };
 }
 
+interface NativeGeminiResponse {
+  candidates?: Array<{
+    finishReason?: string;
+    content?: { parts?: Array<{ text?: string }> };
+  }>;
+  usageMetadata?: {
+    promptTokenCount?: number;
+    candidatesTokenCount?: number;
+  };
+  error?: { message?: string; code?: number; status?: string };
+}
+
+function orderModelsForAttempt(models: string[]): string[] {
+  const now = Date.now();
+  const healthy = models.filter((m) => (modelCooldownUntil.get(m) ?? 0) <= now);
+  const cooling = models
+    .filter((m) => (modelCooldownUntil.get(m) ?? 0) > now)
+    .sort((a, b) => (modelCooldownUntil.get(a) ?? 0) - (modelCooldownUntil.get(b) ?? 0));
+
+  return [...healthy, ...cooling];
+}
+
+function markModelCooldown(model: string, statusCode: number, message = ''): void {
+  const isDailyQuota = /per\s*day|free_tier_requests|limit:\s*20/i.test(message);
+  const durationMs =
+    statusCode === 404 ? 600_000 : isDailyQuota ? 3_600_000 : 15_000;
+  modelCooldownUntil.set(model, Date.now() + durationMs);
+}
+
+async function sleepJitter(minMs = 120, maxMs = 340): Promise<void> {
+  const delay = minMs + Math.floor(Math.random() * (maxMs - minMs));
+  await new Promise((r) => setTimeout(r, delay));
+}
+
+async function callGeminiNative(params: {
+  apiKey: string;
+  models: string[];
+  messages: Array<{ role: 'system' | 'user' | 'assistant'; content: string }>;
+  signal?: AbortSignal;
+}): Promise<{
+  text: string;
+  model: string;
+  promptTokens?: number;
+  completionTokens?: number;
+}> {
+  const systemText = params.messages
+    .filter((m) => m.role === 'system')
+    .map((m) => m.content)
+    .join('\n\n');
+  const contents = params.messages
+    .filter((m) => m.role !== 'system')
+    .map((m) => ({
+      role: m.role === 'assistant' ? 'model' : 'user',
+      parts: [{ text: m.content }],
+    }));
+
+  const orderedModels = orderModelsForAttempt(params.models);
+  const callStartedAt = Date.now();
+  let lastError: Error | null = null;
+
+  for (let idx = 0; idx < orderedModels.length; idx++) {
+    if (idx > 0 && Date.now() - callStartedAt > 14_000) {
+      break;
+    }
+    const model = orderedModels[idx];
+    const controller = new AbortController();
+    const onOuterAbort = () => controller.abort(params.signal?.reason);
+    params.signal?.addEventListener('abort', onOuterAbort, { once: true });
+    const timeoutId = setTimeout(
+      () => controller.abort(new Error('LLM request timed out')),
+      ATTEMPT_TIMEOUT_MS
+    );
+
+    try {
+      const generationConfig: Record<string, unknown> = {
+        temperature: 0.0,
+        maxOutputTokens: 1800,
+        responseMimeType: 'application/json',
+      };
+      if (/^gemini-3/i.test(model)) {
+        generationConfig.thinkingConfig = { thinkingLevel: 'minimal' };
+      }
+
+      const response = await fetch(`${DEFAULT_GEMINI_API_BASE}/${model}:generateContent`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'x-goog-api-key': params.apiKey,
+        },
+        body: JSON.stringify({
+          systemInstruction: { parts: [{ text: systemText }] },
+          contents,
+          generationConfig,
+        }),
+        signal: controller.signal,
+      });
+
+      const rawText = await response.text();
+      let payload: NativeGeminiResponse | null = null;
+      try {
+        payload = JSON.parse(rawText) as NativeGeminiResponse;
+      } catch {
+        // leave null
+      }
+
+      if (!response.ok) {
+        const msg = payload?.error?.message || rawText.slice(0, 240);
+        const retryable =
+          response.status === 429 ||
+          response.status === 404 ||
+          response.status === 503 ||
+          response.status === 502 ||
+          /quota|rate|not found|overloaded|high demand/i.test(msg);
+        lastError = new Error(`[${model}] HTTP ${response.status}: ${msg}`);
+        if (retryable) {
+          markModelCooldown(model, response.status, msg);
+          if (idx < orderedModels.length - 1) {
+            await sleepJitter();
+          }
+          continue;
+        }
+        throw lastError;
+      }
+
+      const candidate = payload?.candidates?.[0];
+      const finishReason = candidate?.finishReason || '';
+      const content =
+        candidate?.content?.parts?.map((p) => p.text ?? '').join('').trim() || '';
+
+      if (!content || finishReason === 'MAX_TOKENS') {
+        lastError = new Error(
+          `[${model}] ${!content ? 'Empty completion response.' : 'Truncated JSON completion (MAX_TOKENS).'}`
+        );
+        markModelCooldown(model, 503);
+        continue;
+      }
+
+      return {
+        text: content,
+        model,
+        promptTokens: payload?.usageMetadata?.promptTokenCount,
+        completionTokens: payload?.usageMetadata?.candidatesTokenCount,
+      };
+    } catch (err) {
+      if (params.signal?.aborted) {
+        throw err instanceof Error ? err : new Error(String(err));
+      }
+      lastError = err instanceof Error ? err : new Error(String(err));
+      markModelCooldown(model, 503);
+      if (idx < orderedModels.length - 1) {
+        await sleepJitter(80, 220);
+      }
+    } finally {
+      clearTimeout(timeoutId);
+      params.signal?.removeEventListener('abort', onOuterAbort);
+    }
+  }
+
+  throw lastError || new Error('All Gemini native synthesizer models failed.');
+}
+
 async function callOpenAICompatible(params: {
   config: SynthesizerEndpointConfig;
   messages: Array<{ role: 'system' | 'user' | 'assistant'; content: string }>;
@@ -204,23 +443,40 @@ async function callOpenAICompatible(params: {
   promptTokens?: number;
   completionTokens?: number;
 }> {
+  if (params.config.provider === 'gemini-openai') {
+    return callGeminiNative({
+      apiKey: params.config.apiKey,
+      models: params.config.models,
+      messages: params.messages,
+      signal: params.signal,
+    });
+  }
+
+  const orderedModels = orderModelsForAttempt(params.config.models);
   let lastError: Error | null = null;
 
-  for (const model of params.config.models) {
+  for (let idx = 0; idx < orderedModels.length; idx++) {
+    const model = orderedModels[idx];
     for (const useJsonMode of [true, false]) {
       const controller = new AbortController();
       const onOuterAbort = () => controller.abort(params.signal?.reason);
       params.signal?.addEventListener('abort', onOuterAbort, { once: true });
-      const timeoutId = setTimeout(() => controller.abort(new Error('LLM request timed out')), 25_000);
+      const timeoutId = setTimeout(
+        () => controller.abort(new Error('LLM request timed out')),
+        ATTEMPT_TIMEOUT_MS
+      );
 
       try {
         const bodyPayload: Record<string, unknown> = {
           model,
           temperature: 0.0,
-          max_tokens: 3200,
+          max_tokens: 1800,
           stream: false,
           messages: params.messages,
         };
+        if (/^gemini-3/i.test(model)) {
+          bodyPayload.reasoning_effort = 'minimal';
+        }
         if (useJsonMode) {
           bodyPayload.response_format = { type: 'json_object' };
         }
@@ -256,6 +512,10 @@ async function callOpenAICompatible(params: {
             /quota|rate|not found|overloaded/i.test(msg);
           lastError = new Error(`[${model}] HTTP ${response.status}: ${msg}`);
           if (retryable) {
+            markModelCooldown(model, response.status, msg);
+            if (idx < orderedModels.length - 1) {
+              await sleepJitter();
+            }
             break;
           }
           throw lastError;
@@ -268,6 +528,7 @@ async function callOpenAICompatible(params: {
           lastError = new Error(
             `[${model}] ${!content ? 'Empty completion response.' : 'Truncated JSON completion (length).'}`
           );
+          markModelCooldown(model, 503);
           break;
         }
 
@@ -282,6 +543,7 @@ async function callOpenAICompatible(params: {
           throw err instanceof Error ? err : new Error(String(err));
         }
         lastError = err instanceof Error ? err : new Error(String(err));
+        markModelCooldown(model, 503);
         break;
       } finally {
         clearTimeout(timeoutId);
@@ -571,27 +833,37 @@ function synthesizeExtractiveFallback(params: {
   const seenSnippets = new Set<string>();
   let order = 0;
 
-  for (let uIdx = 0; uIdx < Math.min(params.topUnits.length, 5); uIdx++) {
+  for (let uIdx = 0; uIdx < Math.min(params.topUnits.length, 7); uIdx++) {
     const { unit } = params.topUnits[uIdx];
     const sec = formatSectionCitationLabel(unit.pillar);
-    const rawCandidates: string[] = [
-      unit.discrepancies,
-      unit.proposal,
-      unit.target_2031,
-      unit.first_100_days,
-      unit.financing,
-      unit.baseline_2026,
+    const structuredFields = [
+      { text: unit.discrepancies, isDisc: true },
+      { text: unit.proposal, isDisc: false },
+      { text: unit.target_2031, isDisc: false },
+      { text: unit.first_100_days, isDisc: false },
+      { text: unit.financing, isDisc: false },
+      { text: unit.baseline_2026, isDisc: false },
     ];
+    const rawCandidates: Array<{ raw: string; isDisc: boolean }> = [];
+    for (const field of structuredFields) {
+      if (!field.text) continue;
+      for (const line of field.text.split(/\r?\n+/)) {
+        if (line.trim().length > 16) rawCandidates.push({ raw: line, isDisc: field.isDisc });
+      }
+    }
     if (unit.verbatim_text.trim()) {
       for (const seg of unit.verbatim_text.split(/\r?\n+|(?<=[.!?])\s+(?=[A-Z■•*])/)) {
-        if (seg.trim().length > 24) rawCandidates.push(seg);
+        if (seg.trim().length > 24) rawCandidates.push({ raw: seg, isDisc: false });
       }
     }
 
-    for (const raw of rawCandidates) {
+    const asksBaselineQuery = /\b2026\b|\bbaseline\b|\bapc\b/i.test(params.query);
+    for (const { raw, isDisc } of rawCandidates) {
       if (!raw || raw.trim().length <= 12) continue;
-      const clean = cleanExtractiveText(raw);
-      if (!clean) continue;
+      const clean = cleanExtractiveText(raw).replace(/^\*\*\d+\*\*\s*/, '').trim();
+      if (!clean || /^(?:by the end of our term|measure\s+where we start|metric\s+where we start)$/i.test(clean)) {
+        continue;
+      }
       const dedupeKey = clean.toLowerCase().slice(0, 96);
       if (seenSnippets.has(dedupeKey)) continue;
       seenSnippets.add(dedupeKey);
@@ -605,20 +877,51 @@ function synthesizeExtractiveFallback(params: {
 
       const page = resolvePageForField(unit, clean);
       const clipped = clipSentenceAware(clean, 380);
-      const unitBonus = Math.max(0, 5 - uIdx) * 0.25;
-      const discBonus = raw === unit.discrepancies && unit.discrepancies ? 1.5 : 0;
+      const unitBonus = Math.max(0, 6 - uIdx) * 0.2;
+      const discBonus = isDisc && unit.discrepancies ? 1.5 : 0;
+      let targetBonus = 0;
+      if (!asksBaselineQuery) {
+        if (/\b(?:2031|we will|at least\s+\d|halve|exceed)\b/i.test(clean)) targetBonus += 2.0;
+        else if (/\b2026\b/i.test(clean)) targetBonus -= 1.0;
+      }
       scoredItems.push({
-        score: termHits * 2 + unitBonus + discBonus,
+        score: termHits * 2 + unitBonus + discBonus + targetBonus,
         order: order++,
         text: clipped,
         page,
         section: sec,
-        sourceQuote: clipped.slice(0, 220),
+        sourceQuote: clipped,
       });
     }
   }
 
-  const topItems = scoredItems.sort((a, b) => b.score - a.score || a.order - b.order).slice(0, 5);
+  const rankedItems = scoredItems.sort((a, b) => b.score - a.score || a.order - b.order);
+  const topItems: typeof rankedItems = [];
+  for (const cand of rankedItems) {
+    if (topItems.length >= 5) break;
+    const itemAudit = verifyGroundedResponse({
+      answer: cand.text,
+      manifestoMarkdown: params.manifestoMd,
+      claimsAudit: [
+        {
+          claim: cand.text,
+          source_quote: cand.sourceQuote,
+          page: cand.page,
+          section: cand.section,
+        },
+      ],
+      uiSources: buildUiSourcesFromCitations(
+        [`${cand.section}, p. ${cand.page}`],
+        undefined,
+        (p) => formatSectionCitationLabel(getManifestoSectionForPage(p))
+      ),
+      allowedPages,
+      outOfScope: false,
+    });
+    if (itemAudit.grounded) {
+      topItems.push(cand);
+    }
+  }
 
   let answer = '';
   if (topItems.length === 0) {
@@ -673,13 +976,40 @@ function synthesizeExtractiveFallback(params: {
   };
 }
 
-/**
- * Tier 3 Synthesis: Passes ONLY the top 5 retrieved policy_units (~1,500 tokens total)
- * to a lightweight OpenAI-compatible model returning decoupled JSON:
- * `{ answer_markdown, claims_audit, ui_sources, out_of_scope }`,
- * verified by grounding-guardrail.ts across prose + claims + retrieved DB rows.
- */
-export async function synthesizeFromPolicyUnits(params: {
+function buildSynthCacheKey(query: string, topUnits: HybridPolicyUnitHit[]): string {
+  const normQ = query.trim().toLowerCase().replace(/\s+/g, ' ');
+  const unitKey = topUnits.map((h) => h.unit.id).join(',');
+  return `${normQ}||${unitKey}`;
+}
+
+function getCachedSynth(key: string): Tier3SynthesisResult | null {
+  const hit = synthResponseCache.get(key);
+  if (!hit) return null;
+  if (hit.expiresAt <= Date.now()) {
+    synthResponseCache.delete(key);
+    return null;
+  }
+  synthResponseCache.delete(key);
+  synthResponseCache.set(key, hit);
+  return { ...hit.result, latencyMs: 1 };
+}
+
+function rememberCachedSynth(key: string, result: Tier3SynthesisResult): void {
+  if (result.model === 'sqlite-extractive-fallback' || !result.groundingAudit.grounded) {
+    return;
+  }
+  if (synthResponseCache.has(key)) synthResponseCache.delete(key);
+  synthResponseCache.set(key, {
+    expiresAt: Date.now() + SYNTH_CACHE_TTL_MS,
+    result,
+  });
+  if (synthResponseCache.size > MAX_SYNTH_CACHE_ENTRIES) {
+    const oldest = synthResponseCache.keys().next().value;
+    if (oldest !== undefined) synthResponseCache.delete(oldest);
+  }
+}
+
+async function runSingleTier3Synthesis(params: {
   query: string;
   history?: ChatTurnInput[];
   topUnits: HybridPolicyUnitHit[];
@@ -687,7 +1017,12 @@ export async function synthesizeFromPolicyUnits(params: {
 }): Promise<Tier3SynthesisResult> {
   const t0 = performance.now();
   const manifestoMd = await getManifestoMarkdown();
-  const { contextText, estimatedTokens } = formatPolicyUnitsContext(params.topUnits);
+  const queryTerms = extractSearchTerms(params.query);
+  const { contextText, estimatedTokens } = formatPolicyUnitsContext(
+    params.topUnits,
+    MAX_POLICY_CONTEXT_CHARS,
+    queryTerms
+  );
   const allowedPages = Array.from(new Set(params.topUnits.flatMap((h) => h.unit.pages))).sort(
     (a, b) => a - b
   );
@@ -707,7 +1042,7 @@ export async function synthesizeFromPolicyUnits(params: {
     '',
     `Voter Question: ${params.query}`,
     '',
-    'Return ONLY the JSON object `{ "answer_markdown", "claims_audit", "ui_sources", "out_of_scope" }`. Start `answer_markdown` with a direct 1–2 sentence conversational answer in plain English (no `[Pillar X, p. Y]` brackets inside prose and no robotic openers), backed by exact quotes and pages in `claims_audit` and grouped source chips in `ui_sources`.',
+    'Return ONLY JSON `{ "answer_markdown", "claims_audit", "ui_sources", "out_of_scope" }`. Answer EVERY part of the question in plain conversational English (no `[Pillar X, p. Y]` brackets inside prose, no robotic openers, and never label a 2026 baseline as a 2031 target), backed by 2–4 concise `claims_audit` quotes and grouped `ui_sources` chips.',
   ].join('\n');
 
   const messages: Array<{ role: 'system' | 'user' | 'assistant'; content: string }> = [
@@ -800,7 +1135,10 @@ export async function synthesizeFromPolicyUnits(params: {
         allowedPages,
         outOfScope: retriedParsed.out_of_scope,
       });
-      if (retriedAudit.grounded || retriedAudit.ungroundedClaims.length < audit.ungroundedClaims.length) {
+      if (
+        retriedAudit.grounded ||
+        retriedAudit.ungroundedClaims.length < audit.ungroundedClaims.length
+      ) {
         structured = retriedParsed;
         audit = retriedAudit;
         finalModel = secondAttempt.model;
@@ -846,4 +1184,74 @@ export async function synthesizeFromPolicyUnits(params: {
     latencyMs: Math.round((performance.now() - t0) * 100) / 100,
     retriedForGrounding,
   };
+}
+
+/**
+ * Tier 3 Synthesis: Passes ONLY the retrieved top policy_units (~1,500 tokens total)
+ * with single-flight coalescing, bounded LRU caching, concurrency load-spreading,
+ * and strict server-side grounding verification.
+ */
+export async function synthesizeFromPolicyUnits(params: {
+  query: string;
+  history?: ChatTurnInput[];
+  topUnits: HybridPolicyUnitHit[];
+  signal?: AbortSignal;
+}): Promise<Tier3SynthesisResult> {
+  const isStandalone = !params.history || params.history.length === 0;
+  if (!isStandalone) {
+    return runSingleTier3Synthesis(params);
+  }
+
+  const cacheKey = buildSynthCacheKey(params.query, params.topUnits);
+  const cached = getCachedSynth(cacheKey);
+  if (cached) {
+    return cached;
+  }
+
+  let shared = inFlightSynth.get(cacheKey);
+  if (!shared) {
+    // Shared request runs un-aborted so one caller disconnecting doesn't abort concurrent peers
+    shared = runSingleTier3Synthesis({
+      query: params.query,
+      topUnits: params.topUnits,
+    })
+      .then((res) => {
+        rememberCachedSynth(cacheKey, res);
+        return res;
+      })
+      .finally(() => {
+        inFlightSynth.delete(cacheKey);
+      });
+    inFlightSynth.set(cacheKey, shared);
+  }
+
+  if (!params.signal) {
+    return shared;
+  }
+  if (params.signal.aborted) {
+    throw params.signal.reason instanceof Error
+      ? params.signal.reason
+      : Object.assign(new Error('Aborted'), { name: 'AbortError' });
+  }
+
+  return new Promise<Tier3SynthesisResult>((resolve, reject) => {
+    const onAbort = () => {
+      reject(
+        params.signal?.reason instanceof Error
+          ? params.signal.reason
+          : Object.assign(new Error('Aborted'), { name: 'AbortError' })
+      );
+    };
+    params.signal!.addEventListener('abort', onAbort, { once: true });
+    shared!.then(
+      (res) => {
+        params.signal?.removeEventListener('abort', onAbort);
+        resolve(res);
+      },
+      (err) => {
+        params.signal?.removeEventListener('abort', onAbort);
+        reject(err);
+      }
+    );
+  });
 }

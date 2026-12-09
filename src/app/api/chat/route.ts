@@ -3,6 +3,7 @@ import { handleChatPipeline } from '@/lib/chat-service';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
+export const maxDuration = 60;
 
 export async function POST(request: NextRequest) {
   let rawBody: unknown;

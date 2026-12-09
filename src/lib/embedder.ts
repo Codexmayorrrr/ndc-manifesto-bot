@@ -35,6 +35,17 @@ let extractorPromise: Promise<FeatureExtractor> | null = null;
 let warmedUp = false;
 const queryCache = new Map<string, Float32Array>();
 const inFlightSingle = new Map<string, Promise<Float32Array>>();
+const inFlightTwo = new Map<string, Promise<[Float32Array, Float32Array]>>();
+let onnxRunQueue: Promise<void> = Promise.resolve();
+
+function serializeOnnxCall<T>(task: () => Promise<T>): Promise<T> {
+  const run = onnxRunQueue.then(task, task);
+  onnxRunQueue = run.then(
+    () => undefined,
+    () => undefined
+  );
+  return run;
+}
 
 let lastEmbedderError: string | null = null;
 let lastEmbedderFailedAt = 0;
@@ -225,7 +236,9 @@ export async function embedText(text: string): Promise<Float32Array> {
 
   const job = (async () => {
     const extractor = await getExtractor();
-    const tensor = await extractor(key, { pooling: 'cls', normalize: true });
+    const tensor = await serializeOnnxCall(() =>
+      extractor(key, { pooling: 'cls', normalize: true })
+    );
     const [vec] = extractBatchVectors(tensor, 1);
     warmedUp = true;
     rememberCachedEmbedding(key, vec);
@@ -261,29 +274,64 @@ export async function embedTwoTexts(a: string, b: string): Promise<[Float32Array
     return [await embedText(keyA), cachedB];
   }
 
-  const extractor = await getExtractor();
-  const tensor = await extractor([keyA, keyB], { pooling: 'cls', normalize: true });
-  const [vecA, vecB] = extractBatchVectors(tensor, 2);
-  warmedUp = true;
-  rememberCachedEmbedding(keyA, vecA);
-  rememberCachedEmbedding(keyB, vecB);
-  return [vecA, vecB];
+  const pairKey = `${keyA}\u0000${keyB}`;
+  const pending = inFlightTwo.get(pairKey);
+  if (pending) {
+    return pending;
+  }
+
+  const job = (async (): Promise<[Float32Array, Float32Array]> => {
+    const extractor = await getExtractor();
+    const tensor = await serializeOnnxCall(() =>
+      extractor([keyA, keyB], { pooling: 'cls', normalize: true })
+    );
+    const [vecA, vecB] = extractBatchVectors(tensor, 2);
+    warmedUp = true;
+    rememberCachedEmbedding(keyA, vecA);
+    rememberCachedEmbedding(keyB, vecB);
+    return [vecA, vecB];
+  })().finally(() => {
+    inFlightTwo.delete(pairKey);
+  });
+
+  inFlightTwo.set(pairKey, job);
+  return job;
 }
 
 /**
- * Generates normalized 384-dim embeddings in batches for database seeding and calibration.
+ * Generates normalized 384-dim embeddings in batches for database seeding, calibration, and multi-clause retrieval.
  */
 export async function embedTextsBatch(texts: string[], batchSize = 32): Promise<Float32Array[]> {
   if (texts.length === 0) return [];
-  const extractor = await getExtractor();
   const results: Float32Array[] = new Array(texts.length);
+  const missingIndices: number[] = [];
+  const missingTexts: string[] = [];
 
-  for (let offset = 0; offset < texts.length; offset += batchSize) {
-    const sliceTexts = texts.slice(offset, offset + batchSize).map((t) => normalizeCacheKey(t) || ' ');
-    const tensor = await extractor(sliceTexts, { pooling: 'cls', normalize: true });
+  for (let i = 0; i < texts.length; i++) {
+    const norm = normalizeCacheKey(texts[i]) || ' ';
+    const cached = queryCache.get(norm);
+    if (cached) {
+      results[i] = cached;
+    } else {
+      missingIndices.push(i);
+      missingTexts.push(norm);
+    }
+  }
+
+  if (missingTexts.length === 0) {
+    return results;
+  }
+
+  const extractor = await getExtractor();
+  for (let offset = 0; offset < missingTexts.length; offset += batchSize) {
+    const sliceTexts = missingTexts.slice(offset, offset + batchSize);
+    const tensor = await serializeOnnxCall(() =>
+      extractor(sliceTexts, { pooling: 'cls', normalize: true })
+    );
     const vecs = extractBatchVectors(tensor, sliceTexts.length);
     for (let i = 0; i < vecs.length; i++) {
-      results[offset + i] = vecs[i];
+      const targetIdx = missingIndices[offset + i];
+      results[targetIdx] = vecs[i];
       rememberCachedEmbedding(sliceTexts[i], vecs[i]);
     }
   }

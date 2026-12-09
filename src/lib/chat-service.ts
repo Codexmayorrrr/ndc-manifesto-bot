@@ -12,7 +12,7 @@ import { getLastEmbedderError, isEmbedderWarmed, LOCAL_EMBED_MODEL_ID } from './
 import { loadManifestoText, refreshOrRotateContextCache, type ChatTurnInput } from './gemini';
 import { getManifestoSectionForPage, parseManifestoPages } from './manifesto-index';
 import { checkRateLimit, isRedisConfigured, type RateLimitResult } from './redis';
-import { retrieveManifestoHybrid } from './retriever';
+import { isCompositeMultiPartQuery, retrieveManifestoHybrid } from './retriever';
 import { clearStaleSemanticCache, isStandaloneQuery } from './semantic-cache';
 import { synthesizeFromPolicyUnits } from './synthesizer';
 
@@ -604,7 +604,7 @@ export async function handleChatPipeline(params: {
   let retrieval: Awaited<ReturnType<typeof retrieveManifestoHybrid>>;
   try {
     retrieval = await retrieveManifestoHybrid(retrievalQuery, {
-      topUnits: 5,
+      topUnits: isCompositeMultiPartQuery(retrievalQuery) ? 7 : 6,
       topQa: 5,
       skipUnitsOnTier1: standalone,
     });

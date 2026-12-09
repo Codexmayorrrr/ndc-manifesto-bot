@@ -623,6 +623,75 @@ async function main() {
     };
   });
 
+  await runCase('multipart-edu-health-budget', 'tier3-synth', 'Multi-Part Composite Guard: Education AND Health budget allocation bypasses Tier 1 FAQ', async () => {
+    const out = await runRouterChat({
+      query: 'How much will NDC spend on education and health in the federal budget?',
+    });
+    assert.equal(out.status, 200);
+    assert.equal(out.routerTier, 'tier3-hybrid-synth');
+    assert.equal(out.outOfScope, false);
+    assert.equal(out.grounded, true);
+    assert.match(out.answer, /education/i);
+    assert.match(out.answer, /12%/i);
+    assert.match(out.answer, /health/i);
+    assert.match(out.answer, /10%|15%/i);
+    assert.ok(out.uiSources.length >= 2, `Expected >= 2 section pills, got ${out.uiSources.length}`);
+    assertCleanConversationalTone(out.answer, 'multipart-edu-health-budget');
+    return {
+      routerTier: out.routerTier,
+      model: out.model,
+      grounded: out.grounded,
+      citedPages: out.allEvidencePages,
+      promptTokens: out.promptTokensReported ?? out.promptTokensEstimated,
+      answerPreview: out.answer,
+    };
+  });
+
+  await runCase('concurrent-burst-accuracy', 'tier3-synth', 'Concurrent 4-Way Burst: Zero 5xx/timeouts, exact Tier 1 + dual-topic GDP/police + Kolmani/Mambilla', async () => {
+    const [policeGdp, mambillaKolmani, exactFaq, oosCrypto] = await Promise.all([
+      runRouterChat({
+        query: 'What is the NDC plan for state policing, and what is the 2031 GDP growth target?',
+      }),
+      runRouterChat({
+        query: 'Tell me about Mambilla dam megawatts and Kolmani oil fields.',
+      }),
+      runRouterChat({
+        query: "How will an Obi–Kwankwaso government lead and coordinate Nigeria's security agencies?",
+      }),
+      runRouterChat({
+        query: 'Does the NDC manifesto specify crypto exchange capital gains taxes?',
+      }),
+    ]);
+
+    assert.equal(policeGdp.status, 200);
+    assert.equal(policeGdp.grounded, true, `policeGdp ungrounded: ${policeGdp.answer}`);
+    assert.match(policeGdp.answer, /state\s*polic/i);
+    assert.match(policeGdp.answer, /10%|15%/i);
+    assertCleanConversationalTone(policeGdp.answer, 'concurrent-police-gdp');
+
+    assert.equal(mambillaKolmani.status, 200);
+    assert.equal(mambillaKolmani.grounded, true, `mambillaKolmani ungrounded: ${mambillaKolmani.answer}`);
+    assert.match(mambillaKolmani.answer, /3,050/i);
+    assert.match(mambillaKolmani.answer, /Kolmani|Gongola/i);
+    assertCleanConversationalTone(mambillaKolmani.answer, 'concurrent-mambilla-kolmani');
+
+    assert.equal(exactFaq.status, 200);
+    assert.equal(exactFaq.routerTier, 'tier1-verified-qa');
+    assert.ok(exactFaq.ttftMsHeader < 100, `Expected <100ms exact FAQ during 4-way burst, got ${exactFaq.ttftMsHeader}ms`);
+
+    assert.equal(oosCrypto.status, 200);
+    assert.equal(oosCrypto.routerTier, 'tier2-out-of-scope', `oosCrypto routed to ${oosCrypto.routerTier}`);
+    assert.equal(oosCrypto.outOfScope, true, `oosCrypto outOfScope false: ${oosCrypto.answer}`);
+
+    return {
+      routerTier: 'mixed-concurrent',
+      model: `${policeGdp.model}+${mambillaKolmani.model}`,
+      grounded: true,
+      citedPages: [...policeGdp.allEvidencePages, ...mambillaKolmani.allEvidencePages],
+      answerPreview: `Burst OK | FAQ ${exactFaq.ttftMsHeader}ms | policeGdp=${policeGdp.model} | kolmani=${mambillaKolmani.model}`,
+    };
+  });
+
   const outJsonPath = process.env.EVAL_OUTPUT_JSON?.trim();
   if (outJsonPath) {
     await fs.mkdir(path.dirname(outJsonPath), { recursive: true });

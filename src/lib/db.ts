@@ -130,6 +130,15 @@ export function cosineSimilarity(a: Float32Array, b: Float32Array): number {
   return Math.max(-1, Math.min(1, sim));
 }
 
+export function normalizeExactQuestion(text: string): string {
+  return text
+    .toLowerCase()
+    .replace(/['’`]/g, '')
+    .replace(/[^a-z0-9₦$%\s]+/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
 export function extractSearchTerms(query: string): string[] {
   const cleaned = query
     .toLowerCase()
@@ -182,6 +191,13 @@ let sqlitePathMemo: string | null = null;
 let sqliteReadOnlyDb: Database.Database | null = null;
 let sqliteReadOnlyPathMemo: string | null = null;
 
+export interface QaFastLookupEntry {
+  qa: VerifiedQaRecord;
+  normalizedQuestion: string;
+  qTerms: string[];
+  qaCorpusLower: string;
+}
+
 export interface InMemorySqliteIndex {
   dbPath: string;
   mtimeMs: number;
@@ -189,6 +205,8 @@ export interface InMemorySqliteIndex {
   policyUnitById: Map<string, PolicyUnitRecord>;
   verifiedQa: VerifiedQaRecord[];
   verifiedQaById: Map<string, VerifiedQaRecord>;
+  qaExactMap: Map<string, VerifiedQaRecord>;
+  qaFastEntries: QaFastLookupEntry[];
 }
 
 let memoryIndex: InMemorySqliteIndex | null = null;
@@ -390,6 +408,8 @@ export function getInMemorySqliteIndex(): InMemorySqliteIndex {
 
   const verifiedQa: VerifiedQaRecord[] = [];
   const verifiedQaById = new Map<string, VerifiedQaRecord>();
+  const qaExactMap = new Map<string, VerifiedQaRecord>();
+  const qaFastEntries: QaFastLookupEntry[] = [];
   for (const row of rawQa) {
     const rec: VerifiedQaRecord = {
       id: row.id,
@@ -403,6 +423,16 @@ export function getInMemorySqliteIndex(): InMemorySqliteIndex {
     };
     verifiedQa.push(rec);
     verifiedQaById.set(rec.id, rec);
+    const normQ = normalizeExactQuestion(rec.question);
+    if (normQ && !qaExactMap.has(normQ)) {
+      qaExactMap.set(normQ, rec);
+    }
+    qaFastEntries.push({
+      qa: rec,
+      normalizedQuestion: normQ,
+      qTerms: extractSearchTerms(rec.question),
+      qaCorpusLower: `${rec.question} ${rec.answer}`.toLowerCase(),
+    });
   }
 
   memoryIndex = {
@@ -412,6 +442,8 @@ export function getInMemorySqliteIndex(): InMemorySqliteIndex {
     policyUnitById,
     verifiedQa,
     verifiedQaById,
+    qaExactMap,
+    qaFastEntries,
   };
   return memoryIndex;
 }
